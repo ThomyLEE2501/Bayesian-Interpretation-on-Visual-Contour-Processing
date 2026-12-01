@@ -1,0 +1,152 @@
+{
+  "generator": "Built-in image generation; backend model version not exposed",
+  "prompts": {
+    "01_cow": "Square 1:1 transparent PNG cutout. Single photorealistic black-and-white wildlife studio photograph of the face of a black and white Holstein cow. Show only the full head and minimal neck, centered, entire silhouette contained inside the square with clear transparent padding on all sides. Natural species anatomy, visible eyes, muzzle or bill. Directional daylight, rich naturally dark shadows, bright highlights, distinct midtones, legible facial features at thumbnail size. Pure grayscale animal and genuine transparent alpha outside. No backdrop, floating shadows, labels, panels, borders or accessories.",
+    "02_dog": "Square 1:1 transparent PNG cutout. Single photorealistic black-and-white wildlife studio photograph of the face of an alert short-haired beagle dog. Show only the full head and minimal neck, centered, entire silhouette contained inside the square with clear transparent padding on all sides. Natural species anatomy, visible eyes, muzzle or bill. Directional daylight, rich naturally dark shadows, bright highlights, distinct midtones, legible facial features at thumbnail size. Pure grayscale animal and genuine transparent alpha outside. No backdrop, floating shadows, labels, panels, borders or accessories.",
+    "03_cat": "Square 1:1 transparent PNG cutout. Single photorealistic black-and-white wildlife studio photograph of the face of a domestic tabby cat. Show only the full head and minimal neck, centered, entire silhouette contained inside the square with clear transparent padding on all sides. Natural species anatomy, visible eyes, muzzle or bill. Directional daylight, rich naturally dark shadows, bright highlights, distinct midtones, legible facial features at thumbnail size. Pure grayscale animal and genuine transparent alpha outside. No backdrop, floating shadows, labels, panels, borders or accessories.",
+    "04_frog": "Square 1:1 transparent PNG cutout. Single photorealistic black-and-white wildlife studio photograph of the face of a broad-faced bullfrog. Show only the full head and minimal neck, centered, entire silhouette contained inside the square with clear transparent padding on all sides. Natural species anatomy, visible eyes, muzzle or bill. Directional daylight, rich naturally dark shadows, bright highlights, distinct midtones, legible facial features at thumbnail size. Pure grayscale animal and genuine transparent alpha outside. No backdrop, floating shadows, labels, panels, borders or accessories.",
+    "05_capybara": "Square 1:1 transparent PNG cutout. Single photorealistic black-and-white wildlife studio photograph of the face of an adult capybara. Show only the full head and minimal neck, centered, entire silhouette contained inside the square with clear transparent padding on all sides. Natural species anatomy, visible eyes, muzzle or bill. Directional daylight, rich naturally dark shadows, bright highlights, distinct midtones, legible facial features at thumbnail size. Pure grayscale animal and genuine transparent alpha outside. No backdrop, floating shadows, labels, panels, borders or accessories.",
+    "06_pelican": "Square 1:1 transparent PNG cutout. Single photorealistic black-and-white wildlife studio photograph of the face of a pelican, near-profile three-quarter view to read its entire long bill. Show only the full head and minimal neck, centered, entire silhouette contained inside the square with clear transparent padding on all sides. Natural species anatomy, visible eyes, muzzle or bill. Directional daylight, rich naturally dark shadows, bright highlights, distinct midtones, legible facial features at thumbnail size. Pure grayscale animal and genuine transparent alpha outside. No backdrop, floating shadows, labels, panels, borders or accessories.",
+    "07_snake": "Square black and white high contrast realistic photo of a ball python snake, three-quarter close-up of the distinctive scaled head with eyes, nostrils and just a short section of neck, isolated head on genuine transparent background.",
+    "08_rooster": "Square 1:1 transparent PNG cutout. Single photorealistic black-and-white wildlife studio photograph of the face of a rooster with comb and wattles. Show only the full head and minimal neck, centered, entire silhouette contained inside the square with clear transparent padding on all sides. Natural species anatomy, visible eyes, muzzle or bill. Directional daylight, rich naturally dark shadows, bright highlights, distinct midtones, legible facial features at thumbnail size. Pure grayscale animal and genuine transparent alpha outside. No backdrop, floating shadows, labels, panels, borders or accessories.",
+    "09_platypus": "Square 1:1 transparent PNG cutout. Single photorealistic black-and-white wildlife studio photograph of the face of an adult duck-billed platypus. Show only the full head and minimal neck, centered, entire silhouette contained inside the square with clear transparent padding on all sides. Natural species anatomy, visible eyes, muzzle or bill. Directional daylight, rich naturally dark shadows, bright highlights, distinct midtones, legible facial features at thumbnail size. Pure grayscale animal and genuine transparent alpha outside. No backdrop, floating shadows, labels, panels, borders or accessories.",
+    "10_lion": "Square 1:1 transparent PNG cutout. Single photorealistic black-and-white wildlife studio photograph of the face of an adult male African lion with mane. Show only the full head and minimal neck, centered, entire silhouette contained inside the square with clear transparent padding on all sides. Natural species anatomy, visible eyes, muzzle or bill. Directional daylight, rich naturally dark shadows, bright highlights, distinct midtones, legible facial features at thumbnail size. Pure grayscale animal and genuine transparent alpha outside. No backdrop, floating shadows, labels, panels, borders or accessories."
+  },
+  "size": 128,
+  "fit": "Lanczos fit within 112x112, centered on transparent 128x128",
+  "face_opaque_deciles": {
+    "01_cow": {
+      "p10": 23,
+      "p90": 224
+    },
+    "02_dog": {
+      "p10": 59,
+      "p90": 192
+    },
+    "03_cat": {
+      "p10": 60,
+      "p90": 161
+    },
+    "04_frog": {
+      "p10": 57,
+      "p90": 148
+    },
+    "05_capybara": {
+      "p10": 71,
+      "p90": 155
+    },
+    "06_pelican": {
+      "p10": 64,
+      "p90": 207
+    },
+    "07_snake": {
+      "p10": 25,
+      "p90": 185
+    },
+    "08_rooster": {
+      "p10": 42,
+      "p90": 160
+    },
+    "09_platypus": {
+      "p10": 55,
+      "p90": 131
+    },
+    "10_lion": {
+      "p10": 53,
+      "p90": 159
+    },
+    "11_oski": {
+      "p10": 30,
+      "p90": 211
+    }
+  },
+  "baselines": [
+    48,
+    96,
+    160
+  ],
+  "patterns": [
+    {
+      "kind": "uniform",
+      "angle": 0.0,
+      "span": 0.0,
+      "width": 0.1,
+      "phase": 0.0,
+      "amplitude": 12.0,
+      "spots": [
+        [
+          0.5,
+          0.5,
+          0.15,
+          12.0
+        ]
+      ]
+    },
+    {
+      "kind": "linear",
+      "angle": 0.7853981633974483,
+      "span": 64,
+      "width": 0.1,
+      "phase": 0.0,
+      "amplitude": 12.0,
+      "spots": [
+        [
+          0.5,
+          0.5,
+          0.15,
+          12.0
+        ]
+      ]
+    },
+    {
+      "kind": "periodic",
+      "angle": 1.0471975511965976,
+      "span": 16,
+      "width": 0.11,
+      "phase": 0.25,
+      "amplitude": 30,
+      "spots": [
+        [
+          0.5,
+          0.5,
+          0.15,
+          12.0
+        ]
+      ]
+    },
+    {
+      "kind": "local",
+      "angle": 0.0,
+      "span": 0.0,
+      "width": 0.1,
+      "phase": 0.0,
+      "amplitude": 12.0,
+      "spots": [
+        [
+          0.28,
+          0.34,
+          0.18,
+          40
+        ],
+        [
+          0.72,
+          0.62,
+          0.22,
+          -36
+        ]
+      ]
+    }
+  ],
+  "preQuantized": "Rounded 8-bit luminance. B is background, F is native face luminance, A is alpha in [0,1].",
+  "overlay": "clip(B+A*F,0,255), unsigned additive; bright areas may saturate",
+  "replace": "(1-A)*B+A*F",
+  "widths": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "phases": "0, W/4, W/2, 3W/4",
+  "Quantized": "PNG pixel values represent the midpoint of the occupied bin interval (8-bit range); bin membership computed from the saved preQuantized intensities.",
+  "11_oski_source": "User-supplied color photograph; manually traced mascot head silhouette, converted to grayscale, alpha-antialiased, padded to square and downsampled with the same settings."
+}

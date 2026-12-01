@@ -16,6 +16,7 @@ class Gradient:
     spots: tuple = ((0.5, 0.5, 0.15, 12.0),)  # x, y, sigma, signed peak offset
 
     def __post_init__(self):
+        """Validate this field's pattern, numeric settings, and any light spots."""
         if self.kind not in ("uniform", "linear", "periodic", "local"):
             raise ValueError("Choose uniform, linear, periodic, or local.")
         if not np.isfinite((self.angle, self.span, self.width, self.phase, self.amplitude)).all():
@@ -31,8 +32,13 @@ class Gradient:
                     raise ValueError("Use a normalized spot center, positive sigma and finite peak.")
 
     def values(self, x, y, baseline):
+        """Evaluate brightness at matching normalized coordinate arrays x and y.
+
+        baseline is the brightness before applying the pattern. Values are clipped to [0, 256].
+        """
         values = np.full(x.shape, baseline, dtype=float)
         if self.kind in ("linear", "periodic"):
+            # Project onto the direction across the bands, where brightness changes.
             nx, ny = -np.sin(self.angle), np.cos(self.angle)
             distance = nx*(x-.5) + ny*(y-.5)
             values += self.span*distance/(abs(nx)+abs(ny))
@@ -52,11 +58,16 @@ class GrayLayers:
     signal: Gradient = Gradient()
 
     def __post_init__(self):
+        """Check that both brightness settings are finite and their sum is in [0, 256]."""
         if not np.isfinite((self.L_b, self.L_s)).all() or not 0 <= self.L_b+self.L_s <= 256:
             raise ValueError("Use finite baselines with 0 <= L_b + L_s <= 256.")
 
     def images(self, size, *, mode="replace"):
-        """Return the background and the brightness at full signal coverage."""
+        """Return background and full-coverage signal arrays, each size by size pixels.
+
+        mode="replace" uses the signal's own pattern. mode="overlay" applies the
+        signed signal offset to the background pattern.
+        """
         if mode not in ("replace", "overlay"):
             raise ValueError("mode must be 'replace' or 'overlay'.")
         axis = (np.arange(size) + .5)/size
@@ -67,10 +78,12 @@ class GrayLayers:
 
 
 def sample_layers(seed):
+    """Draw background and signal brightness settings reproducibly from integer seed."""
     # Keep brightness draws independent of sample_scene's geometry stream.
     rng = np.random.default_rng(np.random.SeedSequence(seed, spawn_key=(1,)))
 
     def draw_gradient():
+        """Sample one brightness pattern using the layer generator's random state."""
         kind = rng.choice(("uniform", "linear", "periodic", "local"))
         if kind == "local":
             spots = tuple((rng.uniform(.1,.9), rng.uniform(.1,.9), rng.uniform(.08,.25),
@@ -84,5 +97,9 @@ def sample_layers(seed):
 
 
 def composite(background, signal, coverage):
-    """Blend the background and full-coverage brightness at the signal boundary."""
+    """Blend the background and full-coverage brightness at the signal boundary.
+
+    background and signal contain gray levels. coverage is the fraction of
+    each pixel covered by the signal, between zero and one.
+    """
     return (1.-coverage)*background + coverage*signal

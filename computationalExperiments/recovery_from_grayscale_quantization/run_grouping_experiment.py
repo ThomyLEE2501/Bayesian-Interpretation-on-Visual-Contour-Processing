@@ -18,6 +18,13 @@ DEFAULT_OUTPUT = Path(__file__).resolve().parents[2] / "outputs" / "recovery_fro
 
 
 def collect(split, seeds, sizes, contrast, samples, gradient_span, spot_amplitude):
+    """Render paired scenes and return observation rows and region measurements.
+
+    split labels the data partition, seeds select geometries, and sizes lists
+    image widths in pixels. contrast is the signed signal offset. samples
+    gives subdivisions per pixel axis. gradient_span and spot_amplitude set
+    the lighting ramp range and spot peak, respectively, in gray levels.
+    """
     rows, features = [], []
     for seed in seeds:
         scene = sample_scene(seed, signal_offset=contrast)
@@ -34,6 +41,7 @@ def collect(split, seeds, sizes, contrast, samples, gradient_span, spot_amplitud
                                                                scene.signal_offset)
                         for label, image in enumerate(pair):
                             if label and not differing:
+                                # Pixel-identical images have identical region measurements.
                                 desc = features[-1].copy()
                             else:
                                 desc = encode_regions(image, dark_signal=scene.signal_offset < 0)
@@ -47,8 +55,13 @@ def collect(split, seeds, sizes, contrast, samples, gradient_span, spot_amplitud
 
 
 def fit_logistic(features, labels, penalty=.01):
-    """Average log loss plus ridge on slopes. Intercept is unpenalized."""
+    """Fit logistic regression and return its slopes followed by the intercept.
+
+    features has one row per image and labels gives the binary outcomes.
+    penalty sets the weight on squared slopes. The intercept is unpenalized.
+    """
     def objective(params):
+        """Return the loss and its gradient for slopes and intercept in params."""
         z = features @ params[:-1] + params[-1]
         residual = expit(z) - labels
         loss = np.mean(np.logaddexp(0, z) - labels*z) + penalty*(params[:-1] @ params[:-1])/2
@@ -61,11 +74,18 @@ def fit_logistic(features, labels, penalty=.01):
 
 
 def probabilities(x, labels, train, calibration, seed=117):
+    """Estimate the probability of a bridge from region measurements x.
+
+    x has one row per image, and labels marks each as joined or separate.
+    train and calibration are Boolean masks for fitting and adjusting the
+    probability scale. seed fixes the random vector symbolic architecture
+    (VSA) codes used to combine the measurements.
+    """
     mean, sd = x[train].mean(axis=0), np.maximum(x[train].std(axis=0), .01)
     scaled = (x-mean)/sd
     params = fit_logistic(scaled[train], labels[train])
     predictions = {"regions": expit(scaled @ params[:-1]+params[-1])}
-    # Each property is a continuous random Fourier value code bound to its bipolar role.
+    # Give each measurement a smooth cosine code and a fixed pattern of signs.
     rng = np.random.default_rng(seed)
     shape = (x.shape[1], 256)
     roles = rng.choice([-1., 1.], size=shape)
@@ -85,6 +105,7 @@ def probabilities(x, labels, train, calibration, seed=117):
 
 
 def write_csv(path, rows):
+    """Write rows to the CSV at path, using the first dictionary's keys as column names."""
     with path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))
         writer.writeheader()
@@ -92,6 +113,11 @@ def write_csv(path, rows):
 
 
 def summarize(rows):
+    """Summarize accuracy and probability error by model and image width.
+
+    rows are scored test observations. The Brier score is the mean squared
+    difference between the predicted probability and the binary outcome.
+    """
     result = []
     for size in sorted({r["size"] for r in rows}):
         for group in ("all", "pixel-identical", "distinguishable"):
@@ -112,6 +138,13 @@ def summarize(rows):
 
 def run(output=DEFAULT_OUTPUT, fit_count=32, calibration_count=16, test_count=24,
         samples=4, gradient_span=10., spot_amplitude=11., signal_offset=7.):
+    """Run the benchmark, save results to output, and return test rows and summaries.
+
+    fit_count, calibration_count, and test_count count distinct scene
+    geometries. samples gives subdivisions per pixel axis. gradient_span
+    and spot_amplitude control lighting in gray levels. signal_offset is
+    the signed gray-level change where the signal fully covers a pixel.
+    """
     if min(fit_count, calibration_count, test_count, samples) < 1:
         raise ValueError("Counts and samples must be positive.")
     if not all(np.isfinite(k) and k >= 0 for k in (gradient_span, spot_amplitude)):

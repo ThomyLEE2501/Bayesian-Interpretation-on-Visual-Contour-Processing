@@ -27,6 +27,10 @@ PATTERNS = (
 
 
 def prepare_face(source):
+    """Center a grayscale portrait on a 128-by-128 canvas, preserving transparency.
+
+    source is the path to a portrait with a transparent background.
+    """
     with Image.open(source) as original:
         portrait = original.convert("RGBA")
     if portrait.getchannel("A").getextrema()[0] == 255:
@@ -38,13 +42,22 @@ def prepare_face(source):
 
 
 def display_bins(image, width, phase):
+    """Quantize a grayscale image and show each bin at its midpoint gray level.
+
+    width is the bin size and phase is the bin-boundary shift, both in gray levels.
+    """
     bins = quantize(image, width, phase).astype(int)
+    # Undo the index shift that keeps the first partial bin at zero.
     lower = (bins - int(phase > 0))*width + phase
     upper = lower + width - 1
     return ((lower.clip(0,255) + upper.clip(0,255) + 1)//2).astype("uint8")
 
 
 def demo_sheet(output, panels):
+    """Save the labeled preview in the output directory.
+
+    panels is a sequence of (title, image) pairs in display order.
+    """
     sheet = Image.new("RGB", (4*196, 222), "white")
     draw = ImageDraw.Draw(sheet)
     for i, (title, panel) in enumerate(panels):
@@ -57,6 +70,11 @@ def demo_sheet(output, panels):
 
 
 def generate(source, output, sweep=False):
+    """Write grayscale composites and quantized portraits to the output directory.
+
+    source is the transparent portrait path. sweep=True generates all preset
+    combinations of background, compositing mode, bin width, and bin shift.
+    """
     output.mkdir(parents=True, exist_ok=True)
     face = prepare_face(source)
     face.save(output/"face_128.png")
@@ -82,6 +100,7 @@ def generate(source, output, sweep=False):
     for pattern in PATTERNS:
         for baseline in (48,96,160):
             field = pattern.values(x, y, baseline)
+            # Add portrait brightness in overlay mode. Use it directly in replacement mode.
             scenes = {"overlay": field + alpha*intensity,
                       "replace": composite(field, intensity, alpha)}
             for mode, scene in scenes.items():

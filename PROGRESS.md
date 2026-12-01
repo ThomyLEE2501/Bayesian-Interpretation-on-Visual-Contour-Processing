@@ -556,3 +556,17 @@ Read it in order: after seeing the image, how plausible is the familiar width? T
 **My clarifications.** Color inputs are converted to grayscale. Transparent areas are placed over white. The save check confirmed that the editor changed only the selected pixels in its grayscale test image.
 
 **You restating your clarified intentions.** No further restatement was recorded.
+
+### Publishing computational experiments and outputs
+
+**You asked** to publish `computationalExperiments` and `outputs` to GitHub.
+
+**I did** include the grayscale stimulus generator, pelican comparison scripts, whole-outline benchmark, saved results, and animal portrait collection. [Pelican pilot](computationalExperiments/pelican_contour_grouping/README.md) · [Outline benchmark](computationalExperiments/recovery_from_grayscale_quantization/outline_benchmark.md) · [Animal portrait outputs](outputs/grayscale_animal_faces/)
+
+**What needed a plain-language explanation.** The puzzle images are the inputs for reconstruction. The answer files store the reference outlines and mark where those outlines are hidden.
+
+**Your new ideas and questions.** This request was about publishing the existing work.
+
+**My clarifications.** The saved repair scores measure how well a supplied drawing matches a reference outline. Recovering an outline directly from a puzzle remains a proposed experiment.
+
+**You restating your clarified intentions.** You specified that the computational experiment code and its outputs should be published too.
