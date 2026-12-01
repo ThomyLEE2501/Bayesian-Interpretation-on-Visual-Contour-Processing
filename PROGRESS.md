@@ -540,3 +540,19 @@ Read it in order: after seeing the image, how plausible is the familiar width? T
 **My clarifications.** The current pilot ranks preconstructed continuations by image similarity. The next experiment would let the model propose continuations from the two-tone image and use a fallible hint to revise their relative support. A learned shape prior could propose a tip that disappeared in quantization. The grayscale reference would be used for evaluation. This VSA and hint experiment is proposed.
 
 **You restating your clarified intentions.** You want the encoder to decide whether to connect the bill edge to an inferred tip, connect it to a stripe, or leave the gap open. A semantic hint should guide the model's own search for continuations, and the stimulus generator should supply the image and evaluation reference.
+
+## December 1, 2026
+
+### 128 × 128 pixel editor
+
+**You asked** for a graphical tool to open a 128 × 128 image, zoom, select individual pixels, assign a gray value, and save the result as a PNG.
+
+**I did** add a Windows launcher and a desktop editor. I verified single and multiple selection, editing after zooming and scrolling, and export at the original dimensions. [Windows launcher](tools/Launch%20Pixel%20Editor.cmd) · [Editor source](tools/pixel_editor.py)
+
+**What needed a plain-language explanation.** An 8-bit grayscale PNG stores values from 0 through 255. The editor accepts 256 as another way to enter white and saves it as 255.
+
+**Your new ideas and questions.** A single selection should show the pixel's current value. A multiple selection should start with a blank value box and apply the typed value to every selected pixel.
+
+**My clarifications.** Color inputs are converted to grayscale. Transparent areas are placed over white. The save check confirmed that the editor changed only the selected pixels in its grayscale test image.
+
+**You restating your clarified intentions.** No further restatement was recorded.
