@@ -570,3 +570,17 @@ Read it in order: after seeing the image, how plausible is the familiar width? T
 **My clarifications.** The saved repair scores measure how well a supplied drawing matches a reference outline. Recovering an outline directly from a puzzle remains a proposed experiment.
 
 **You restating your clarified intentions.** You specified that the computational experiment code and its outputs should be published too.
+
+### Crop, rotate, and quantize in the pixel editor
+
+**You asked** to prepare larger images in the pixel editor, add JPEG import and quantization undo, and allow rotation before choosing a square crop.
+
+**I did** add a zoomable crop view, 90-degree turns, custom angles, and 128 × 128 grayscale export. I verified that PNG and JPEG inputs, pixel edits, and quantization undo work through the editor. [Windows launcher](tools/Launch%20Pixel%20Editor.cmd) · [Editor source](tools/pixel_editor.py)
+
+**What needed a plain-language explanation.** The bin width controls how many gray values fit in a full bin. Phase sets where the next bin begins. For example, phase 32 puts levels 0 through 31 in the first bin. Each bin displays at its rounded midpoint.
+
+**Your new ideas and questions.** For widths that do not divide 256, you requested a choice of phase 0 or one less than the bin width.
+
+**My clarifications.** Undo Quantization and Ctrl+Z restore the cached grayscale image from before quantization. The 90-degree buttons preserve exact pixel values. Other angles use interpolation and fill exposed corners with white.
+
+**You restating your clarified intentions.** You wanted to rotate the image before selecting a crop and still be able to edit individual pixels once it is 128 × 128.
