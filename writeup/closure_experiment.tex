@@ -16,7 +16,7 @@
 \title{Cue Specificity and Contour Completion\\
 \large Comparing counted, Hebbian, and Hopfield priors with VSA image evidence}
 \author{}
-\date{2 December 2026}
+\date{1 December 2026}
 \begin{document}
 \maketitle
 \vspace{-1.5em}
@@ -32,7 +32,7 @@ Feature or factor & One variable describing a drawing, such as nose shape, ear s
 Recipe, $z$ & A complete list of feature values that specifies one drawing. For example, a wide head, long ears, wide eye spacing, a muzzle, aligned layout, and dot eyes. \\
 Candidate & One possible answer. In the face experiment it is a recipe that can be rendered. In the outline experiment it is a drawing with a proposed repair. \\
 Renderer, $R$ & The fixed program that turns a recipe into a binary line drawing. It defines what each supplied feature in the recipe looks like. \\
-Observation, $y$ & The image available on a trial. In the face task, visible pixels specify stroke (1) or background (0). A two-tone portrait can show the same gray level on both sides of an outline. The two-choice trials also cover a small disk before extracting edges. \\
+Observation, $y$ & The image available on a trial. In the face task, visible pixels specify stroke (1) or background (0). In the two-tone portraits all pixels are displayed, including places where foreground and background look identical. \\
 Visibility mask, $M$ & A binary array identifying which pixels were observed. A hidden pixel is unknown, whereas visible background is evidence that a stroke is absent. \\
 Encoder & A rule that turns an image or a set of measurements into values a model can compare. The pixel encoder assigns a fixed random vector to each position and adds the vectors weighted by the pixel values. \\
 Codebook & A collection of fixed vectors assigned to positions or feature values. A code supplies a consistent representation for its assigned item. \\
@@ -53,14 +53,10 @@ Descriptor and prototype & A descriptor lists measurements, such as region area 
 Cosine similarity & A comparison of two vectors after dividing each by its length. A larger value means their directions agree more closely. The pelican pilot compares each drawing with a grayscale reference aligned at the same pixel positions. \\
 Calibration and Brier score & Calibration fits the relation between a model score and an observed outcome frequency on separate examples. For a binary outcome $t$, the Brier score averages $(p-t)^2$ for predicted probabilities $p$. Lower is better. \\
 Recurrent update and residual & A recurrent model revises its current interpretation over several steps. A residual is the difference between the observed and predicted values at the locations being compared. \\
-Edge chain and grouping & An edge chain is an ordered list of positions along a visible boundary. OpenCV traces brightness changes in the pelican pilot and the borders of dark regions in the two-choice trials. Grouping asks which fragments belong to a common contour. \\
+Edge chain and grouping & OpenCV's Edge Drawing algorithm follows a local change in brightness and returns an ordered list of pixel positions. Grouping asks which of these fragments belong to a common contour, such as the outline of a head. \\
 Tangent, arc length and chord & A tangent gives the local direction of a chain. Arc length measures distance along it. A chord joins two chain positions by a straight line and can summarize how the chain runs between them. \\
 Reference outline and repair & The reference outline traces the outside of the source cutout. A repair supplies a stroke across a gap. To score a repair we can compare its drawing with that reference. \\
 Stripe interruption & An edge of a stripe is visible outside the animal and disappears where the same background pattern would have continued inside the silhouette. Several such endings can constrain a missing outline. \\
-Outline coverage and path tolerance & Coverage is the fraction of true outline pixels within two pixels of a guess. A proposed path passes when both ends are within two pixels of the reference arc and at least 80\% of each curve lies within two pixels of the other. \\
-Signed curvature and local-curve VSA & Signed curvature measures how sharply a chain turns and to which side as one traces it. The local-curve VSA records direction and signed curvature at seven ordered positions along an arc. \\
-Gestalt closure and visible return & Closure is the inference that separated fragments continue around a common outline. A visible return occurs when the chains at opposite sides of a gap can be followed back to each other's tips around the outside. \\
-Matched scoring and bend shuffle & Matched scorers receive the same measurements, candidates and weights. A bend shuffle rearranges the interior measurements along a visible chain while keeping their values and the endpoints fixed. \\
 Unit phasor and unbinding & A unit phasor is a complex number of length one, specified by its angle. Multiplying phasors adds their angles. Multiplying a bound code by the complex conjugate of a known factor reverses that factor's contribution. \\
 Resonator network & A recurrent search for the factors that produced a combined vector. Here the proposed factors include contour shape and location. Each update uses the current estimates of the other factors to refine one estimate. \\
 \bottomrule
@@ -72,7 +68,7 @@ The motivating question is how much contextual information is needed for an ambi
 
 The implemented experiment first asks a more controlled question. Given a supplied feature vocabulary and renderer, how do learned priors and supplied cues affect recovery of missing facial features? We compare alternative priors on the same masked images and use controlled masks to test when a cue can change what the model fills in. The final discussion develops the broader encoder-learning question.
 
-The synthetic face drawings have a known visibility mask. In a two-tone portrait a boundary can disappear even when every pixel is visible, because the animal and its background receive the same gray level. The later experiments test how well stripe interruptions locate those boundaries, how well a scorer recognizes their shape, and which visible fragment a model chooses when two continuations are plausible.
+The synthetic face drawings have a known visibility mask. In a two-tone portrait the model can see every pixel, yet some boundaries disappear because the animal and its background receive the same gray level. The later experiments measure where that happens and how well image scores distinguish supplied repairs. Inferring a new outline directly from those pixels remains an open task.
 
 \section{Stimuli and training data}
 \subsection{The recipe space}
@@ -718,7 +714,7 @@ For a turning angle, use its sine and cosine as a pair of measurements to preser
  v=\operatorname{unit}\!\left(\sum_i w_i\,P(x_i)\odot K_i\right),
  \qquad \operatorname{unit}(u)=u/\|u\|_2\quad(u\ne0).
 \]
-Here $\odot$ is elementwise multiplication, and $w_i$ can initially be one for each chain. Multiplication binds geometry to its role and location. Addition bundles measurements and chains \cite{kanerva2009,renner2024}. Fix the codebook across all trials. A view yielding no chains is treated as missing contour evidence. Section~\ref{sec:matched-grouping} compared separate codes for three cues. Bundling all chains into the single scene vector $v$ remains a proposed experiment.
+Here $\odot$ is elementwise multiplication, and $w_i$ can initially be one for each chain. Multiplication binds geometry to its role and location. Addition bundles measurements and chains \cite{kanerva2009,renner2024}. Fix the codebook across all trials. A view yielding no chains is treated as missing contour evidence. This encoding is a candidate representation. It has yet to be tested on the pelican.
 
 \subsection{Proposed step 2: infer which fragments belong together}
 For an ambiguous endpoint, let $g$ specify a continuation to another endpoint or an open gap. Candidate generation can use endpoint position and tangent estimated from the observed chains. Eligibility should allow short and longer paths under study. It can retain competing bill-like and stripe-like completions. A candidate model specifies what chains its geometry would make visible after rendering and quantization. One initial visual score is
