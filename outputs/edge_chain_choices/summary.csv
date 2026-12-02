@@ -1,0 +1,28 @@
+group,method,trials,correct,ties,wrong,correct_is_A,unique_visible_return,correct_target_cubic_passes,accuracy_half_credit_for_ties
+controls,local,32,0,32,0,16,32,,0.5
+controls,curve_vsa,32,16,0,16,16,32,,0.5
+controls,context,32,32,0,0,16,32,,1.0
+portraits,local,136,83,0,53,69,19,83,0.6102941176470589
+portraits,curve_vsa,136,75,0,61,69,19,83,0.5514705882352942
+portraits,context,136,87,0,49,69,19,83,0.6397058823529411
+portraits with original contrast loss,local,99,54,0,45,53,7,52,0.5454545454545454
+portraits with original contrast loss,curve_vsa,99,49,0,50,53,7,52,0.494949494949495
+portraits with original contrast loss,context,99,56,0,43,53,7,52,0.5656565656565656
+03_cat,local,34,19,0,15,18,6,22,0.5588235294117647
+03_cat,curve_vsa,34,20,0,14,18,6,22,0.5882352941176471
+03_cat,context,34,21,0,13,18,6,22,0.6176470588235294
+05_capybara,local,13,11,0,2,8,1,9,0.8461538461538461
+05_capybara,curve_vsa,13,7,0,6,8,1,9,0.5384615384615384
+05_capybara,context,13,12,0,1,8,1,9,0.9230769230769231
+06_pelican,local,14,8,0,6,10,0,9,0.5714285714285714
+06_pelican,curve_vsa,14,3,0,11,10,0,9,0.21428571428571427
+06_pelican,context,14,8,0,6,10,0,9,0.5714285714285714
+07_snake,local,29,18,0,11,10,4,16,0.6206896551724138
+07_snake,curve_vsa,29,16,0,13,10,4,16,0.5517241379310345
+07_snake,context,29,19,0,10,10,4,16,0.6551724137931034
+08_rooster,local,19,7,0,12,12,1,5,0.3684210526315789
+08_rooster,curve_vsa,19,10,0,9,12,1,5,0.5263157894736842
+08_rooster,context,19,7,0,12,12,1,5,0.3684210526315789
+09_platypus,local,27,20,0,7,11,7,22,0.7407407407407407
+09_platypus,curve_vsa,27,19,0,8,11,7,22,0.7037037037037037
+09_platypus,context,27,20,0,7,11,7,22,0.7407407407407407
