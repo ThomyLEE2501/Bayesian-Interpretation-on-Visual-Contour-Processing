@@ -16,25 +16,25 @@
 \title{Cue Specificity and Contour Completion\\
 \large Comparing counted, Hebbian, and Hopfield priors with VSA image evidence}
 \author{}
-\date{20 November 2026}
+\date{2 December 2026}
 \begin{document}
 \maketitle
 \vspace{-1.5em}
 
 \section{Essential terms}
-The terms below refer to the computational experiment described in this report.
-\begin{longtable}{@{}p{0.19\linewidth}p{0.76\linewidth}@{}}
+The first experiment reconstructs a face from a supplied set of recipes. Sections~\ref{sec:gray-grouping} and~\ref{sec:pelican-grouping} ask what can be recovered when a change in brightness erases an object's outline.
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}p{0.73\linewidth}@{}}
 \toprule
 Term & Meaning in this experiment \\
 \midrule
 \endhead
 Feature or factor & One variable describing a drawing, such as nose shape, ear shape, or feature layout. Each has a small set of predefined values. \\
 Recipe, $z$ & A complete list of feature values that specifies one drawing. For example, a wide head, long ears, wide eye spacing, a muzzle, aligned layout, and dot eyes. \\
-Candidate & A recipe being considered as an explanation of the observed image. Rendering that recipe produces its candidate image. \\
+Candidate & One possible answer. In the face experiment it is a recipe that can be rendered. In the outline experiment it is a drawing with a proposed repair. \\
 Renderer, $R$ & The fixed program that turns a recipe into a binary line drawing. It defines what each supplied feature in the recipe looks like. \\
-Observation, $y$ & The partial, noisy image presented to the model. Stroke pixels have value 1 and background pixels have value 0. \\
+Observation, $y$ & The image available on a trial. In the face task, visible pixels specify stroke (1) or background (0). A two-tone portrait can show the same gray level on both sides of an outline. The two-choice trials also cover a small disk before extracting edges. \\
 Visibility mask, $M$ & A binary array identifying which pixels were observed. A hidden pixel is unknown, whereas visible background is evidence that a stroke is absent. \\
-Encoder & A mapping from image pixels to a representation used for inference. The current image encoder uses fixed random scheme for converting pixel positions to high dimensional vectors. A learned, cue-modulated encoder is discussed at the end. \\
+Encoder & A rule that turns an image or a set of measurements into values a model can compare. The pixel encoder assigns a fixed random vector to each position and adds the vectors weighted by the pixel values. \\
 Codebook & A collection of fixed vectors assigned to positions or feature values. A code supplies a consistent representation for its assigned item. \\
 VSA & Vector symbolic architecture. Here, binding combines role and position codes, and superposition adds many encoded contributions into one vector. \\
 Prior, $p(z)$ & A distribution over recipes learned before the test image is presented. The tested priors learn recipe familiarity through feature counts, exemplar similarity, Hebbian updates, or Hopfield energy. \\
@@ -44,6 +44,25 @@ Posterior, $q(z)$ & The normalized distribution over recipes after combining ima
 MAP sketch & The rendering of the single recipe with the highest posterior probability. MAP means maximum a posteriori. \\
 Posterior-mean drawing & A pixelwise weighted average of candidate renderings, using their posterior probabilities. Grey regions indicate uncertainty among candidate drawings. \\
 Training / inference & Training fits a prior from complete synthetic examples, with labels available to some methods. Inference estimates the recipe of a new partial image using the fitted prior. \\
+\midrule
+Quantization and bin & Quantization replaces a range of intensities (a bin) with one displayed level. Bin width sets the range and bin offset shifts its cutoffs. The portraits use one cutoff at 128 and two displayed levels, 64 and 192. \\
+Signal, background and coverage & Two brightness fields give the foreground and background values at each location. Coverage is the fraction of the pixel occupied by the foreground and determines how the two values mix at its edge. \\
+Stripe phase and polarity & Phase sets where the stripe pattern falls across the image. Reversing background polarity exchanges light and dark in the background layer while keeping the stripe edges at the same locations. \\
+Lobe, bridge and connected component & A lobe is a broad region. A bridge is a narrow strip joining two lobes. After selecting pixels by brightness, a connected component is a group reachable by steps between pixels sharing a side. \\
+Descriptor and prototype & A descriptor lists measurements, such as region area or the direction of a bend. A prototype in the bridge experiment is the average encoded descriptor for one group of training scenes. \\
+Cosine similarity & A comparison of two vectors after dividing each by its length. A larger value means their directions agree more closely. The pelican pilot compares each drawing with a grayscale reference aligned at the same pixel positions. \\
+Calibration and Brier score & Calibration fits the relation between a model score and an observed outcome frequency on separate examples. For a binary outcome $t$, the Brier score averages $(p-t)^2$ for predicted probabilities $p$. Lower is better. \\
+Recurrent update and residual & A recurrent model revises its current interpretation over several steps. A residual is the difference between the observed and predicted values at the locations being compared. \\
+Edge chain and grouping & An edge chain is an ordered list of positions along a visible boundary. OpenCV traces brightness changes in the pelican pilot and the borders of dark regions in the two-choice trials. Grouping asks which fragments belong to a common contour. \\
+Tangent, arc length and chord & A tangent gives the local direction of a chain. Arc length measures distance along it. A chord joins two chain positions by a straight line and can summarize how the chain runs between them. \\
+Reference outline and repair & The reference outline traces the outside of the source cutout. A repair supplies a stroke across a gap. To score a repair we can compare its drawing with that reference. \\
+Stripe interruption & An edge of a stripe is visible outside the animal and disappears where the same background pattern would have continued inside the silhouette. Several such endings can constrain a missing outline. \\
+Outline coverage and path tolerance & Coverage is the fraction of true outline pixels within two pixels of a guess. A proposed path passes when both ends are within two pixels of the reference arc and at least 80\% of each curve lies within two pixels of the other. \\
+Signed curvature and local-curve VSA & Signed curvature measures how sharply a chain turns and to which side as one traces it. The local-curve VSA records direction and signed curvature at seven ordered positions along an arc. \\
+Gestalt closure and visible return & Closure is the inference that separated fragments continue around a common outline. A visible return occurs when the chains at opposite sides of a gap can be followed back to each other's tips around the outside. \\
+Matched scoring and bend shuffle & Matched scorers receive the same measurements, candidates and weights. A bend shuffle rearranges the interior measurements along a visible chain while keeping their values and the endpoints fixed. \\
+Unit phasor and unbinding & A unit phasor is a complex number of length one, specified by its angle. Multiplying phasors adds their angles. Multiplying a bound code by the complex conjugate of a known factor reverses that factor's contribution. \\
+Resonator network & A recurrent search for the factors that produced a combined vector. Here the proposed factors include contour shape and location. Each update uses the current estimates of the other factors to refine one estimate. \\
 \bottomrule
 \end{longtable}
 \addtocounter{table}{-1}
@@ -53,7 +72,7 @@ The motivating question is how much contextual information is needed for an ambi
 
 The implemented experiment first asks a more controlled question. Given a supplied feature vocabulary and renderer, how do learned priors and supplied cues affect recovery of missing facial features? We compare alternative priors on the same masked images and use controlled masks to test when a cue can change what the model fills in. The final discussion develops the broader encoder-learning question.
 
-The stimuli are synthetic line drawings with a known visibility mask. Their missing pixels are explicitly identified. A thresholded photograph also changes which boundaries and regions are available, but supplies no equivalent missing-pixel mask. The reported results therefore concern a controlled completion task.
+The synthetic face drawings have a known visibility mask. In a two-tone portrait a boundary can disappear even when every pixel is visible, because the animal and its background receive the same gray level. The later experiments test how well stripe interruptions locate those boundaries, how well a scorer recognizes their shape, and which visible fragment a model chooses when two continuations are plausible.
 
 \section{Stimuli and training data}
 \subsection{The recipe space}
@@ -451,15 +470,33 @@ Ordinary pixel comparison evaluates agreement at corresponding image coordinates
 A learned encoder could instead establish part membership, spatial correspondence, and feature evidence from the input. Grouping could make a nose representation depend on several separated patches and their relation to the surrounding head. It could also support movement, changes of pose, or variations in local appearance that fixed-coordinate matching handles only by adding more candidate renderings.
 
 \subsection{A recurrent formulation}
-One proposed extension maintains a spatial visual representation and a changing part-level belief state,
-\begin{align}
-v&=E_\theta(y,M),\\
-h_{t+1}&=F_\theta(h_t,v,\operatorname{Cue}(c),e_t),\\
-q_j^{(t)}&=\softmax(W_jh_t+b_j),\\
-\widehat x_t&=D_\phi(q^{(t)},h_t),\qquad
+Consider a proposed encoder that can revisit an ambiguous patch as its interpretation of the image changes. The grayscale benchmark in Section~\ref{sec:gray-grouping} uses a single pass. The four equations below describe the proposed extension.
+
+\textbf{Encode the observation once.} Let $y$ be the observed image and $M$ its visibility mask, with one at each visible pixel and zero at each hidden pixel. For a fully observed image, every entry of $M$ is one. The visual encoder $E_\theta$ produces $v$, a spatial array of visual features. Each location in $v$ describes evidence from a corresponding neighborhood in $y$, such as a change in brightness along a particular orientation. Thus a later step can revisit the evidence at a particular place. The symbol $\theta$ collects the learned parameters of the encoder and the recurrent update below. Their respective weights may be distinct.
+\begin{equation}
+v=E_\theta(y,M).
+\label{eq:recurrent-observation}
+\end{equation}
+
+\textbf{Revise the interpretation.} The iteration index $t$ counts refinement steps, starting at zero. The vector $h_t$ is the model's internal state representing its current interpretation of the parts and their arrangement. It starts from an initial state $h_0$. The input $c$ is the supplied hint, and $\operatorname{Cue}(c)$ is its numerical encoding, with a designated input for an absent hint. The image-shaped array $e_t$ records where the current interpretation mispredicts the observed pixels, as defined in Equation~\eqref{eq:recurrent-residual}. The learned update function $F_\theta$ combines these inputs to produce the next state $h_{t+1}$. The same visual features $v$ are available at every step.
+\begin{equation}
+h_{t+1}=F_\theta(h_t,v,\operatorname{Cue}(c),e_t).
+\label{eq:recurrent-update}
+\end{equation}
+
+\textbf{Read out a belief for each feature.} The index $j$ selects a recipe feature. For example, when $j$ denotes nose shape, the possible values are triangle, round, and muzzle. The learned matrix $W_j$ has one row per possible value and one column per entry of $h_t$. Each row scores how strongly the state supports that value. The learned bias vector $b_j$ adds one constant to each value's score. For nose shape, $b_j$ therefore has three entries. They are offsets in score units before normalization. The softmax function exponentiates the resulting scores and divides each by their sum of exponentials. Its output $q_j^{(t)}$ is the probability vector over the values of feature $j$ at step $t$.
+\begin{equation}
+q_j^{(t)}=\softmax(W_jh_t+b_j).
+\label{eq:recurrent-readout}
+\end{equation}
+
+\textbf{Predict the image and compute the correction.} Write $q^{(t)}$ for the collection of these probability vectors across all features. The decoder $D_\phi$, with learned parameters $\phi$, uses that collection and the state $h_t$ to predict an image $\widehat x_t$ on the same grid and intensity scale as $y$. The symbol $\odot$ means pixel-by-pixel multiplication. Each visible entry of $e_t$ is the observed intensity minus the predicted intensity. Hidden entries are zero.
+\begin{equation}
+\widehat x_t=D_\phi(q^{(t)},h_t),\qquad
 e_t=M\odot(y-\widehat x_t).
-\end{align}
-Here, $E_\theta$ learns visual features, $F_\theta$ revises the interpretation using the cue and current prediction error, and $D_\phi$ predicts an image. Part-level spatial maps or attention weights would identify which pixels contribute to each inferred group. A nose prediction would then carry both a shape distribution and evidence about its location.
+\label{eq:recurrent-residual}
+\end{equation}
+To run one iteration, start with $h_t$, read out its beliefs using Equation~\eqref{eq:recurrent-readout}, and compute the predicted image and residual using Equation~\eqref{eq:recurrent-residual}. Equation~\eqref{eq:recurrent-update} then uses that residual to revise the state. Part-level spatial maps or attention weights would identify which pixels contribute to each inferred group. A nose prediction would then carry both a shape distribution and evidence about its location.
 
 Training can use synthetic recipes and part masks to supervise the initial grouping problem, together with reconstruction of clean images. During testing, weights can stay fixed while the recurrent state changes. A differentiable renderer or learned decoder would permit reconstruction errors to train the inference process. Learned iterative inference and iterative object decomposition provide relevant computational precedents \cite{marino2018,greff2019}.
 
@@ -478,6 +515,248 @@ How much is a visible clue worth after an image is turned into a vector? Previou
 Consider two equally likely muzzle recipes. Each has one round nostril and one elongated nostril. Only their positions are swapped. A hint reports the side of the elongated nostril correctly in 80\% of cases on either side. If it says \emph{left}, it supplies $4{:}1$ odds for left. When both nostrils are hidden, the identical visible pixels give $1{:}1$ visual odds. Now reveal a piece of the right rim. The model should favor right as soon as the visible patch supplies more than $4{:}1$ evidence for right. The hint enters the odds once, however many pixels its interpretation affects.
 
 We propose to compare that switch for the exact pixel likelihood, the current pixel VSA, and a VSA that binds each boundary's shape to its location and role in the muzzle (outer rim or hole). The simulator would supply the reference odds under a specified noise model. We would calibrate the vector scores on one set of conditions, then predict the switch at held-out resolutions and vector dimensions and with binary, grayscale, or color observations. Enlarging an image by copying its pixels should leave the odds unchanged. Acquiring independent measurements of the same rim can supply fresh evidence. Together these controls would show how much of the clue each encoder retains.
+
+\subsection{A first image-only test of grouping after grayscale quantization}
+\label{sec:gray-grouping}
+Does a strip of gray connecting two lobes survive as evidence that they belong to one region? The simulator draws the same two lobes twice under the same illumination, once with a bridge and once without. Grayscale quantization can merge part of the bridge with its background. The model receives one quantized image and estimates the probability that the simulator drew a bridge. The paired alternative and the true outline are available for evaluation. All results below use the seeded two-lobe benchmark. The notebook also permits manual scenes with more lobes and bridges.
+
+\paragraph{Where grouping happens.}
+Imagine lowering a brightness threshold on two bright lobes. At some thresholds two islands may appear. At another, a narrow band of pixels may connect them. The encoder examines every distinct observed gray level above the minimum. At each level it keeps pixels at or above the threshold and groups pixels that share a side. For a dark-signal run it reverses the intensity ordering first. The polarity is specified for the run. It discards components touching the image frame and keeps components covering 0.4--45\% of the image.
+
+One measurement tests a particularly diagnostic shape. Within each component, keep only pixels whose distance to the exterior exceeds $0.025N$, where $N$ is the image width in pixels. At $N=128$ this removes a rim 3.2 pixels deep. A thin neck can disappear while the two interiors survive. The encoder records the area ratio of the two largest surviving cores (smaller over larger) and the distance between their centroids divided by $N$. Two substantial, spaced cores inside a single component are evidence for a bridged shape.
+
+The resulting description has eight entries: the two largest component areas as fractions of the image, their smaller-to-larger area ratio, bounding-box occupancy, horizontal and vertical spans divided by $N$, and the two core measurements. Missing measurements contribute zero. The encoder takes each measurement's maximum over applicable components and thresholds. Thus different entries can come from different regions. The output retains evidence for a scene-level decision while discarding the pixel memberships that produced it. Recovering which fragments form a particular stroke would require an output that retains those memberships.
+
+\paragraph{What the VSA encodes.}
+The face encoder in Section 5 binds pixel positions. Here the inputs to binding are the eight region measurements. Write $z_j$ for measurement $j$ after subtracting its training mean and dividing by its training standard deviation (floored at 0.01). In embedding coordinate $k$ the code is
+\[
+ h_k(z)=\frac{1}{\sqrt D}\sum_{j=1}^{8}
+       r_{jk}\cos(\omega_{jk}z_j+\phi_{jk}),\qquad k=1,\ldots,D.
+\]
+Each property has a fixed random sign pattern $r_{jk}\in\{-1,+1\}$ identifying its role. The cosine encodes its value continuously, so a small change in a measurement changes its code smoothly. Frequencies are independent standard normal draws and phases are uniform on $[0,2\pi)$. Multiplication binds each value to its role, addition combines the eight contributions, and $1/\sqrt D$ keeps the expected squared norm on a comparable scale across widths. The random codebook stays fixed throughout fitting and testing.
+
+\paragraph{From distances to a probability.}
+Average the training vectors separately for the two recipes to obtain prototypes $m_0$ (separate) and $m_1$ (joined). Compute
+\[
+ s(h)=\|h-m_0\|^2-\|h-m_1\|^2,\qquad
+ \widehat P(\mathrm{joined}\mid h)=\frac{1}{1+\exp[-(a_Ds(h)+b_D)]}.
+\]
+A positive distance difference means the image is closer to the joined prototype. Each width gets its own slope and intercept from labeled calibration scenes. The fitted linear expression estimates posterior log odds under the benchmark's equal class frequencies. Estimating an absolute image log likelihood, or predicting the calibration for an unseen width, remains open. A logistic regression fitted directly to the eight measurements provides a baseline for the contribution of the VSA representation.
+
+\paragraph{Why compare 64 and 256 coordinates?}
+These are two experimental settings for a fourfold change in representation size. Nothing in the eight measurements or in the number of image pixels requires either value. The implementation uses seed 117 and takes the first 64 coordinates of the same 256-coordinate codebook, with the appropriate normalization for each width. Increasing $D$ therefore adds random samples of the same encoding rule. For a fixed pair of descriptors, their vector inner product averages $D$ independent coordinate contributions before the codebook is fixed. Its sampling standard deviation across codebooks scales as $1/\sqrt D$. Going from 64 to 256 thus halves that source of variability in expectation over codebooks. Classification accuracy also depends on the information in the eight measurements and on calibration.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Readout at $128\times128$ pixels & Accuracy & Brier score\\
+\midrule
+Eight measurements, logistic regression & 69.53\% & 0.1723\\
+64-coordinate VSA & 69.88\% & 0.1720\\
+256-coordinate VSA & 69.88\% & 0.1728\\
+\bottomrule
+\end{tabular}
+\end{center}
+Fitting used 32 geometries and calibration used 16 other geometries, all at $128\times128$. Testing used 24 held-out geometries at 64, 128, and 256 pixels per side with both vector widths at every resolution. The table covers 2,304 test images at one resolution, including repeated lighting and quantization conditions for each geometry. Lower Brier scores indicate smaller squared probability errors. With one codebook and two widths, these measurements establish neither an optimal dimension nor a systematic gain from quadrupling it.
+
+\paragraph{One geometry shows where evidence is lost.}
+For held-out seed 48 at $128\times128$, under uniform lighting with bin width 16 and offset 8, the 256-coordinate model assigned a 2.6\% probability of a bridge to the separate image and 98.2\% to the joined image. Under diagonal lighting with the same bin width and offset 4, the two images differed at 40 pixels and 15 of 40 sampled bridge-edge crossings survived. Yet both images produced eight zeros after component filtering, so both received 56.4\%. Moving only the offset to 12 erased every pixel difference, and both received 31.0\%. In the first failure, some evidence reached the pixels but the descriptor discarded it. In the second, quantization had already erased the distinction. Increasing the embedding width cannot separate identical descriptors. A test of stroke discovery would also need to score which visible fragments the model assigns to the same boundary.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{seed48_bridge_evidence.png}
+\caption{The same lobes and bridge in all three rows (seed 48, bin width 16). The middle panels show the quantized inputs and their predicted bridge probabilities. The count gives the number of pixels that differ between these panels. On the true joined outline, teal marks surviving edge crossings and rust marks crossings erased by quantization.}
+\label{fig:seed48-bridge-evidence}
+\end{figure}
+\clearpage
+
+\subsection{Independent grayscale fields for the background and the signal}
+In the seeded benchmark a single illumination field varies across the image and the signal adds a fixed contrast. The scene editor also allows the background and the signal to have different brightness patterns. A bright stripe can continue across both lobes in scene coordinates and appear only where the signal covers the image.
+
+Let $L_b$ be the background baseline and $L_s$ the signed offset of the signal baseline. The editor accepts finite values satisfying $0\leq L_b+L_s\leq256$. At each pixel center $p$, construct the full fields
+\[
+B(p)=\operatorname{clip}_{[0,256]}(L_b+g_b(p)),\qquad
+S(p)=\operatorname{clip}_{[0,256]}(L_b+L_s+g_s(p)).
+\]
+For geometric coverage $A(p)\in[0,1]$, the image before quantization is
+\[
+I(p)=(1-A(p))B(p)+A(p)S(p).
+\]
+A fully covered pixel takes its value from $S$ alone. A partially covered pixel averages the two field values in proportion to coverage. Both fields use the same image grid ($128\times128$ by default). Moving the crop samples a different part of the same signal pattern. Quantization follows compositing, with the upper endpoint assigned to the final gray bin.
+
+Each layer independently chooses one of four patterns. A uniform field uses zero offset everywhere. A linear ramp has parallel lines of equal brightness at the chosen angle and a signed brightness span. A periodic field adds a sinusoid to that ramp. Its width is the trough-to-peak distance in image widths, its phase is measured in cycles at the image center, and its signed amplitude sets the strength and polarity of the stripes. Setting the ramp span to zero produces pure stripes. A local field sums one to five Gaussian spots, each with its own center, spread, and signed peak. The default local field has one bright spot. In seeded exploration, $L_b$ is sampled between 80 and 176 and $|L_s|$ between 4 and 18, with either sign.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{independent_gray_layers.png}
+\caption{Manual scene with a diagonal background ramp and a vertical periodic signal. The three panels share a gray scale. With $L_b=100$ and $L_s=7$, the signal oscillates around 107 with amplitude 14. It can therefore be darker than the local background along one part of the outline and brighter along another.}
+\end{figure}
+For these scenes the outline diagnostic uses the local sign of $S-B$ at the interior pixel of each boundary crossing. The experiment in Section~\ref{sec:gray-grouping} reports the shared-illumination benchmark. Evaluating grouping accuracy on independently patterned layers remains a separate experiment.
+
+
+\clearpage
+\section{From the pelican bill to whole animal outlines}
+\label{sec:pelican-grouping}
+
+\subsection{The completed pilot scores supplied continuations}
+The two-tone pelican carries the quantization experiment into a more naturalistic image. Some parts of the upper bill rim fall into the same gray bin as the background. Other edges come from the background stripes. The follow-up pilot uses a common line drawing with a gap and compares two equal-ink completions. One follows the rim to the bill tip. The other reaches a stripe, either by a direct path or after following the same initial stretch of rim. The generator uses the source silhouette to place the gap and construct the alternatives. Each scorer receives individual raster images.
+
+For an encoder $f$, write $z(X)=f(X)/\|f(X)\|_2$ for a nonzero embedding of image $X$. The pilot ranks the supplied drawings $D_{\mathrm{tip}}$ and $D_{\mathrm{stripe}}$ by their agreement with a registered pre-quantization grayscale composite $I_{\mathrm{ref}}$:
+\[
+\Delta_f
+=z(I_{\mathrm{ref}})^\top
+ \bigl(z(D_{\mathrm{tip}})-z(D_{\mathrm{stripe}})\bigr).
+\]
+A positive margin favors the bill tip. The reference provides visual information beyond the two-tone input, so this is a test of a reference-based scorer. The proposed image-only inference task below would reserve this reference for evaluation.
+
+The edge scorers use a shared Edge Drawing front end. For a chain $(p_1,\ldots,p_n)$ and a span $m$, each chord from $p_j$ to $p_{j+m}$ contributes one count to the bin for its midpoint and unsigned orientation. The histogram has a $16\times16$ position grid and eight orientation bins per span. The code smooths the counts, takes their square roots, and normalizes the flattened vector. In the linked variant, two outward endpoint tangents $t_a,t_b$ and a unit gap direction $d$ from $a$ to $b$ define $A=\min(t_a^\top d,-t_b^\top d)$. The linker joins the eligible pair with the lowest $r+4(1-A)$, where $r$ is the gap in pixels. Eligibility requires endpoints on different chains, $1\le r\le6$, and $A>\cos(\pi/4)$. The process repeats until no pair qualifies. A separate comparison uses normalized features from three layers of a frozen SqueezeNet 1.1 \cite{iandola2016}.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Scorer & Direct route to stripe & Shared start, then stripe \\
+\midrule
+Centered pixels & 52/76 & 11/76 \\
+SqueezeNet & 59/76 & 75/76 \\
+Short local edges ($m=4$) & 46/76 & 22/76 \\
+Traced contours ($m=4,12,24$) & 43/76 & 43/76 \\
+Contours after joining gaps ($m=4,12,24$) & 49/76 & 41/76 \\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts are correct rankings on 76 eligible layouts out of 192 attempts, all derived from one portrait. The shared-start alternatives match the first 17--25 stroke pixels. The results motivate testing longer-range assignments. They do not establish that the CNN explicitly represents a bill or that its advantage generalizes to another image. The edge histograms and the CNN embeddings are ordinary feature vectors. Section~\ref{sec:pelican-vsa} proposes a factorized VSA representation for a subsequent experiment.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{pelican_bill_tip_comparison.png}
+\caption{One eligible pelican layout with background baseline 152 and stripe phase zero. The grayscale reference becomes the two-tone image when quantized with bin width 128 and bin phase zero. The two completions share an initial stretch of the bill rim and then diverge toward the tip or a background stripe.}
+\label{fig:pelican-tip}
+\end{figure}
+
+\subsection{How OpenCV extracts an ordered edge chain}
+The pilot calls \texttt{detectEdges()} and \texttt{getSegments()} in OpenCV contrib 4.12.0 with the default grayscale settings. The algorithm is Edge Drawing by Topal and Akinlar \cite{topal2012,opencv-ed412}. The code returns ordered lists of integer pixel coordinates. The following describes the stages relevant to those lists.
+
+\paragraph{Smooth and estimate the gradient.}
+For input image $I(x,y)$ with $x$ increasing to the right and $y$ downward, define $J=G_\sigma*I$, where $G_\sigma$ is the normalized $5\times5$ Gaussian filter and $\sigma=1$ pixel. The absolute Prewitt responses and strength are
+\begin{align*}
+g_x(x,y)&=\left|\sum_{k=-1}^{1}[J(x+1,y+k)-J(x-1,y+k)]\right|,\\
+g_y(x,y)&=\left|\sum_{k=-1}^{1}[J(x+k,y+1)-J(x+k,y-1)]\right|,\\
+M(x,y)&=g_x(x,y)+g_y(x,y).
+\end{align*}
+The strength threshold is $T=20$. At pixels with $M\ge T$, the estimated edge is vertical if $g_x\ge g_y$, since the intensity changes more strongly across columns. Otherwise the estimated edge is horizontal.
+
+\paragraph{Pick anchors across the gradient ridge.}
+Let $e_x=(1,0)$ and $e_y=(0,1)$. Use the direction normal to the estimated edge, $n=e_x$ for a vertical edge and $n=e_y$ for a horizontal edge. An interior pixel $p$ is an anchor if
+\[
+M(p)\ge T,\qquad M(p)-M(p-n)\ge T_a,\qquad M(p)-M(p+n)\ge T_a.
+\]
+OpenCV defaults to $T_a=0$ and scans at interval one. The non-strict inequalities allow equal-strength neighbors on a ridge. They also allow a background stripe with enough contrast to seed a chain.
+
+\paragraph{Trace along the ridge.}
+Start with anchors in descending order of $M$. Trace along both directions of the estimated edge. For example, while stepping right, the three forward candidates are
+\[
+\mathcal{N}_{\rightarrow}(p)=
+\{p+e_x,\ p+e_x-e_y,\ p+e_x+e_y\}.
+\]
+The code first checks those three positions in that order for an anchor or previously traced edge. If none is marked, it picks a pixel of maximum $M$ among the three with implementation-defined tie handling. A trace stops when the chosen pixel is already traced or has $M<T$. When the edge changes orientation, OpenCV explores branches along the new axis and assembles ordered paths from the resulting trace tree. The default minimum path setting is 10 pixels. The result $C_i=(p_{i,1},\ldots,p_{i,n_i})$ supplies the geometry for our later comparison. The separate six-pixel linker described above tests whether two of these returned chains can be continued across a gap.
+
+\subsection{What disappears when the broad stripes turn dark?}
+\label{sec:whole-outline}
+An interrupted stripe can provide evidence about a boundary even where the animal's own outline has disappeared. Several stripes ending along an arc, for example, could constrain the back of a head. We tested the first requirement for this idea: a measurable part of the true outline must disappear close to a visible stripe interruption.
+
+We used eleven source portraits, each with one plain view and three striped views at $128\times128$ pixels. The first version shifted stripes by half a cycle. The revised version replaces that view with a negative of the background. Before adding the animal, we replace each background intensity $B$ by $255-B$. The same broad bands thus change from light to dark at the same locations. The other two striped views show the original pattern and a $90^\circ$ rotation. After combining the layers, we apply the same two-tone cutoff to every view. Figure~\ref{fig:wide-dark} shows the comparison for three animals with dark outlines.
+
+\begin{figure}[htbp]
+\centering
+\newcommand{\portraitview}[1]{\includegraphics[width=.16\linewidth]{../outputs/animal_outline_benchmark_wide_dark/stimuli/#1.png}}
+\begin{tabular}{@{}lccc@{}}
+ & Platypus & Cow & Snake \\
+Original & \portraitview{development/image_029} & \portraitview{check/image_019} & \portraitview{development/image_003} \\
+Wide dark & \portraitview{development/image_004} & \portraitview{check/image_002} & \portraitview{development/image_038}
+\end{tabular}
+\caption{Follow the top of the platypus head or the outer edges of the cow's ears from one row to the other. Each pair uses the same portrait and stripe geometry. Reversing the background changes which stretches of the animal meet a band of the same tone.}
+\label{fig:wide-dark}
+\end{figure}
+
+For screening, the reference is the outer boundary of the largest cutout region at 50\% opacity. At a lost boundary pixel, the original gray value differed from an adjacent exterior pixel by at least eight levels, but the displayed $3\times3$ neighborhood is uniform. Each qualifying striped view had at least six consecutive lost outline pixels, a verified stripe interruption within ten boundary steps of that stretch, and at least two interruptions eight or more pixels apart. We checked interruptions against the known background on both sides of the silhouette. We allowed up to four background settings per portrait. All eleven portraits qualified in the revised set, including the previously excluded bullfrog. Six portraits are for development, two for checking (cow and dog), and three are in reserve. This gives 44 images from eleven distinct portraits.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Original stripes & Wide dark stripes & Repair locations \\
+\midrule
+Platypus & 53/267 (19.9\%) & 154/267 (57.7\%) & 11 \\
+Cow      & 50/342 (14.6\%) & 149/342 (43.6\%) & 13 \\
+Snake    & 23/307 (7.5\%)  & 96/307 (31.3\%)  & 7 \\
+\bottomrule
+\end{tabular}
+\caption{Points on the reference outline that lost contrast in a dark band, divided by all sampled points on that outline. These counts include losses away from stripe ends. The last column counts distinct locations used in the paired repair test.}
+\label{tab:wide-dark}
+\end{table}
+
+\subsection{Does the pixel VSA reward restoring a hidden contour?}
+We tested supplied drawings at the 31 locations in Table~\ref{tab:wide-dark}. In each eligible stretch that disappeared into a broad dark band, we selected the middle six boundary pixels. We tested those same coordinates in both backgrounds. To construct the partial drawing for each view, we kept true boundary pixels whose displayed neighborhood contained an edge and cleared the six selected positions. One candidate put the stroke back in its true position. The other placed an identical stroke four pixels away, entirely off the true outline. The source silhouette supplied the candidates and the scoring reference. No category hint entered this comparison.
+
+The pixel VSA from Section~5 scored each candidate by the squared distance between its code and the complete outline's code. It received line drawings. The background affected which other fragments survived in the partial drawing. The correct repair ranked first at all 31 locations in both views for each of eight random codebooks of dimension 512. Ordinary squared pixel error also favored the correct repair by exactly 12 at every location: displacing the stroke leaves six true pixels missing and adds six incorrect ones.
+
+The wide dark bands therefore hid substantially more outline on these three portraits. For each animal, the change in the VSA's average advantage for the correct repair was positive with some codebooks and negative with others. The test shows that the pixel VSA can score a supplied repair against the reference. Whether a viewer or a model uses interrupted stripes to discover the missing shape and its location is a separate question.
+
+\subsection{Proposed step 1: bind geometry to position}
+\label{sec:pelican-vsa}
+Resample each ordered chain $C_i$ at equal arc-length intervals, using image coordinates normalized by the image dimensions. Let $x_i$ denote its midpoint and let $z_{ij}$ denote a geometric measurement, such as length, a turning angle at a specified arc-length position, or a chord displacement. A canonical tracing direction, for example the direction from the lexicographically smaller endpoint, keeps the descriptor independent of which end OpenCV reports first. Retain both endpoints and their outward tangents for candidate generation. The role $r_j$ identifies the measurement and, where relevant, its location in arc-length order. This preserves information about where a bend occurs within the chain.
+
+As one choice, use complex unit phasors. For a standardized scalar $z$, set $\phi(z)_k=\exp(\mathrm{i}\omega_k z)$ with $\omega_k\sim\mathcal{N}(0,\sigma_\omega^2)$. This is the complex form of a random Fourier feature map \cite{rahimi2007}. Its average similarity varies smoothly, since
+\[
+\E_{\omega}\!\left[\operatorname{Re}
+       \bigl(\overline{\phi(z)_k}\,\phi(z')_k\bigr)\right]
+ =\exp\!\left[-\tfrac12\sigma_\omega^2(z-z')^2\right].
+\]
+For a turning angle, use its sine and cosine as a pair of measurements to preserve periodicity. For location, use $P(x)_k=\exp(\mathrm{i}\,a_k^\top x)$ with fixed spatial frequencies $a_k$. Then $P(x+\delta)=P(x)\odot P(\delta)$, so translation by $\delta$ can be expressed as binding. With fixed independent unit-phasor role vectors $r_j$, define the chain and scene codes by
+\[
+ K_i=\sum_j r_j\odot\phi(z_{ij}),\qquad
+ v=\operatorname{unit}\!\left(\sum_i w_i\,P(x_i)\odot K_i\right),
+ \qquad \operatorname{unit}(u)=u/\|u\|_2\quad(u\ne0).
+\]
+Here $\odot$ is elementwise multiplication, and $w_i$ can initially be one for each chain. Multiplication binds geometry to its role and location. Addition bundles measurements and chains \cite{kanerva2009,renner2024}. Fix the codebook across all trials. A view yielding no chains is treated as missing contour evidence. Section~\ref{sec:matched-grouping} compared separate codes for three cues. Bundling all chains into the single scene vector $v$ remains a proposed experiment.
+
+\subsection{Proposed step 2: infer which fragments belong together}
+For an ambiguous endpoint, let $g$ specify a continuation to another endpoint or an open gap. Candidate generation can use endpoint position and tangent estimated from the observed chains. Eligibility should allow short and longer paths under study. It can retain competing bill-like and stripe-like completions. A candidate model specifies what chains its geometry would make visible after rendering and quantization. One initial visual score is
+\[
+s_g=-\|v-\mu_g\|_2^2,\qquad
+\mu_g=E\!\left(\mathrm{ED}\!\left(Q_\eta(R(g,\eta))\right)\right).
+\]
+Here $R$ renders the scene, $Q_\eta$ models the known quantization setting, $\mathrm{ED}$ traces its predicted edges, and $E$ applies the same VSA encoder as for $v$. The nuisance parameters $\eta$ describe lighting and other scene conditions. For an initial controlled test they can be fixed. A probabilistic model could instead average $p(v\mid g,\eta)$ over plausible $\eta$. If two alternatives predict identical observable evidence, their scores tie even if their hidden paths differ.
+
+With a few candidates, enumerate each and compare scores. For a larger search, a resonator would require a generative factorization of a particular chain or relation code $u$. For example, suppose learning supplies a dictionary of unit-phasor codes for shape $k$, placement $x$, and grouping relation $g$, and the relation to retrieve is approximately $u\simeq d(k)\odot P(x)\odot L(g)$. One Renner-style update for the shape is
+\[
+\widehat d^{\,t+1}=f\!\left(
+D D^{*}\bigl[u\odot\overline{\widehat P^{\,t}}
+              \odot\overline{\widehat L^{\,t}}\bigr]\right).
+\]
+Here $D$ is the shape codebook matrix, $D^*$ is its conjugate transpose, and $f$ is a normalization or projection to unit phasors. The other modules exchange estimates in the same manner, each unbinding the other factors before comparing against its own codebook \cite{renner2024,frady2020}. This update assumes that the variables are recoverable from the bound code. The bundle of observed chains alone does not supply a factor for $g$. Testing the factorization requires a model that predicts the effects of each relation on the observable chain codes, plus isolation of the chain or relation of interest when several are superposed.
+
+\subsection{Proposed step 3: let hints revise grouping probabilities}
+For the first test, keep the image and its observed chains fixed and vary the hint. Let $z=T(v)$ be the visual statistic used for calibration, such as the vector of candidate scores. Let $p(g)$ be the prior and $p(h\mid g)$ the chance of receiving hint $h$ under that grouping. Assuming the image and hint are conditionally independent given $g$, a direct readout is
+\[
+p(g\mid z,h)\propto p(z\mid g)\,p(h\mid g)\,p(g).
+\]
+A classifier calibrated on separate simulated scenes can estimate $q(g\mid z)$ under known calibration class frequencies $\pi_g>0$. By Bayes' rule, $p(z\mid g)/p(z)\approx q(g\mid z)/\pi_g$ if those simulations represent the intended observation model \cite{cranmer2015}. For bill and stripe continuations $g_b,g_s$ the resulting log odds are
+\begin{align*}
+\log\frac{p(g_b\mid z,h)}{p(g_s\mid z,h)}
+&\simeq
+\log\frac{q(g_b\mid z)}{q(g_s\mid z)}
+-\log\frac{\pi_{g_b}}{\pi_{g_s}}
++\log\frac{p(g_b)}{p(g_s)}
++\log\frac{p(h\mid g_b)}{p(h\mid g_s)}.
+\end{align*}
+A binary hint that names the right continuation with probability $0.8$ supplies $4{:}1$ evidence for the named continuation. At equal priors, visual evidence stronger than $4{:}1$ in the other direction overturns it. A missing hint contributes zero log evidence when absence has the same probability under both candidates. If a recurrent search uses the hint to initialize or prioritize candidates, the final odds still count that message once.
+
+The evaluation would hold out entire scenes, keep the grayscale reference for scoring the inferred continuation, and compare the same input with absent, correct, and misleading hints. Useful measurements are the posterior probability of the correct fragment assignment, the location of the inferred path, and the frequency with which a cue creates a false link to a stripe. An explicit chain descriptor and the current histogram scorer provide baselines alongside the proposed VSA. This tests whether the new representation preserves the information needed to change a grouping, while the completed pelican pilot establishes performance on supplied drawings.
+
+For a whole-portrait test, the proposed resonator would infer both the shape of a missing contour and its placement from the observed fragments, with the option to leave the gap open. On small examples we can score every candidate against the observed image and check whether the resonator finds the same solution. The source outline would be revealed after inference to measure error. With observers, we would show the same image under absent, correct, or misleading category hints and measure where their traces diverge. Our prediction is local: where several stripe endings constrain an outline, traces should agree across hints. Where several outlines fit the pixels, the cue may move part of a trace toward the hinted shape. This human tracing experiment and the resonator search remain proposals.
+
+The parts of this question have precedents. Froyen, Feldman, and Singh compared competing assignments of contour elements and predicted missing boundaries from global shape \cite{froyen2015}. Hu and Niebur modeled how feedback can change the grouping of edges \cite{hu2017}. Neubert and Schubert bound local image descriptors to their positions for scene comparison \cite{neubert2021}. The experiment proposed here asks whether an encoding of ordered fragments preserves enough evidence to predict which particular repair a fallible hint will favor.
 
 \begin{thebibliography}{99}
 \bibitem{schwiedrzik2018}
@@ -536,5 +815,39 @@ J. Xu, M. D. Collins, and V. Singh. Incorporating user interaction and topologic
 \bibitem{cranmer2015}
 K. Cranmer, J. Pavez, and G. Louppe. Approximating likelihood ratios with calibrated discriminative classifiers. 2015.
 \url{https://arxiv.org/abs/1506.02169}.
+
+\bibitem{topal2012}
+C. Topal and C. Akinlar. Edge Drawing: A combined real-time edge and segment detector.
+\emph{Journal of Visual Communication and Image Representation}, 23(6), 862--872, 2012.
+\href{https://doi.org/10.1016/j.jvcir.2012.05.004}{doi:10.1016/j.jvcir.2012.05.004}.
+
+\bibitem{opencv-ed412}
+OpenCV contributors. Edge Drawing implementation, OpenCV contrib 4.12.0.
+\url{https://github.com/opencv/opencv_contrib/blob/4.12.0/modules/ximgproc/src/edge_drawing.cpp}.
+
+\bibitem{iandola2016}
+F. N. Iandola et al. SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and $<0.5$ MB model size.
+\url{https://arxiv.org/abs/1602.07360}.
+
+\bibitem{kanerva2009}
+P. Kanerva. Hyperdimensional computing: An introduction to computing in distributed representation with high-dimensional random vectors.
+\emph{Cognitive Computation}, 1, 139--159, 2009.
+\href{https://doi.org/10.1007/s12559-009-9009-8}{doi:10.1007/s12559-009-9009-8}.
+
+\bibitem{rahimi2007}
+A. Rahimi and B. Recht. Random features for large-scale kernel machines.
+\emph{Advances in Neural Information Processing Systems}, 20, 2007.
+\url{https://papers.neurips.cc/paper_files/paper/2007/hash/013a006f03dbc5392effeb8f18fda755-Abstract.html}.
+\bibitem{froyen2015}
+V. Froyen, J. Feldman, and M. Singh. Bayesian hierarchical grouping: Perceptual grouping as mixture estimation. \emph{Psychological Review}, 122, 575--597, 2015.
+\url{https://doi.org/10.1037/a0039540}.
+
+\bibitem{hu2017}
+B. Hu and E. Niebur. A recurrent neural model for proto-object based contour integration and figure-ground segregation. \emph{Journal of Computational Neuroscience}, 2017.
+\url{https://doi.org/10.1007/s10827-017-0659-3}.
+
+\bibitem{neubert2021}
+P. Neubert and S. Schubert. Hyperdimensional computing as a framework for systematic aggregation of image descriptors. CVPR, 2021.
+\url{https://arxiv.org/abs/2101.07720}.
 \end{thebibliography}
 \end{document}

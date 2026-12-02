@@ -584,3 +584,17 @@ Read it in order: after seeing the image, how plausible is the familiar width? T
 **My clarifications.** Undo Quantization and Ctrl+Z restore the cached grayscale image from before quantization. The 90-degree buttons preserve exact pixel values. Other angles use interpolation and fill exposed corners with white.
 
 **You restating your clarified intentions.** You wanted to rotate the image before selecting a crop and still be able to edit individual pixels once it is 128 × 128.
+
+## December 2, 2026 — Publishing the updated writeup
+
+**You asked** to publish the writeup after the pixel editor update.
+
+**I did** prepare the TeX source, PDF, and three newly tracked figures for publication. A clean build reproduced all 31 rendered pages and resolved the figures and references. [Writeup PDF](writeup/closure_experiment.pdf) · [TeX source](writeup/closure_experiment.tex)
+
+**What needed a plain-language explanation.** The PDF can be read directly. The TeX source and figures let readers rebuild it.
+
+**Your new ideas and questions.** This request was about publishing the revised writeup.
+
+**My clarifications.** The writeup reports the completed comparisons of supplied contour repairs. It presents the search for missing contours and the human tracing experiment as proposals.
+
+**You restating your clarified intentions.** You asked to publish the writeup as well as the updated editor.
