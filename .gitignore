@@ -10,3 +10,4 @@ venv/
 /tools/notebooks/build_face_completion_learned_priors.py
 participant_sessions/
 /Poster/Written_parts/
+/AGENTS.md
