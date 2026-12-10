@@ -58,7 +58,9 @@ Tangent, arc length and chord & A tangent gives the local direction of a chain. 
 Reference outline and repair & The reference outline traces the outside of the source cutout. A repair supplies a stroke across a gap. To score a repair we can compare its drawing with that reference. \\
 Stripe interruption & An edge of a stripe is visible outside the animal and disappears where the same background pattern would have continued inside the silhouette. Several such endings can constrain a missing outline. \\
 Outline coverage and path tolerance & Coverage is the fraction of true outline pixels within two pixels of a guess. A proposed path passes when both ends are within two pixels of the reference arc and at least 80\% of each curve lies within two pixels of the other. \\
-Signed curvature and local-curve VSA & Signed curvature measures how sharply a chain turns and to which side as one traces it. The local-curve VSA records direction and signed curvature at seven ordered positions along an arc. \\
+Heading and signed curvature & Heading is the direction of travel along a chain. Signed curvature is the angle turned per pixel traveled. Its sign gives the side of the turn. \\
+Arc slot and local-curve VSA & The local-curve vector records heading and signed curvature at seven interior positions called slots, spaced by one eighth of the arc length. Half-slot tolerance sets the scale for position similarity to half that spacing. \\
+Random Fourier features & Cosines of randomly chosen weighted sums of measurements, each with a fixed starting angle. Similar measurements tend to give similar vectors of cosine values. \\
 Gestalt closure and visible return & Closure is the inference that separated fragments continue around a common outline. A visible return occurs when the chains at opposite sides of a gap can be followed back to each other's tips around the outside. \\
 Matched scoring and bend shuffle & Matched scorers receive the same measurements, candidates and weights. A bend shuffle rearranges the interior measurements along a visible chain while keeping their values and the endpoints fixed. \\
 Two-choice trial and cubic join & A disk hides a gap, and the model chooses which of two visible tips continues the starting chain. A cubic join is a smooth curve whose direction at each end follows the measured edge. \\
@@ -788,9 +790,108 @@ Mean outline coverage across the 18 striped views rose from 14.2\% with edges al
 We then kept all 256 pairs of stops fixed. Each pair offered a straight path and four curves whose midpoints bowed to either side by 10\% or 20\% of the distance between the stops. The rule could also leave the gap open. It scored each path by comparing the stripe pattern on either side and its alignment with neighboring stops. Straight lines passed the two-pixel path test on 150 pairs. At least one candidate passed on 176 pairs, but the image-based rule selected a passing path on only 128 and drew a connection every time. Whole-outline coverage fell to 37.8\%. Of the 80 pairs where every path failed, 69 already had an endpoint more than two pixels from the outline.
 
 \subsection{Can a scorer recognize the right bend a pixel away?}
+\label{sec:local-curve}
 Here we supplied the reference arc to the scorer to test what its representation preserves. Scoring exact pixel overlap favored blank over all five drawn paths on 189 of 256 gaps, with 16 further ties. The pixel VSA favored blank outright on 187--198 gaps across eight random codebooks. Starting from blank, a proposed stroke removes one error for each true pixel it covers and adds one for each pixel it draws beside the outline.
 
-The local-curve VSA represents the direction and signed curvature at seven successive positions along an arc. We smooth the pixel staircase over at most 1.25 pixels before measuring. Similar measurements produce similar vectors. Binding each vector to its position along the arc preserves the order of turns. In six controls the nearby candidate followed the reference bend one or two pixels away, sharing exactly its two endpoints. Across all eight codebooks, the local-curve VSA preferred that candidate to blank, a straight line, a deeper bend and the opposite bend. The pixel VSA preferred blank to the nearby curve in all 48 comparisons.
+\paragraph{What does the local-curve VSA measure?}
+Imagine sliding the entire stroke one pixel to the right. Its pixel coordinates change, but as we trace it we still face the same direction and turn by the same amount at each point. We can measure both quantities by walking along the stroke.
+
+When the chain comes from OpenCV, we interpret its integer coordinates as pixel centers. The trace places a point at the center of each reported pixel. For example, the step from $(4,5)$ to $(5,5)$ is one pixel long, while the diagonal step from $(4,5)$ to $(5,6)$ has length $\sqrt{1^2+1^2}=\sqrt{2}$. For a proposed curve we start with the sampled $(x,y)$ coordinates supplied by the curve generator, which can already be fractional.
+
+After removing consecutive duplicate points, call the input coordinates $q_0,\ldots,q_m$. An empty chain or a chain with one distinct point has no direction and is handled as blank. For a longer chain, the distance walked from the start to $q_k$ is $s_k$. We compute it by adding the length of one segment at a time,
+\[
+ s_0=0,\qquad s_k=s_{k-1}+\|q_k-q_{k-1}\|,\qquad L=s_m.
+\]
+To find the point at distance $s$ between $s_k$ and $s_{k+1}$, we take the corresponding fraction of the straight segment,
+\[
+ q(s)=(1-\lambda)q_k+\lambda q_{k+1},
+ \qquad
+ \lambda=\frac{s-s_k}{s_{k+1}-s_k}.
+\]
+For example, halfway along the diagonal from $(4,5)$ to $(5,6)$ lies the point $(4.5,5.5)$. Such fractional coordinates describe the interpolated trace through pixel centers.
+
+We evaluate $q(s)$ at 65 distances $s=rL/64$ for $r=0,\ldots,64$. To smooth the staircase of a pixel edge, we take a Gaussian weighted average of the sampled coordinates. Its standard deviation is $\min(1.25,L/8)$ pixels along the original trace, or $\min(1.25,L/8)/(L/64)$ in sample intervals. To keep each endpoint fixed, we extend the samples beyond that end by point reflection. For example, if $q_0^*$ and $q_1^*$ are the first two interpolated samples, the first sample added before the start is $2q_0^*-q_1^*$. Its displacement from the endpoint cancels the displacement of $q_1^*$ in the centered weighted average.
+
+We keep every eighth smoothed point, giving nine points $p_0,\ldots,p_8$. Their sampling distances on the original trace are $iL/8$ for $i=0,\ldots,8$. The seven interior positions $i=1,\ldots,7$ are the \textbf{arc slots}. The interval between slots is $\Delta=L/8$. Each slot contributes one heading and one signed curvature measurement to the encoder, which then uses all seven measurements to construct the 512-component vector. The eight segments between the retained points give eight directions,
+\[
+ t_i=\frac{p_i-p_{i-1}}{\|p_i-p_{i-1}\|},\qquad i=1,\ldots,8.
+\]
+At each of the seven interior points we have both an incoming direction $u=t_i$ and an outgoing direction $v=t_{i+1}$. Their sum points halfway between them. Their dot product gives the cosine of the turn and $u_xv_y-u_yv_x$ gives its signed sine. Taking the angle from these two values gives
+\begin{equation}
+ h_i=\frac{u+v}{\|u+v\|},\qquad
+ \theta_i=\operatorname{atan2}(u_xv_y-u_yv_x,\,u^\top v),\qquad
+ \kappa_i=\frac{\theta_i}{\Delta}.
+\end{equation}
+Here $h_i$ is the heading and $\kappa_i$ is the signed curvature in radians per pixel. For example, turning $0.24$ radians over four pixels gives $\kappa_i=0.06$. The implementation bounds each direction denominator below by $10^{-12}$ to handle a zero vector.
+
+\paragraph{How different are two bends?}
+We put the two heading coordinates and the curvature on comparable scales. For a chain $A$, the measurement at position $i$ is
+\begin{equation}
+ f_i(A)=\left(\frac{h_{i,x}}{a},\,\frac{h_{i,y}}{a},\,\frac{\kappa_i}{0.06}\right),
+ \qquad a=2\sin(25^\circ/2).
+\end{equation}
+We choose $25^\circ$ as the heading scale and $0.06$ radians per pixel as the curvature scale. These settings control how strongly heading and curvature differences affect similarity. Two unit headings $25^\circ$ apart have squared distance $2-2\cos(25^\circ)=4\sin^2(12.5^\circ)\simeq0.1874$. In $f_i$, we divide both heading coordinates by $a=2\sin(12.5^\circ)$, so the heading contributes $0.1874/a^2\simeq1$ to the squared distance between the scaled measurements. This contribution is exactly one at $25^\circ$. At $50^\circ$ it is about $3.81$, since the squared distance between unit headings grows as $4\sin^2(\alpha/2)$ for separation $\alpha$. A curvature difference of $0.06$ radians per pixel adds one to the same squared distance. The direct comparison averages the seven similarities in tracing order,
+\begin{equation}
+ S(A,B)=\frac{1}{7}\sum_{i=1}^7
+ \exp\!\left[-\tfrac12\|f_i(A)-f_i(B)\|^2\right].
+ \label{eq:curve-direct}
+\end{equation}
+An exact local match contributes $1$ to the sum. If only the heading differs by $25^\circ$, the contribution falls to $e^{-1/2}\simeq0.607$.
+
+\paragraph{How do seven measurements become one vector?}
+For each coordinate $d=1,\ldots,512$, we draw three independent standard normal weights $\omega_d$ and a starting angle $b_d$ uniformly from $[0,2\pi)$. We use the same draws for every position and every curve in a comparison. First we encode each measurement with a cosine. Then we multiply by a sign $r_{id}$ drawn independently with equal chances of $+1$ and $-1$ and fixed for that position and coordinate. Finally we add the seven contributions and divide the resulting vector by its length,
+\begin{equation}
+ c_{id}(A)=\cos\!\left(\omega_d^\top f_i(A)+b_d\right),\qquad
+ H_d(A)=\sum_{i=1}^7 r_{id}c_{id}(A),\qquad
+ V(A)=\frac{H(A)}{\|H(A)\|}.
+ \label{eq:curve-code}
+\end{equation}
+The position $i$ tells us how far we have walked along the arc. For example, $i=2$ is one quarter of the way along it. Without the signs, exchanging the second and sixth measurements would leave the sum unchanged. Each slot gets a fixed sign pattern. This is the same kind of assignment as giving each category a separate random code. The geometry uses the shared cosine map instead because nearby numerical measurements should have similar codes.
+
+To see why the dot product compares corresponding bends, expand one coordinate of the two sums. Averaging over the random signs cancels terms from different positions, since $\E[r_{id}r_{jd}]=0$ for $i\ne j$, while $r_{id}^2=1$. Thus
+\[
+ \E_r[H_d(A)H_d(B)]=\sum_{i=1}^7 c_{id}(A)c_{id}(B).
+\]
+For a matching position, averaging the cosine product over the starting angle leaves half the cosine of the difference. Averaging over the normal weights then gives the random Fourier feature identity~\cite{rahimi2007}. With $\delta_i=f_i(A)-f_i(B)$,
+\[
+ \E_{\omega,b}[c_{id}(A)c_{id}(B)]
+ =\tfrac12\E_\omega[\cos(\omega_d^\top\delta_i)]
+ =\tfrac12\exp(-\|\delta_i\|^2/2).
+\]
+Consequently $\E[H(A)^\top H(B)]=(512\cdot7/2)S(A,B)$. Setting $B=A$ gives the expected squared length $512\cdot7/2$. Dividing by the two actual lengths gives $V(A)^\top V(B)\approx S(A,B)$. With 512 coordinates the agreement varies across codebooks.
+
+\paragraph{Why project the three measurements together?}
+At one position, let $\delta_x,\delta_y,\delta_\kappa$ be the differences between the three scaled measurements in $f_i(A)$ and $f_i(B)$. Write $K_j=\exp(-\delta_j^2/2)$ for the similarity of one coordinate $j$. The local similarity in Equation~\eqref{eq:curve-direct} is the product of these three scores,
+\[
+ \exp\!\left[-\tfrac12(\delta_x^2+\delta_y^2+\delta_\kappa^2)\right]
+ =K_xK_yK_\kappa.
+\]
+If we encode each coordinate in its own unit-length 512-component vector, concatenating the three vectors and dividing by $\sqrt{3}$ gives a unit vector with 1,536 components. Its dot product averages the three separate dot products, which approximate $K_x$, $K_y$, and $K_\kappa$. For instance, if the headings agree and the curvature differs by $0.18$ radians per pixel, then $K_x=K_y=1$ and $K_\kappa=e^{-3^2/2}\simeq0.011$. The product gives about $0.011$, while the average gives about $0.670$. The product gives a close match only when both the heading and the curvature agree closely at that position.
+
+We could also compute three separate dot products and multiply them at each position before averaging over the arc. The joint projection represents that product in one set of coordinates. Binding each position and adding as in Equation~\eqref{eq:curve-code} then lets a single dot product between two 512-component arc vectors approximate the average of those products.
+
+\paragraph{Which end do we start from?}
+Reversing the trace reverses the order of the measurements and changes the signs of both heading and turn. Write $A^-$ for this trace, so $f_i(A^-)=-f_{8-i}(A)$. For two nonempty curves the squared distance between their unit vectors is
+\[
+ d(A,B)=\|V(A)-V(B)\|^2=2-2V(A)^\top V(B).
+\]
+We try both ways of pairing the endpoints. For each pairing we average the errors obtained by starting from either end, then keep the smaller average,
+\begin{equation}
+ E_{\rm curve}(A,B)=\min\left\{
+ \frac{d(A,B)+d(A^-,B^-)}{2},\
+ \frac{d(A,B^-)+d(A^-,B)}{2}\right\}.
+ \label{eq:curve-error}
+\end{equation}
+This makes the score independent of which end was traced first even for a single codebook. A blank or a single point has no direction and receives the zero vector. Comparing it with a unit vector gives error $1$, and comparing two blanks gives $0$.
+
+\paragraph{A displaced bend.}
+In the first control, the arc spanned 24 pixels. Moving its interior by one or two pixels left only the endpoints in common. With codebook seed 0 the dot products for the same endpoint pairing were $0.8081$ and $0.8038$. The opposite pairing gave $0.0416$ and $0.0705$. The first pairing therefore gave the smaller error,
+\[
+ E_{\rm curve}=2-2\left(\frac{0.8081+0.8038}{2}\right)\simeq0.3881.
+\]
+The nearby bend beat the deeper bend ($0.482$), straight line ($0.722$), blank ($1$) and opposite bend ($1.477$). In particular, beating blank requires an average dot product above $0.5$ for at least one pairing.
+
+In six controls the nearby candidate followed the reference bend one or two pixels away, sharing exactly its two endpoints. Across all eight codebooks, the local-curve VSA preferred that candidate to blank, a straight line, a deeper bend and the opposite bend. The pixel VSA preferred blank to the nearby curve in all 48 comparisons.
 
 With blank available on the portrait gaps, the local-curve VSA selected a passing path on 101--115 of the 176 pairs where one was available, compared with 54--65 for the pixel VSA. When a connection was required, the pixel VSA selected a passing path on 167--172 pairs and the local-curve VSA on 155--162. Similarity of shape gives a displaced continuation credit. The position of the connection still matters.
 
@@ -804,6 +905,8 @@ The portrait benchmark contained 136 trials across the six development animals, 
 
 \paragraph{What changed when the same measurements were encoded as vectors?}
 The revised Step~4 comparison gave both scorers the same two joins and equal weights on three measurements. The first measured tip distance relative to the disk diameter. The second compared each end of a proposed bend with up to ten pixels of visible chain reflected across a line perpendicular to the tip direction. The third tested for an outside return, either directly or through one additional visible fragment. Each short join outside the disk could span at most six pixels. The direct rule compared positions and bends numerically. The VSA compared vector codes for those same measurements. Both rules used the same search for eligible fragments.
+
+For the second measurement, $A$ is the reflected visible chain and $B$ is the proposed continuation. We trace both from the same tip into the gap, so the tip fixes the pairing. We compare $S(A,B)$ from Equation~\eqref{eq:curve-direct} with $V(A)^\top V(B)$ from Equation~\eqref{eq:curve-code}. Here a larger similarity favors the join. The hidden reference arc used in Section~\ref{sec:local-curve} enters only during grading.
 
 \begin{table}[htbp]
 \centering
@@ -833,10 +936,65 @@ Adding outside-route evidence changed six direct portrait choices, correcting fi
 \label{fig:matched-chain-examples}
 \end{figure}
 
-The next controls would put a second break in the outside route and move a distant fragment while keeping both local joins fixed. A separate comparison would supply the correct destination, offer several shapes, and score the chosen curve. These tests and the resonator that would jointly infer grouping, shape and placement remain planned. The cow and dog remain reserved for checking the grouping rules after development.
+Follow-up controls put a second break in the outside route and moved a distant fragment while keeping the two local joins fixed. Later comparisons offered several shapes for each supplied tip. The half-slot comparison below reused that shape menu in a separate benchmark of natural gaps. A model that jointly infers grouping, shape and placement from visible fragments remains proposed. The cow and dog remain reserved for checking the grouping rules after development.
 
 Trials and matched decisions are in \path{outputs/edge_chain_choices/} and \path{outputs/matched_chain_scores/}.
 
+\clearpage
+\subsubsection{Can a bend match slightly earlier or later along the arc?}
+\label{sec:half-slot}
+For each end of a proposed join, the local scorer compares the two short curves traced away from that tip into the gap. We take a common initial distance of at most ten pixels, limited by the shorter of the visible trace and the corresponding half of the join. We sample both curves at 33 equal distances over that window and reflect the visible samples into the gap using the direction measured five pixels into the visible chain. The local feature code then computes the length $L$ of each resampled chain and extracts its seven slots as in Section~\ref{sec:local-curve}. For a measured length of ten pixels, consecutive slots are $10/8=1.25$ pixels apart along the trace, so half a slot is $10/16=0.625$ pixels. The spacing scales with the measured length.
+
+\paragraph{What does half a slot change?}
+The fixed sign patterns in Equation~\eqref{eq:curve-code} make different slots contribute zero on average. In this comparison we instead add position as a fourth numerical input to the cosine projection. For a slot $i$ of curve $A$, the input is
+\[
+ \widetilde f_i(A) = \bigl(f_i(A), (i-1)/\sigma_p\bigr),
+ \qquad \sigma_p=0.5.
+\]
+The three coordinates of $f_i(A)$ describe heading and curvature. The new coordinate counts distance along the arc in units of $\sigma_p$ slots. We use $i-1$ because the code numbers the seven slots from zero through six. The value $0.5$ sets the width of the position comparison. Both variants still measure the same seven points.
+
+For two slots $i$ and $j$, the squared difference splits into its geometry and position terms. Taking the exponential turns their sum into a product,
+\begin{equation}
+ \begin{aligned}
+ K_{ij}(A,B)
+ &=\exp\!\left[-\tfrac12\|\widetilde f_i(A)-\widetilde f_j(B)\|^2\right]\\
+ &=\underbrace{\exp\!\left[-\tfrac12\|f_i(A)-f_j(B)\|^2\right]}_{\text{bend similarity}}\,
+   \underbrace{\exp\!\left[-\frac{(i-j)^2}{2\sigma_p^2}\right]}_{\text{position weight}}.
+ \end{aligned}
+ \label{eq:half-slot-local}
+\end{equation}
+If two bends have the same heading and curvature, the bend factor is one. At the same slot, the position factor is also one. One slot apart, the position factor is $\exp[-1/(2\cdot0.5^2)]=e^{-2}\simeq0.1353$. Two slots apart, it is $\exp[-4/(2\cdot0.5^2)]=e^{-8}\simeq0.000335$. Thus a matching bend a slot away gets about 14\% of the weight of the same match at the same slot, before normalizing the full arc score.
+
+\paragraph{How does one dot product compare all pairs of slots?}
+In the half-slot experiment we add the seven cosine vectors directly. The fourth input carries position, so we omit the independent sign patterns used for exact slots. With one independent random weight per input coordinate and a shared starting angle $b_d$ for each output coordinate $d$, the unnormalized vector has entries
+\[
+ \widetilde H_d(A)=\sum_{i=1}^7 \cos\!\left(\widetilde\omega_d^\top \widetilde f_i(A)+b_d\right).
+\]
+When we multiply $\widetilde H_d(A)$ by $\widetilde H_d(B)$, every slot in $A$ pairs with every slot in $B$. Averaging each cosine product over the random draws, as in Section~\ref{sec:local-curve}, gives $\tfrac12 K_{ij}(A,B)$. If we write $U(A,B)=\sum_{i=1}^7\sum_{j=1}^7 K_{ij}(A,B)$, then the expected dot product is $512\,U(A,B)/2$. The expected squared lengths are $512\,U(A,A)/2$ and $512\,U(B,B)/2$. Replacing the dot products and lengths by their large-sample targets gives the direct score that the normalized vectors approximate,
+\[
+ \widetilde S(A,B)=\frac{U(A,B)}{\sqrt{U(A,A)\,U(B,B)}}.
+\]
+The self-comparisons in the denominator account for overlap between nearby slots on each curve. When the position scale approaches zero, only same-slot terms contribute, each self-comparison tends to seven, and we recover Equation~\eqref{eq:curve-direct}. The 512-component vectors approximate their respective targets with variation across codebooks.
+
+\paragraph{Did the tolerance change the tip or the bend?}
+We replayed 25 saved natural gaps, which appeared after quantization on plain backgrounds without a disk. Each trial supplied a starting tip and two possible destinations. We extracted all distinct visible traces beginning at those supplied pixels and offered the same trace pairs and candidate curves to both scorers. Let $S_{\mathrm{start}}$ and $S_{\mathrm{end}}$ be the two local bend similarities, and let $P$ be the endpoint proximity score. Both variants calculate
+\[
+ \mathrm{score}=\frac{P+\tfrac12(S_{\mathrm{start}}+S_{\mathrm{end}})}{3}.
+\]
+The factor $1/3$ comes from the earlier three-cue scoring rule. A common factor leaves the ranking unchanged. Switching to half-slot tolerance changes the two bend terms. This can change the highest-ranking curve within one destination, or make a curve to the other destination win overall. We saved decisions before grading against the reference arc.
+
+Across eight codebooks on the same 25 gaps, requiring both the correct tip and a passing outline gave 87 of 200 passes with exact slots and 90 of 200 with half-slot tolerance. With the correct tip given, the counts were 122 and 120. The direct comparison without random vectors passed 11 of 25 gaps with exact slots and 12 with half-slot tolerance. Among vector runs whose pass status changed, seven gains and two losses came with a tip switch. One gain and three losses kept the same tip and changed the curve. Figure~\ref{fig:half-slot-examples} shows one case of each type. The 200 runs repeat the same set of 25 gaps across codebooks.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../outputs/soft_arc_position/natural_gaps/half_slot_examples.png}
+\caption{Four paired runs on natural gaps. On the same snake gap (top row), changing the position comparison sent codebook 0 to the correct tip and codebook 5 to the wrong tip. In the rooster example, a straight join to the same tip passed where the cubic failed. In the second snake gap, a deeper bow failed where the cubic passed. The dashed outline was available during grading.}
+\label{fig:half-slot-examples}
+\end{figure}
+
+The exact-slot encoder remains the default. Run \texttt{soft\_arc\_position} in the grayscale-quantization experiment to reproduce the comparison. See the scores in \path{outputs/soft_arc_position/natural_gaps/}.
+
+\clearpage
 \subsection{Proposed scene code binding geometry to position}
 \label{sec:pelican-vsa}
 Resample each ordered chain $C_i$ at equal arc-length intervals, using image coordinates normalized by the image dimensions. Let $x_i$ denote its midpoint and let $z_{ij}$ denote a geometric measurement, such as length, a turning angle at a specified arc-length position, or a chord displacement. A canonical tracing direction, for example the direction from the lexicographically smaller endpoint, keeps the descriptor independent of which end OpenCV reports first. Retain both endpoints and their outward tangents for candidate generation. The role $r_j$ identifies the measurement and, where relevant, its location in arc-length order. This preserves information about where a bend occurs within the chain.
