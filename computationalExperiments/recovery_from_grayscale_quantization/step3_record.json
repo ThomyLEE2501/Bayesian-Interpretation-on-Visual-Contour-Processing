@@ -1,0 +1,110 @@
+{
+  "step": 3,
+  "title": "Choose how a connection bends and test what a local-curve VSA recognizes",
+  "status": "completed",
+  "recorded_on": "2026-12-02",
+  "question": "With the detected stripe stops held fixed, does offering curved connections help recover the missing contour?",
+  "design": {
+    "development_striped_images": 18,
+    "plain_control_images": 6,
+    "paired_stops": 256,
+    "paths": "Use a straight line and four arcs with midpoint offsets of −20%, −10%, +10% and +20% of endpoint distance, measured perpendicular to the straight line. Include leaving the gap open.",
+    "blind_choice": "Score how well the expected stripes match the puzzle two and four pixels to either side of a path. Also measure how well its directions at the ends agree with neighboring stops when available. Leave the gap open if the best score is nonpositive. Among tied positive paths prefer the smaller bend; equally small opposite bends leave the gap open.",
+    "reference_grading": "After prediction, use the shorter reference outline arc between the points nearest the two stops. Require both endpoints within two pixels of the reference and at least 80% coverage within two pixels in each direction. Grade whole-outline guesses separately at the Step 2 budget of 128 per image."
+  },
+  "results": {
+    "straight_path_passed": 150,
+    "any_of_five_paths_passed": 176,
+    "image_selected_path_passed": 128,
+    "selected_bend": 207,
+    "selected_straight": 49,
+    "left_open": 0,
+    "bends_rescued_straight_failures": 12,
+    "bends_spoiled_straight_successes": 34,
+    "no_passing_path": 80,
+    "no_passing_path_with_misplaced_endpoint": 69,
+    "mean_coverage_percent": {
+      "method_order": [
+        "straight",
+        "image-selected path"
+      ],
+      "striped_whole_outline": [
+        41.6,
+        37.8
+      ],
+      "striped_uniform_neighborhood": [
+        35,
+        25.2
+      ],
+      "wide_dark_loss_into_dark_bands": [
+        24.3,
+        13.8
+      ]
+    }
+  },
+  "reference_scoring_follow_up": {
+    "question": "If a reference arc is supplied, can a vector symbolic architecture (VSA) reward a nearby curve even when its interior occupies different pixels?",
+    "pixel_score": "Encode the difference between the candidate and reference at the original pixel positions. A one-pixel shift can both miss a reference pixel and add ink beside it.",
+    "local_curve_score": "Measure travel direction and signed curvature (change in direction per distance traveled) at seven ordered positions. Encode the measurements in 512 components, associate each with its position along the arc, and combine them. Compare in both tracing directions. This score is insensitive to translating the whole arc.",
+    "controlled_result": "On six arcs across eight random dictionaries, the near curve shared only the two endpoints with the reference. The local-curve VSA preferred it to blank, straight, a deeper bend and the opposite bend in all 48 comparisons per alternative. The pixel VSA preferred blank to the near curve in all 48.",
+    "portrait_results": {
+      "statistic": "Minimum and maximum counts across the eight random dictionaries",
+      "gaps": 256,
+      "blank_strictly_preferred": {
+        "pixel": [
+          187,
+          198
+        ],
+        "local_curve": [
+          96,
+          112
+        ]
+      },
+      "passing_path_selected_with_blank_available_out_of_176": {
+        "pixel": [
+          54,
+          65
+        ],
+        "local_curve": [
+          101,
+          115
+        ]
+      },
+      "passing_path_selected_when_drawing_required_out_of_176": {
+        "pixel": [
+          167,
+          172
+        ],
+        "local_curve": [
+          155,
+          162
+        ]
+      },
+      "selected_a_connection_where_all_five_failed_out_of_80": {
+        "pixel": [
+          2,
+          5
+        ],
+        "local_curve": [
+          34,
+          41
+        ]
+      }
+    }
+  },
+  "interpretation": "The additional bends raised the number of drawable gaps by 26. The blind rule often chose an unsuitable bend. Scoring with a supplied reference showed greater tolerance for nearby curves, alongside a greater willingness to draw inaccurate connections. The next grouping benchmark supplied visible edge chains and withheld the reference until grading.",
+  "reproduce_from_project_root": [
+    "python -m computationalExperiments.recovery_from_grayscale_quantization.run_curved_connections",
+    "python -m computationalExperiments.recovery_from_grayscale_quantization.score_local_curves"
+  ],
+  "evidence": {
+    "choices_and_reference_grades": "outputs/curved_connections/per_gap.csv",
+    "candidate_scores": "outputs/curved_connections/candidates.csv",
+    "whole_outline_scores": "outputs/curved_connections/per_view.csv",
+    "pixel_scores": "outputs/curved_connections/vsa_reference_scores.csv",
+    "controlled_curve_scores": "outputs/local_curve_vsa/controls.csv",
+    "portrait_scorer_comparison": "outputs/local_curve_vsa/summary.csv",
+    "examples": "outputs/local_curve_vsa/examples.png",
+    "next_grouping_benchmark": "outputs/edge_chain_choices/summary.csv"
+  }
+}

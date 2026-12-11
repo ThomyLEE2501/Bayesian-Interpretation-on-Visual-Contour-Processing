@@ -1,0 +1,47 @@
+{
+  "step": 6,
+  "status": "Step 6a completed. Semantic cues and priors over several simultaneous joins remain open.",
+  "recorded_on": "2026-12-07",
+  "design": "See step6_plan.json. Fit six models. For each animal, withhold all its trials across views and dictionaries, learn from the five others and score the excluded animal. Reuse marked gaps selected for earlier development experiments. Keep the cow and dog reserved.",
+  "what_was_learned": "Training reference arcs provide closest-bend frequencies and targets for conditional bend selection. A separate fit learns relative cue weights for choosing a destination. Each gap contributes one vote to the prior and one average loss per fit. This is supervised learning on fixed VSA measurements. The original resonator remains frozen.",
+  "sample": {"animals": 6, "gaps": 136, "dictionaries_per_gap": 8, "runs": 1088},
+  "no_hint": {
+    "correct_endpoint": {"step5": 636, "learned": 581},
+    "passing_curves": {
+      "step5": 393,
+      "gradual": 385,
+      "exhaustive": 383,
+      "learned_endpoint_frozen_bend": 331,
+      "learned_endpoint_straight": 309,
+      "learned_endpoint_cubic": 379,
+      "learned_endpoint_visual_bend_without_prior": 295,
+      "learned_endpoint_prior_alone_for_bend": 309,
+      "learned_endpoint_and_bend_with_prior": 348,
+      "step5_endpoint_learned_bend_with_prior": 398,
+      "step5_endpoint_straight": 323,
+      "step5_endpoint_cubic_exploratory": 448
+    },
+    "failure_breakdown": {"no_passing_curve_supplied": 96, "passing_curve_lost_when_retaining_one_per_tip": 383, "passing_branch_retained_but_not_chosen": 261, "passed": 348},
+    "interpretation": "The learned pair contained a passing curve in 609 runs versus 604 for the frozen pair. The new endpoint rule selected fewer correct endpoints. On the platypus alone the complete learned rule lost 63 net passes versus Step 5. The most frequent prior bend was straight for every fold.",
+    "exploratory_comparison": "After observing the first results, combine Step 5's tip with the cubic aligned to the visible directions at both ends. This gained 76 passes and lost 21. It helped four animals, tied on the rooster and hurt the snake. This is a development baseline for future checks, not a validated replacement."
+  },
+  "delayed_hint": {
+    "procedure": "For every test example, save both horizontal and vertical predictions, each made from the same pre-hint pair. Only during grading use the hidden arc's end-to-end direction to label those predictions. Give the agreeing endpoint four times the odds when the two options favor different axes. This cue strength is assumed. The diagonal reference on one gap is excluded from hint grading only.",
+    "all_135_gradeable_gaps": {"runs": 1080, "before": 348, "matching": 377, "misleading": 295},
+    "distinct_axes_only": {"gaps": 18, "runs": 144, "before": 53, "matching": 82, "misleading": 0},
+    "interpretation": "These are artificial geometry hints. On the distinguishable cases the matching axis is highly informative by construction. A change of endpoint cannot restore a discarded bend. The test demonstrates switching among retained alternatives and supplies no human or semantic cue data."
+  },
+  "verification": "A repeated run reproduced six saved files byte for byte. In six additional fits of the entire experiment, flip A and B and displace all reference arcs of one animal at a time in memory. All 1088 predictions and the fitted parameters for each excluded animal stayed unchanged. Other models that trained on the altered animal changed.",
+  "reproduce_from_project_root": "python -m computationalExperiments.recovery_from_grayscale_quantization.step6_prior",
+  "outputs": "outputs/step6_prior/",
+  "files": {
+    "training_splits_and_parameters": "models.json",
+    "branches_support_and_choices_before_grading": "predictions.jsonl",
+    "per_run_grades": "graded_trials.csv",
+    "methods_animals_and_dictionaries": "summary.csv",
+    "delayed_hint_by_initial_support": "hints.csv",
+    "illustrative_cases_chosen_after_grading": "hint_examples.png",
+    "totals": "results.json",
+    "separate_replay_and_exclusion_audit": "replay_checks.json"
+  }
+}

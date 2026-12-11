@@ -1,0 +1,230 @@
+{
+  "step": 4,
+  "title": "Test whether a vector representation preserves evidence for grouping visible edge chains",
+  "status": "completed",
+  "recorded_on": "2026-12-06",
+  "question": "When two visible fragments could continue the same outline, can a vector symbolic architecture (VSA) use the same evidence as direct geometry to choose where the outline goes and how it bends?",
+  "design": {
+    "task": "OpenCV traced visible edges after a gray disk hid part of the image. Each trial supplied one starting chain and two possible destination chains, A and B. A chain is an ordered sequence of points along an edge. Predictions used the masked image and visible chains. The reference outline and correct destination entered only during grading.",
+    "public_trials": 168,
+    "controlled_pairs": 16,
+    "portrait_gaps": 136,
+    "striped_portrait_gaps": 109,
+    "plain_portrait_gaps": 27,
+    "portrait_gaps_with_some_contrast_already_missing": 99,
+    "development_animals": [
+      "platypus",
+      "snake",
+      "pelican",
+      "capybara",
+      "cat",
+      "rooster"
+    ],
+    "reserved_for_grouping_checks": [
+      "cow",
+      "dog"
+    ],
+    "paired_control": "The local joins stay identical while a distant part of the outline changes which branch returns to the start. A pair passes only when the scorer chooses correctly in both images. A tie earns no pair credit.",
+    "matched_comparison": "Use the same candidates, visible fragments and equal weights for both scorers. Direct geometry compares measurements numerically. The VSA compares their vector representations. A dictionary is one random assignment of vectors. VSA ranges below give the minimum and maximum counts across eight dictionaries, using seeds 0 through 7.",
+    "vector_dimensions": 512,
+    "score_tie_tolerance": 1e-8,
+    "cues": {
+      "distance": "Compare tip separation with the diameter of the disk.",
+      "bend": "Reflect up to ten pixels of visible chain at each tip to estimate its continuation. Compare direction and signed curvature, the change in direction per unit distance, at seven positions along each half of the proposed curve.",
+      "outside_route": "Look for a return around the disk, either directly or through one extra visible fragment. Each new join must stay outside the disk and span at most six pixels. Compare both endpoint matches on a two-pixel scale and keep the strongest route. An absent route scores zero."
+    }
+  },
+  "results": {
+    "earlier_baselines": {
+      "purpose": "The original methods used different measurements. We repeated the comparison with identical cues to isolate what changed when those cues were encoded as vectors.",
+      "portrait_gaps": 136,
+      "local_geometry_correct": 83,
+      "local_curve_vsa_correct": 75,
+      "visible_return_then_local_geometry_correct": 87,
+      "local_geometry_correct_without_unique_return_out_of_117": 70
+    },
+    "fixed_curve_grouping": {
+      "method": "For each tip use one cubic curve, a smooth path aligned with the two visible tip directions. Count correct destinations. A unique visible return means that only one choice reconnected to the starting chain around the disk under the original rule.",
+      "control_pairs_correct": {
+        "direct": 16,
+        "vsa_range": [16, 16]
+      },
+      "all_portraits": {
+        "trials": 136,
+        "direct_correct": 78,
+        "vsa_correct_range": [75, 81],
+        "vsa_agreement_with_direct_range": [124, 131],
+        "all_eight_agreed_with_direct": 114
+      },
+      "without_unique_return": {
+        "trials": 117,
+        "direct_correct": 61,
+        "vsa_correct_range": [58, 64]
+      },
+      "with_unique_return": {
+        "trials": 19,
+        "direct_correct": 17,
+        "vsa_correct_range": [17, 17]
+      },
+      "by_animal": {
+        "platypus": {
+          "trials": 27,
+          "direct_correct": 22,
+          "vsa_correct_range": [21, 22]
+        },
+        "snake": {
+          "trials": 29,
+          "direct_correct": 16,
+          "vsa_correct_range": [14, 16]
+        },
+        "pelican": {
+          "trials": 14,
+          "direct_correct": 6,
+          "vsa_correct_range": [6, 8]
+        },
+        "capybara": {
+          "trials": 13,
+          "direct_correct": 6,
+          "vsa_correct_range": [5, 7]
+        },
+        "cat": {
+          "trials": 34,
+          "direct_correct": 21,
+          "vsa_correct_range": [20, 24]
+        },
+        "rooster": {
+          "trials": 19,
+          "direct_correct": 7,
+          "vsa_correct_range": [5, 8]
+        }
+      },
+      "outside_route_effect": "Adding the outside route corrected five direct choices, including the rotated capybara, and spoiled one, the plain snake. A visible loop can trace an internal feature. Only one of the 117 gaps without a unique return admitted a route through another fragment.",
+      "bend_order_check": {
+        "method": "Shuffle the middle five direction and curvature measurements together, keeping the ends, candidate curves and routes fixed.",
+        "shuffles": 4,
+        "direct_choices_changed_range": [4, 7],
+        "direct_correct_range": [79, 80],
+        "interpretation": "Keeping the original order gave no accuracy advantage on these trials."
+      }
+    },
+    "second_break": {
+      "question": "If the outside outline is also interrupted, can moving a detached stroke switch the preferred local join?",
+      "constructed_pairs": 48,
+      "original_border_extractor_pairs_solved": 0,
+      "extraction_check": "The original border tracing discarded the isolated stroke. For these one-pixel drawings, retaining the ordered points between the two physical tips recovered the distant stroke in every pair. No scorer received the location of that stroke.",
+      "within_six_pixels": {
+        "pairs": 40,
+        "direct_correct": 40,
+        "vsa_512_correct_range": [16, 40],
+        "vsa_512_median": 24,
+        "vsa_2048_correct_range": [20, 32],
+        "vsa_2048_median": 28
+      },
+      "both_routes_within_reach": {
+        "pairs": 16,
+        "direct_correct": 16,
+        "vsa_512_correct_range": [8, 16]
+      },
+      "beyond_reach": {
+        "gap_pixels": 8,
+        "pairs": 8,
+        "correct_pairs_for_every_scorer": 0
+      },
+      "switches_after_erasure": 0,
+      "interpretation": "At the longer distances within reach, the position cue became weak enough for the choice to depend on the random dictionary. Increasing vector length improved the median while leaving substantial variation."
+    },
+    "fixed_endpoints": {
+      "method": "Keep both ends of the distant stroke fixed and equally close to the two branches at the decision end. Mirror the stroke interior. Compare the original score with one that also measures the outgoing direction over the last five pixels toward each branch.",
+      "pairs": 16,
+      "original_pairs_correct_for_every_scorer": 0,
+      "with_direction_direct_correct": 16,
+      "with_direction_vsa_correct_range": [16, 16],
+      "switches_after_erasure": 0,
+      "limit": "Direction and curvature changed together. These controls demonstrate use of the terminal direction. The effect of curvature alone remains open."
+    },
+    "uniform_background_check": {
+      "design": "Repeat the grouping comparison on four development animals against uniform backgrounds above and below each face's mean brightness.",
+      "dark": {
+        "trials": 12,
+        "direct_correct": 9,
+        "vsa_correct_range": [8, 10]
+      },
+      "bright": {
+        "trials": 19,
+        "direct_correct": 19,
+        "vsa_correct_range": [19, 19]
+      },
+      "limit": "Only one disk location qualified under both conditions. The two totals describe different sets of eligible joins."
+    },
+    "destination_and_shape": {
+      "menu": "Score the cubic, a straight line and four arcs to each destination. The arcs bend to either side by 10% or 20% of the endpoint distance at the midpoint. Save all twelve scores before grading. For the known-tip comparison, restrict the saved choices to the correct destination during grading.",
+      "pass_rule": "Both endpoints must lie within two pixels of the reference arc. At least 80% of each curve must lie within two pixels of the other.",
+      "portrait_gaps": 136,
+      "any_passing_shape_at_correct_tip": 124,
+      "no_passing_shape": 12,
+      "fixed_cubic_passes_at_correct_tip": 83,
+      "choose_shape_at_correct_tip": {
+        "direct_passes": 78,
+        "vsa_passes_range": [74, 78]
+      },
+      "choose_both": {
+        "direct_correct_tip": 79,
+        "vsa_correct_tip_range": [75, 81],
+        "direct_correct_tip_and_passing_shape": 47,
+        "vsa_correct_tip_and_passing_shape_range": [46, 49],
+        "vsa_seed_zero_correct_tip": 75,
+        "vsa_seed_zero_correct_tip_and_passing_shape": 47
+      },
+      "interpretation": "The additional shapes made 41 more gaps drawable. Even with the destination supplied, both scoring rules overlooked many available curves that followed the reference."
+    },
+    "step5_input_checks": {
+      "method": "Multiply a destination vector by a shape vector component by component to represent a combination. Compare an observation with all twelve combinations to identify every highest-scoring answer.",
+      "known_products": {
+        "recovered": 96,
+        "total": 96
+      },
+      "equal_mixtures": {
+        "both_answers_tied_at_top": 528,
+        "total": 528
+      },
+      "simple_weighted_sum_preserved_winners_out_of_136_range": [87, 108],
+      "overlap_correction": "Adjusting the weights for the measured overlap among the twelve combination vectors preserved every winning set on all 168 trials in all eight dictionaries. The saved seed-zero observations use this correction."
+    }
+  },
+  "interpretation": "The VSA usually preserved the direct choice on the two original joins. Both methods could still choose the wrong contour. The detached-stroke controls identified distinct limits in which fragments reached the scorer, which cues the rule measured, and how reliably the vectors represented weak evidence.",
+  "step5_handoff": {
+    "decision": "ready_for_controlled_one_gap_resonator",
+    "next_test": "A resonator repeatedly updates the estimated destination and bend using each estimate to refine the other. Compare its choices with the exhaustive winners on the same vectors, then grade the selected contours against the hidden outlines.",
+    "scope": "Step 4 formed each observation after scoring all twelve candidates. The next test can measure search errors with supplied tips. Finding unmarked endpoints, leaving a gap open and building an observation directly from a scene remain separate questions."
+  },
+  "reproduce_from_project_root": [
+    "python -m computationalExperiments.recovery_from_grayscale_quantization.edge_chain_choices",
+    "python -m computationalExperiments.recovery_from_grayscale_quantization.matched_chain_scores",
+    "python -m computationalExperiments.recovery_from_grayscale_quantization.second_break_controls",
+    "python -m computationalExperiments.recovery_from_grayscale_quantization.uniform_backgrounds",
+    "python -m computationalExperiments.recovery_from_grayscale_quantization.pre_step5"
+  ],
+  "evidence": {
+    "methods": "computationalExperiments/recovery_from_grayscale_quantization/outline_benchmark.md",
+    "initial_grouping": "outputs/edge_chain_choices/summary.csv",
+    "public_trials": "outputs/edge_chain_choices/trials.jsonl",
+    "grading_key": "outputs/edge_chain_choices/answers.jsonl",
+    "matched_scores": "outputs/matched_chain_scores/summary.csv",
+    "matched_decisions": "outputs/matched_chain_scores/decisions.csv",
+    "context_examples": "outputs/matched_chain_scores/examples.png",
+    "second_break_checks": "outputs/second_break_controls/pair_checks.csv",
+    "second_break_scores": "outputs/second_break_controls/summary.csv",
+    "uniform_backgrounds": "outputs/uniform_backgrounds/join_summary.csv",
+    "preparation_plan": "computationalExperiments/recovery_from_grayscale_quantization/pre_step5_plan.json",
+    "preparation_results": "outputs/pre_step5/results.json",
+    "direction_scores": "outputs/pre_step5/direction_summary.csv",
+    "vector_length_scores": "outputs/pre_step5/width_summary.csv",
+    "shape_comparison": "outputs/pre_step5/shape_summary.csv",
+    "candidate_scores": "outputs/pre_step5/shape_scores.csv",
+    "exhaustive_decisions": "outputs/pre_step5/shape_decisions.jsonl",
+    "known_products": "outputs/pre_step5/known_factors.csv",
+    "score_transfer": "outputs/pre_step5/score_transfer_summary.csv",
+    "seed_zero_observations": "outputs/pre_step5/step5_observations_seed0.npz",
+    "next_plan": "computationalExperiments/recovery_from_grayscale_quantization/step5_plan.json"
+  }
+}

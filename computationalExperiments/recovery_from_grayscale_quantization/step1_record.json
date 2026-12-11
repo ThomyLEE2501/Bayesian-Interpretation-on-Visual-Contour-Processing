@@ -1,0 +1,93 @@
+{
+  "step": 1,
+  "title": "Build animal portraits with genuinely missing contours",
+  "status": "completed",
+  "recorded_on": "2026-12-02",
+  "question": "Can a striped portrait lose a measurable stretch of its outline while leaving visible stripe endings nearby?",
+  "method": {
+    "display": "Place each cutout on a 128 × 128 background. Quantization here means displaying two tones: grayscale values below 128 become 64, and values of 128 or above become 192.",
+    "views": [
+      "plain background at gray level 160 before quantization",
+      "original stripes",
+      "wide dark stripes made by replacing each background value B with 255 − B before adding the animal",
+      "original stripes rotated by 90 degrees"
+    ],
+    "reference": "Use the largest outer contour of the cutout at 50% opacity. Count a missing sample only if its displayed 3 × 3 neighborhood is uniform and its pre-quantization value differs from an adjacent exterior pixel by at least eight gray levels.",
+    "screening": "Require at least six consecutive missing outline samples with one within ten boundary steps of a verified stripe interruption. Require at least two interruptions eight or more pixels apart. Verify that the stripe edge survives outside and disappears inside the cutout at distances of 3, 5 and 7 pixels.",
+    "acceptance": "All three striped views must pass at the same settings. Allow the initial settings plus three retries per animal. Keep all views of an animal in the same split."
+  },
+  "results": {
+    "earlier_shifted_stripe_edition": {
+      "portraits_screened": 11,
+      "portraits_accepted": 10,
+      "images": 40,
+      "excluded": "bullfrog"
+    },
+    "wide_dark_edition": {
+      "portraits_screened": 11,
+      "portraits_accepted": 11,
+      "images": 44,
+      "development": [
+        "platypus",
+        "snake",
+        "pelican",
+        "capybara",
+        "cat",
+        "rooster"
+      ],
+      "check": [
+        "cow",
+        "dog"
+      ],
+      "reserve": [
+        "lion",
+        "Oski",
+        "bullfrog"
+      ],
+      "changes": "The dog needed denser stripes. The bullfrog qualified for reserve. The existing portraits met the target without generating more."
+    },
+    "percent_of_whole_outline_lost_in_dark_bands": {
+      "view_order": [
+        "original stripes",
+        "wide dark stripes"
+      ],
+      "platypus": [
+        19.9,
+        57.7
+      ],
+      "cow": [
+        14.6,
+        43.6
+      ],
+      "snake": [
+        7.5,
+        31.3
+      ]
+    },
+    "supplied_repair_check": {
+      "question": "Does the pixel-based vector symbolic architecture (VSA) give extra credit for restoring an outline in a wide dark band?",
+      "comparison": "Restore six true pixels, or add the same stroke displaced by four pixels off the outline. Compare each drawing to the complete reference at the same 31 locations in both backgrounds.",
+      "locations_by_animal": {
+        "platypus": 11,
+        "cow": 13,
+        "snake": 7
+      },
+      "vector_dimensions": 512,
+      "random_dictionaries": 8,
+      "finding": "Every dictionary preferred the true repair in both backgrounds at all 31 locations. For each animal, changing the random vectors could reverse which background gave the true repair the larger average advantage."
+    }
+  },
+  "interpretation": "Screening establishes where contrast disappeared and an interruption is nearby. It does not establish which cue a human used. The cow took part in the fixed supplied-repair comparison and remained reserved with the dog for later grouping checks.",
+  "reproduce_from_project_root": [
+    "python -m computationalExperiments.recovery_from_grayscale_quantization.make_outline_benchmark",
+    "python -m computationalExperiments.recovery_from_grayscale_quantization.score_dark_contour_repairs"
+  ],
+  "evidence": {
+    "earlier_edition_log": "PROGRESS.md",
+    "current_split_and_settings": "outputs/animal_outline_benchmark_wide_dark/answers/manifest.csv",
+    "screening_attempts": "outputs/animal_outline_benchmark_wide_dark/answers/screening.csv",
+    "repair_scores": "outputs/animal_outline_benchmark_wide_dark/answers/vsa_repair_scores.csv",
+    "portraits": "outputs/animal_outline_benchmark_wide_dark/puzzles.png",
+    "paired_backgrounds": "outputs/animal_outline_benchmark_wide_dark/stripe_comparison.png"
+  }
+}

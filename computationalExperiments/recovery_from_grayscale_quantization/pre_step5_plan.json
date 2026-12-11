@@ -1,0 +1,86 @@
+{
+  "title": "What can the contour VSA support before Step 5?",
+  "date_planned": "2026-12-02",
+  "scope": "One marked gap, two possible destination chains and six possible curves per destination. A vector symbolic architecture (VSA) represents measured features with vectors. A resonator will later try to recover interacting choices iteratively.",
+  "fixed_design": {
+    "portraits": "Use the existing development trials. Keep the cow and dog check portraits reserved.",
+    "blind_prediction": "Score both destinations and all candidate shapes using visible chains. Use construction labels and reference outlines only for grading.",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "dimensions": {
+      "main": 512,
+      "width_check": 2048
+    },
+    "ties": "Pair success requires two uniquely correct choices. For portraits report tied optima separately and give bounds if tied candidates grade differently.",
+    "changes_after_grading": "Record failures. Do not tune the rules on these answers to pass a benchmark."
+  },
+  "experiments": [
+    {
+      "id": "direction",
+      "status": "completed",
+      "question": "Can a distant stroke change which local fragments belong together when its endpoints stay fixed?",
+      "procedure": "Render mirrored distant strokes with the same endpoints. Rotate scenes, exchange A/B labels, and erase the stroke as a negative control. Compare the frozen Step 4 rule with an otherwise matched rule that measures the outgoing direction of the stroke.",
+      "measure": "Check identical local chains, equal reach to both targets and identical endpoint evidence in each pair. Count pairs where both worlds are correct for direct geometry and each vector dictionary.",
+      "observed": "All 16 pairs passed the input checks. With the extracted stroke direction, both direct scoring and every VSA dictionary solved both worlds in 16/16 pairs. The frozen rule solved 0/16; erasure removed every switch.",
+      "results": "outputs/pre_step5/direction_summary.csv"
+    },
+    {
+      "id": "shape",
+      "status": "completed",
+      "question": "Can visible chains select the shape and destination of a hidden portrait contour?",
+      "procedure": "Enumerate the original cubic and five straight or bowed paths to each destination. Compare a fixed cubic, the best available candidate after grading, the blind choice when given the correct destination, and the joint blind choice of destination and shape.",
+      "measure": "Reference endpoints within two pixels and at least 80 percent of the points within two pixels in both directions. Save public scores for all twelve candidates, direct and VSA decisions, and winning margins.",
+      "observed": "A passing curve existed on 124/136 gaps. At the correct tip the fixed cubic passed 83, direct selection 78 and VSA selection 74–78. Choosing tip and curve together passed on 47 for direct and 46–49 for VSA.",
+      "results": "outputs/pre_step5/shape_summary.csv"
+    },
+    {
+      "id": "width",
+      "status": "completed",
+      "question": "How much of the earlier weak distant-gap result changes with vector length?",
+      "procedure": "Replay the original second-break stroke-tip controls at 512 and 2048 real components with eight random dictionaries and identical direct geometry. Keep the six-pixel reach limit.",
+      "measure": "Report strict paired success by separation and dictionary, including the erased and out-of-reach controls.",
+      "observed": "Direct geometry solved all 40 eligible pairs. At 512 components the eight dictionaries solved 16–40, and at 2048 they solved 20–32. All scorers failed to switch on every erased and out-of-reach pair.",
+      "results": "outputs/pre_step5/width_summary.csv"
+    },
+    {
+      "id": "binding",
+      "status": "completed",
+      "question": "If we supply a clean bound vector, can its destination and bend be recovered from the small dictionary?",
+      "procedure": "Bind two destination vectors and six shape vectors by componentwise multiplication. Compare every possible combination against each known product; also test an equal mixture of two answers.",
+      "measure": "Report exact recovery and ties under equal evidence. This tests the vector operations with known factors. The mapping from an image to a bound observation is a separate requirement for Step 5.",
+      "observed": "Exhaustive decoding recovered 96/96 supplied products and returned both supplied answers tied at the top for 528/528 equal mixtures.",
+      "results": "outputs/pre_step5/known_factors.csv"
+    }
+  ],
+  "stopping_rule": "Stop after the controlled intervention and its null pass their input checks, the finite candidate ceiling and blind portrait outcomes are known, width sensitivity is measured, and known products have an exhaustive decoding baseline. A low score is an outcome. Start only a controlled one-gap Step 5 if known products decode and the exhaustive image scorer and its failure cases are available. Defer broader image-based closure claims until the model can form evidence from visible fragments and select a valid shape and destination on fresh examples.",
+  "follow_up": {
+    "id": "score_vector",
+    "status": "completed",
+    "added_when": "After the first portrait run, before running this comparison.",
+    "question": "Does transferring the twelve public VSA scores into one bound observation change the best destination and bend before iterative search even starts?",
+    "procedure": "Make one vector per trial by adding the twelve destination-times-shape vectors weighted by their scores after subtracting the common mean. Compare direct weighting against solving the twelve linear equations that compensate for overlap among dictionary entries. Decode each by exhaustive dot products. Freeze the comparison before using portrait labels.",
+    "measure": "Count exact agreement of the complete winning set with the original exhaustive VSA scores, measure reconstruction error, and retain one dictionary's calibrated observation vectors as a Step 5 fixture. This deliberately starts with all twelve scores already computed.",
+    "observed": "Simple weighting kept the same winning choice on 87–108 of 136 portraits. Correcting for overlap kept all winning sets on all 168 public trials in all eight dictionaries.",
+    "results": "outputs/pre_step5/score_transfer_summary.csv"
+  },
+  "results_directory": "outputs/pre_step5",
+  "decision": "ready_for_controlled_one_gap_resonator",
+  "step5_entry": {
+    "fixture": "outputs/pre_step5/step5_observations_seed0.npz",
+    "exhaustive_choices": "outputs/pre_step5/shape_decisions.jsonl",
+    "sequence": [
+      "Give the resonator known destination-times-shape products. Record recovery, ties, wrong stable choices and failure to settle, using the exhaustive answer as a check.",
+      "Use the supplied one-gap observations. Compare iterative and exhaustive choices on exactly the same vector, then grade the chosen tip and curve against the hidden reference.",
+      "Treat direct image-to-vector encoding, unmarked locations, a leave-open option and fresh portraits as separate future tests. The current observation requires all twelve candidate scores in advance."
+    ],
+    "command": "python -m computationalExperiments.recovery_from_grayscale_quantization.pre_step5"
+  }
+}

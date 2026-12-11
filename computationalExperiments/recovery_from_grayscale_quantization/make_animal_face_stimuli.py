@@ -18,7 +18,7 @@ else:
     from grayscale_regions import quantize
 
 
-DEMO = Path(__file__).resolve().parents[2] / "outputs" / "grayscale_animal_faces" / "pelican_demo"
+DEMO = Path(__file__).resolve().parents[2] / "assets" / "grayscale_images" / "grayscale_animal_faces" / "pelican_demo"
 PATTERNS = (
     Gradient(), Gradient("linear", angle=np.pi/4, span=64),
     Gradient("periodic", angle=np.pi/3, span=16, width=.11, phase=.25, amplitude=30),

@@ -1,0 +1,97 @@
+{
+  "step": 5,
+  "title": "Recover the destination and bend of one missing contour with a resonator",
+  "status": "completed",
+  "record": "computationalExperiments/recovery_from_grayscale_quantization/step5_record.json",
+  "planned_on": "2026-12-02",
+  "question": "Given one marked gap and a vector of evidence from its visible edge chains, can iterative updates recover the best-supported destination and bend together?",
+  "scope": {
+    "unit": "One supplied starting chain, two supplied destination tips (A and B), and six curves to each tip. Here location means which observed tip to join.",
+    "shape_choices": [
+      "cubic aligned with the visible directions at both tips",
+      "straight",
+      "bow −10%",
+      "bow +10%",
+      "bow −20%",
+      "bow +20%"
+    ],
+    "observation": "The vector symbolic architecture (VSA) has already scored all twelve candidates from visible evidence. The saved 512-component observation combines these twelve scores and compensates for overlap among the candidate vectors.",
+    "resonator": "A network that repeatedly estimates each unknown part of a combined vector using its current estimates of the other parts. Here the two parts are destination and curve shape.",
+    "success_question": "Measure whether iteration recovers the same candidate as checking all twelve possibilities, then measure whether that candidate follows the animal outline."
+  },
+  "existing_baselines": {
+    "status": "measured before Step 5 by checking all twelve possibilities",
+    "known_single_products": {
+      "correct": 96,
+      "total": 96
+    },
+    "equal_two_product_mixtures": {
+      "both_tied_at_top": 528,
+      "total": 528
+    },
+    "development_portraits": 136,
+    "synthetic_grouping_trials": 32,
+    "eligible_portrait_gaps_with_any_passing_curve": 124,
+    "seed_zero_portraits": {
+      "correct_destination": 75,
+      "correct_destination_and_passing_shape": 47
+    },
+    "eight_dictionary_range_for_correct_destination_and_passing_shape": [
+      46,
+      49
+    ]
+  },
+  "procedure": [
+    {
+      "order": 1,
+      "action": "Verify the input and freeze the update rule",
+      "details": "Load the seed-zero observation file and confirm its trial IDs, factor vectors and twelve ordered candidate names. As a separate verification, check that testing all twelve products reproduces the saved winning sets. Freeze initialization, update order, stopping conditions and random seeds before opening grading keys.",
+      "output": "An input verification and the exact run settings."
+    },
+    {
+      "order": 2,
+      "action": "Test recovery on known combinations",
+      "details": "Construct a known observation by multiplying one destination vector and one shape vector component by component. Start with equal support for every member of each factor. Alternate estimating destination from the observation and current shape, then shape from the observation and current destination. At each update compare the estimate with the allowed vectors of that factor. Use the same rule on all twelve known products for dictionaries 0 through 7.",
+      "output": "Recovered tip and bend, update count, stable wrong choice, repeated state or failure to settle by the fixed cap. Log ties and keep every trial in the denominator."
+    },
+    {
+      "order": 3,
+      "action": "Test genuine ambiguity",
+      "details": "Give equal weight to two known products. Try all 66 distinct pairs per dictionary, including pairs that share a tip or a bend. Keep a tie recoverable as an output. Record separately whether the result preserves both supported combinations, picks one of them, mixes their parts into an unsupported combination, or fails to settle.",
+      "output": "Ambiguity outcomes by shared factor, compared with the exhaustive winning set."
+    },
+    {
+      "order": 4,
+      "action": "Run blind on saved one-gap observations",
+      "details": "Start with dictionary 0 and all 168 observations. The solver receives only the observation and the two factor dictionaries. Save its choices and iteration outcomes before consulting the exhaustive winners, animal identities or reference arcs. Repeat with dictionaries 1 through 7 using the same frozen settings and the existing overlap-corrected construction from public scores.",
+      "output": "One prediction per trial and dictionary, including both recovered factors, ties and convergence status."
+    },
+    {
+      "order": 5,
+      "action": "Score search and contour recovery separately",
+      "details": "First compare the predicted set of destination-and-shape combinations with the exact winners on the same vector. Then grade grouping on the 32 synthetic trials and both destination and shape on the 136 development gaps. Use the established two-pixel, 80%-in-both-directions curve test. Report results by animal and dictionary as well as totals.",
+      "output": "A table separating unavailable shapes, choices lost during iterative search, and inaccurate contours already preferred by exhaustive scoring. Also count search disagreements that happen to improve the drawn contour."
+    }
+  ],
+  "decision_rules": {
+    "comparison": "Use the existing 1e−8 tolerance for exhaustive score ties. Report exact set agreement and selection of any supported member separately. For tied portrait choices report the lower and upper counts that can pass.",
+    "finish": "Finish once the known, ambiguous and development inputs all have recorded outcomes under the frozen rule, including failures, and each portrait prediction can be compared with both exhaustive search and its reference.",
+    "interpretation": "Agreement with exhaustive scoring tests retrieval of the encoded evidence. A poor contour can still have the highest encoded score. This observation already contains all twelve candidate scores, so this run cannot measure the cost of finding candidates directly from an image.",
+    "later_questions": [
+      "Can visible chains produce a useful observation without first scoring every candidate?",
+      "Can a model propose unmarked endpoints, new bends, or leaving a gap open?",
+      "How do frozen rules perform on fresh portraits? Keep the cow and dog reserved during this development run."
+    ]
+  },
+  "inputs": {
+    "completed_preparation": "computationalExperiments/recovery_from_grayscale_quantization/pre_step5_plan.json",
+    "preparation_results": "outputs/pre_step5/results.json",
+    "seed_zero_observations": "outputs/pre_step5/step5_observations_seed0.npz",
+    "public_scores_for_other_dictionaries": "outputs/pre_step5/shape_scores.csv",
+    "dictionary_and_observation_construction": "computationalExperiments/recovery_from_grayscale_quantization/pre_step5_binding.py",
+    "exhaustive_comparison_only": "outputs/pre_step5/shape_decisions.jsonl",
+    "public_chain_coordinates": "outputs/edge_chain_choices/trials.jsonl",
+    "grading_only": "outputs/edge_chain_choices/answers.jsonl"
+  },
+  "planned_outputs_directory": "outputs/step5_resonator"
+}

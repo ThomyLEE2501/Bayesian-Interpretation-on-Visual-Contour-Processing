@@ -1,0 +1,19 @@
+{
+  "step": 6,
+  "planned_on": "2026-12-07",
+  "title": "Learn a prior over bends and the influence of visual cues while preserving alternative joins",
+  "question": "On a development animal excluded from fitting, does learning help select the correct endpoint and draw a passing curve? Can a later hint change the answer using only the two retained paths?",
+  "scope": "First comparison, Step 6a. Keep the marked disk, starting chain, two destination tips and six supplied curves per tip. Keep Step 5's hard resonator, gradual selection and the exhaustive choice as frozen comparisons. No new curve generation or end-to-end encoder.",
+  "split": "Hold out each of the six development animals in turn. All backgrounds, gaps and vector dictionaries for one animal stay together. Fit on the other five animals. Each gap has total weight one across eight dictionaries. Keep cow and dog reserved. This is development evidence.",
+  "prior": "For each training gap find the supplied bend closest to its intact reference arc at the true endpoint by mean two-way distance. Give each gap one vote. Pool opposite bow signs and add one count per shape before normalizing. This is a prior over the menu of bends for one gap, not a learned object vocabulary or a prior over multiple simultaneous joins.",
+  "fit": {
+    "endpoint": "Learn a weighted B minus A comparison using proximity, mean and best local continuation, outside route, mean longer direction agreement, and detached stroke direction. No constant or animal identity. Convert the score difference to support for B with a logistic function.",
+    "bend": "For each tip separately, score all six bends by local and longer continuation, optionally adding log prior frequency. Fit those weights to the closest training bend at the correct tip by minimizing negative log probability.",
+    "regularization": "Use cue values in original units. Add half the sum of squared weights to each summed training loss. No tuning on the excluded animal.",
+    "comparisons": "Separate endpoint selection from bend selection. Include frozen best bend per tip, always straight, always cubic, prior alone, learned visual weights alone and the combined rule. Primary decision uses both learned stages. Record ambiguity before any hint."
+  },
+  "hint_control": "Predict both hypothetical hints for every held-out gap before grading. A hint describes whether the line between the two ends of the missing segment is closer to horizontal or vertical. If only one endpoint agrees, multiply its odds by four (illustrative 80% reliability). A 45 degree tie is neutral. Keep each endpoint attached to its original bend. Use reference arc endpoints only during grading to label the matching and misleading hints. Compare with locking the original choice. Define ambiguous as initial support for B between 0.35 and 0.65 inclusive. This is a controlled intervention, not an animal-name cue or a human finding.",
+  "evaluation": "Score one final choice by the existing two-pixel, 80% two-way rule. Also count correct endpoints and whether either retained path passes. Count ties conservatively. Include gaps with no passing path. Report per animal and dictionary, changes versus Step 5, and cue effects. Check whether any gain exceeds the simple straight-line comparison.",
+  "later": "Test semantic hints on genuinely distinct examples of familiar categories. Test whether longer groups of joins benefit from a learned prior. Keep any unmarked endpoint search and new curve construction for Step 7.",
+  "outputs": "outputs/step6_prior"
+}

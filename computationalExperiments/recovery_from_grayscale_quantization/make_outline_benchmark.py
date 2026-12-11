@@ -13,7 +13,7 @@ from .make_animal_face_stimuli import display_bins, prepare_face
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = ROOT / "outputs" / "grayscale_animal_faces" / "source_originals"
+SOURCES = ROOT / "assets" / "grayscale_images" / "grayscale_animal_faces" / "source_originals"
 DEFAULT_OUTPUT = ROOT / "outputs" / "animal_outline_benchmark_wide_dark"
 VIEWS = ("plain", "stripes", "wide_dark", "rotated")
 # Preserve the established split and start with each previously accepted stripe pattern.

@@ -1,0 +1,104 @@
+{
+  "step": 5,
+  "title": "Recover the destination and bend of one missing contour with a resonator",
+  "status": "completed",
+  "recorded_on": "2026-12-06",
+  "question": "Can alternating estimates of the destination and bend recover the highest-scoring contour, and how often does that contour match the hidden outline?",
+  "design": {
+    "observation": "Step 4 scored twelve candidates from visible edge chains. Each 512-component observation carries those scores, corrected for overlap among the twelve destination-and-shape vectors. Dictionary 0 used the saved observations. Dictionaries 1 through 7 used the same construction on the public scores.",
+    "rule": "A dictionary assigns one vector to each possible destination or shape. The resonator begins with equal support for each choice. It multiplies the observation component by component by the current mean shape vector, compares that result with both destination vectors, and keeps the strongest matches. It then repeats the operation for all six shapes using the updated destination estimate.",
+    "selection": "The plan left the selection and stopping rules open. This run retained all scores within 1e-8 of the maximum and averaged tied vectors with equal weights. It reported every combination of retained tips and bends. One round updated both factors. An unchanged pair of sets was stable, a nonconsecutive repeat was a cycle, and the limit was eight rounds. Cycles and unfinished searches counted as failures.",
+    "method_context": "The general resonator principle alternates vector multiplication and retrieval of compatible factors. The strongest-match rule above is the specific variant used in this run.",
+    "method_source": "https://arxiv.org/abs/2007.03748",
+    "grading": "For search, compare the complete recovered set with the exhaustive winners on the same vector. Also count any overlap. For synthetic images grade grouping. For portraits require the correct tip, both endpoints within two pixels of the reference and at least 80% coverage within two pixels in each direction. For ties, the lower count requires every choice to pass and the upper count requires at least one.",
+    "independence": "The solver received only the observation and the two dictionaries. A separate input check reproduced all 168 seed-zero winning sets. Predictions were saved before grading. An isolated replay with just the two public input files produced byte-identical predictions.",
+    "sample": "The eight dictionaries repeat the same 136 gaps from six development portraits and 32 synthetic images. The cow and dog remained reserved for later grouping checks."
+  },
+  "results": {
+    "known_inputs": {
+      "single_combinations": {
+        "exact": 96,
+        "trials": 96
+      },
+      "equal_mixtures": {
+        "trials": 528,
+        "shared_tip": {
+          "both_preserved": 240,
+          "trials": 240
+        },
+        "shared_bend": {
+          "both_preserved": 48,
+          "trials": 48
+        },
+        "both_factors_different": {
+          "trials": 240,
+          "both_preserved_without_extras": 0,
+          "selected_one_supported_pair": 232,
+          "returned_both_plus_two_unsupported_pairs": 8
+        }
+      },
+      "interpretation": "When two answers differ in both factors, keeping the two tips and two bends independently loses which bend went with which tip. A tie in both factors expands into four combinations."
+    },
+    "image_runs": {
+      "total": 1344,
+      "stable_after_two_rounds": 1312,
+      "stable_after_three_rounds": 32,
+      "cycles": 0,
+      "round_limit": 0,
+      "ties": 0
+    },
+    "synthetic_grouping": {
+      "pairs_per_dictionary": 16,
+      "both_images_correct_per_dictionary": 16,
+      "exact_search_matches_across_dictionaries": 256
+    },
+    "portraits_per_dictionary": {
+      "gaps": 136,
+      "gaps_with_passing_candidate": 124,
+      "range_definition": "Minimum and maximum counts across the eight dictionaries.",
+      "exact_search_matches": [131, 133],
+      "resonator_correct_tip": [76, 82],
+      "exhaustive_correct_tip": [75, 81],
+      "resonator_tip_and_curve_pass": [47, 51],
+      "exhaustive_tip_and_curve_pass": [46, 49]
+    },
+    "portrait_runs_across_dictionaries": {
+      "runs": 1088,
+      "exact_search_matches": 1055,
+      "any_exhaustive_winner_selected": 1055,
+      "resonator_correct_tip": 636,
+      "exhaustive_correct_tip": 633,
+      "resonator_joint_pass": 393,
+      "exhaustive_joint_pass": 383,
+      "exclusive_outcomes": {
+        "no_passing_candidate": 96,
+        "both_pass": 379,
+        "same_miss_despite_passing_candidate": 582,
+        "different_misses_despite_passing_candidate": 13,
+        "only_resonator_passes": 14,
+        "only_exhaustive_passes": 4
+      }
+    },
+    "search_disagreements": "In all 33 disagreements the resonator retained the destination that had the higher average score across six shapes. The single highest-scoring combination went to the other tip. Fourteen disagreements improved reference accuracy, four lost a passing contour, and fifteen missed by both methods. Two of these fifteen had no passing candidate.",
+    "examples": "Dictionary 2 contains a capybara where the resonator recovered a passing contour, a platypus where it lost one, and a snake where both methods chose the right tip and a straight line while a bowed candidate followed the outline."
+  },
+  "interpretation": "Search usually recovered the encoded preference. The most common error was agreement on a poor contour despite a passing candidate being available. These observations already contain all twelve scores. This experiment measures search with supplied tips and curves. Learning how to encode evidence and finding unmarked endpoints remain open.",
+  "reproduce_from_project_root": [
+    "python -m computationalExperiments.recovery_from_grayscale_quantization.step5_resonator"
+  ],
+  "evidence": {
+    "original_plan": "computationalExperiments/recovery_from_grayscale_quantization/step5_plan.json",
+    "solver": "contour_models/contour_resonator.py",
+    "settings": "outputs/step5_resonator/settings.json",
+    "seed_zero_verification": "outputs/step5_resonator/input_check.json",
+    "single_products": "outputs/step5_resonator/known_products.csv",
+    "ambiguous_pairs": "outputs/step5_resonator/mixtures.csv",
+    "control_outcomes": "outputs/step5_resonator/control_summary.csv",
+    "blind_predictions_and_updates": "outputs/step5_resonator/predictions.jsonl",
+    "search_agreement": "outputs/step5_resonator/search_comparison.csv",
+    "reference_outcomes": "outputs/step5_resonator/graded_trials.csv",
+    "by_animal_and_dictionary": "outputs/step5_resonator/summary.csv",
+    "results": "outputs/step5_resonator/results.json",
+    "examples": "outputs/step5_resonator/examples.png"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "status": "Natural gaps are the primary plain-background experiment. Previously masked plain trials are a separate control.",
+  "question": "When quantization alone hides an outline on a uniform field, can the model choose the right visible fragment and the right bend?",
+  "generation": {
+    "portraits": "The same six development portraits. No cow or dog. No stripe field, gray disk or artificial deletion.",
+    "cutoffs": [128, 104, 152, 80, 176],
+    "background": "Use a constant gray level 32 above or below each cutoff before compositing. Display pixels below the cutoff as 64 and the rest as 192. The original light-background condition is 160 with cutoff 128. Only seven eligible intervals came from cutoff 128 across the light and dark backgrounds. Additional cutoffs increase coverage and reuse the same portraits.",
+    "screen": "Take a maximal contiguous reference outline stretch where each 3 by 3 neighborhood is uniform after quantization. Require at least six consecutive samples with eight or more levels of contrast to an adjacent exterior pixel before quantization. Retain one trial per exact outline interval per animal, preferring cutoff 128. Neighboring intervals at different thresholds can overlap.",
+    "supplied_task": "Trace visible borders of the tone opposite the background in both directions with OpenCV. Screening uses the silhouette to supply an anchor, a true alternative and a distractor. As in Step 4, the two joins must match within five pixels of length and 25 degrees at both ends. Pick the closest geometric match and randomize A/B. The model sees only three local chains and the same six shapes per endpoint. It does not have to locate a gap unaided.",
+    "fit": "Hold out all conditions for each animal while training on the other five. Do not mix natural and masked trials. Each gap contributes one training weight across eight dictionaries. Use the mean of the two proposed endpoint distances as the spatial scale. Set disk-based outside route and detached-stroke cues to zero for both methods.",
+    "grading": "Require the correct destination, both endpoints within two pixels of the reference arc and at least 80% coverage within two pixels in both directions. The arc includes both flanks and the full intervening flat interval."
+  },
+  "screening": {
+    "views": 60,
+    "natural_intervals": 150,
+    "insufficient_visible_flanks": 99,
+    "outside_existing_curve_limits": 10,
+    "no_matching_distractor": 12,
+    "repeated_interval": 4,
+    "tested": 25,
+    "by_animal": {"snake": 12, "capybara": 4, "cat": 3, "platypus": 3, "pelican": 2, "rooster": 1}
+  },
+  "natural_results": {
+    "runs": 200,
+    "correct_tip_and_passing_curve": {"step5": 78, "gradual": 83, "step6": 77, "step5_tip_with_cubic": 94},
+    "step6_correct_tip": 140,
+    "step6_errors": {"wrong_tip": 60, "right_tip_wrong_bend_despite_available_pass": 39, "right_tip_no_passing_curve_supplied": 24},
+    "hint_control": "Only five gaps had alternatives distinguished by the simulated orientation hint. Across 200 runs, 77 passed without a hint, 80 with matching hints and 64 with misleading ones."
+  },
+  "masked_control": "The earlier 27 plain masked gaps from five animals were refit separately with no striped examples. Step 5 passed 118 of 216, Step 6 passed 95 and Step 5 plus cubic passed 120. These are different gaps and evidence conditions. Do not use the difference to estimate the effect of a mask or of stripes.",
+  "limits": "This deliberately difficult subset requires plausible distractors. The 25 gaps are repeated measurements on six animals. Twelve came from the snake. The 99 intervals without two supported flanks remain an open problem for grouping more distant fragments.",
+  "reproduce_from_project_root": "python -m computationalExperiments.recovery_from_grayscale_quantization.step6_plain --masked-control",
+  "outputs": "outputs/step6_plain_natural/",
+  "checks": "Every saved natural image matched direct two-tone quantization, every hidden interval passed the contrast check, and all 75 supplied chains lay on visible edges. The original Step 6 run reproduced six files byte for byte."
+}

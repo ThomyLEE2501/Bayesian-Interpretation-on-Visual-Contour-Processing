@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-07",
+  "status": "Exploratory comparison completed before Step 6. No prior or encoder was trained.",
+  "question": "Can a change in competition, preserving paired alternatives or adding visible context improve Step 5 before learning?",
+  "data": {
+    "portraits": "136 supplied gaps from six development animals. Eight vector dictionaries repeat these gaps, giving 1088 runs. Neither the cow nor the dog entered this study.",
+    "controls": "16 original pairs, 48 pairs with a moved stroke and 16 pairs with a change in its direction. The latter two sets also have erased copies. Each uses eight dictionaries.",
+    "inputs": "Use the public images, disk location, marked chains or tips and the same six curves for each of two destinations. Reconstruct all twelve scores. Verify the original vector readouts to 1e-10 and reproduce all 1344 Step 5 decisions. Save predictions before reading the grading keys."
+  },
+  "rules": {
+    "hard": "Alternate endpoint and bend, keeping only maxima within 1e-8. The reverse comparison updates bend first. Multiplying the table of product scores by the current weights gives the same comparisons as unbinding by the weighted vector.",
+    "gradual": "Replace early maximum selection with weights proportional to exp(score / scale). Halve the scale from 0.08 through 0.0025 over six rounds, then require stable hard choices. This is one fixed schedule. The weights are not calibrated probabilities.",
+    "linked": "Keep each endpoint's strongest bend or tied bends separately. Choosing the highest scoring pair overall is exhaustive by construction. This is a reference comparison, with no claim of a faster resonator.",
+    "two_guesses": "Check whether either retained curve passes, allowing exactly two guesses under each strategy. Compare the best bend per tip with the best two scores overall. All 1088 baseline runs have exactly two under both rules. This measures availability for a later decision.",
+    "grading": "Use the original Step 5 passing contours. All tied final answers must pass. An unresolved decision fails. A control pair requires the correct tip on both images. Gains and losses use original hard selection as the comparison."
+  },
+  "visible_evidence": {
+    "local": "Endpoint proximity and local curve agreement only.",
+    "step5": "Local evidence plus the existing outside route score.",
+    "longer": "When all three chains extend 15 pixels, compare the incoming direction over 15 pixels with the direction from that tip to the proposed midpoint. Average both ends. This supplied evidence in 84 of 136 portrait gaps.",
+    "remote": "Use the previous distant stroke heading rule. Check whether a detached stroke can bridge both outside gaps within six pixels and points toward a destination. This gave nonzero evidence in only 2 of 136 portrait gaps.",
+    "timing": "Add each new cue with the same coefficient as one existing cue, 1/3, after two rounds. Keep that scale to preserve the original relative score differences during gradual selection. Compare each cue separately and together, including a control with both from the first round. Synthetic line drawings with detached strokes use the established physical-tip extractor."
+  },
+  "observations": {
+    "step5_hard": {"passes": 393, "changes_when_reversing_update_order": 49},
+    "step5_gradual": {"passes": 385, "changes_when_reversing_update_order": 6, "gains": 4, "losses": 12},
+    "step5_linked": {"single_highest_passes": 383, "either_endpoint_branch_passes": 604, "either_top_two_passes": 494, "only_endpoint_branches": 210, "only_top_two": 100},
+    "different_tip_and_bend_mixtures": "Of 240 equal mixtures, the joint readout recovered exactly the two supplied pairs in 240. Hard and gradual selection each recovered both without extras in zero.",
+    "hard_with_longer": {"passes": 299, "gains": 31, "losses": 125},
+    "hard_with_remote": {"passes": 393, "moved_stroke_pairs_before": 208, "moved_stroke_pairs_after": 320, "moved_stroke_pair_runs": 384, "direction_pairs_before": 0, "direction_pairs_after": 128, "direction_pair_runs": 128, "erased_pair_switches": 0}
+  },
+  "recommendation": "Keep the original hard baseline. Test learned ranking with one retained bend per endpoint and grade the single final choice separately. Keep the remote controls. Do not impose equal weight on long-range direction. This study does not establish a benefit on unseen animals.",
+  "reproduce_from_project_root": "python -m computationalExperiments.recovery_from_grayscale_quantization.pre_step6",
+  "outputs": "outputs/pre_step6/"
+}
