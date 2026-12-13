@@ -955,3 +955,9 @@ I found no separate request, discussion, or experiment result dated December 5 P
 **Your new ideas and questions.** Could independently encoded sensory and semantic representations use a workspace whose dimension changes with the task? Random Fourier features can map to more or fewer coordinates than the input has; that approximates a chosen similarity, not invertibility or cross-modal alignment. The report Discussion now discusses pretrained semantic representations, adaptive feature recruitment, and testing computation across changing representations.
 
 **My clarifications.** These are future extensions, not demonstrations. At the cutoff, the proposed unified paragraph tying together modality-specific dimensions, persistent semantic memory, reusable operations, temporary workspace size, and release of intermediate representations was discussed but not yet added. **You restating your clarified intentions.** Keep the report centered on the integrated scorer and distinguish what it tested from the broader cross-modal hypothesis.
+
+### Update the Python requirements
+
+**You asked** to update the package list and push it. **I did** add OpenCV with its extra edge-tracing modules, IPython, and Matplotlib's inline plotting backend to [requirements.txt](requirements.txt). A fresh Python 3.12 environment passed all 78 tests in the published code. The baseline notebook ran all 13 code cells and produced 11 figures.
+
+**My clarifications.** The pelican pilot uses OpenCV to follow connected edges and load its pretrained model in the Caffe file format. OpenCV 5 lacks the loader used here. The requirements use OpenCV 4, and I verified edge tracing and Caffe model execution on 4.14.

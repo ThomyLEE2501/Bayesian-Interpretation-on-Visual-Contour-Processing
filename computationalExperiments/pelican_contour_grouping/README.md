@@ -16,10 +16,10 @@ Both drawings start with identical Canny edges from the quantized image. The gen
 
 ## Reproduce
 
-Run from the repository root with the project requirements installed. The pilot additionally uses the CPU wheel `opencv-contrib-python-headless==4.12.0.88`. The following PowerShell commands cache the upstream files and run the comparison with the active Python environment.
+Run from the repository root with [the project requirements](../../requirements.txt) installed. The original pilot used `opencv-contrib-python-headless==4.12.0.88`. The following PowerShell commands cache the upstream model files and run the comparison with the active Python environment.
 
 ```powershell
-python -m pip install opencv-contrib-python-headless==4.12.0.88
+python -m pip install -r requirements.txt
 $modelDir = New-Item -ItemType Directory -Force .venv/pelican_cnn
 $upstream = 'https://raw.githubusercontent.com/forresti/SqueezeNet/51147dc0681638c28aad593b9e923f3500117125/SqueezeNet_v1.1'
 foreach ($file in 'deploy.prototxt','squeezenet_v1.1.caffemodel') {
