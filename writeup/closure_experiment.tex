@@ -13,21 +13,37 @@
 \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,
   frame=single,rulecolor=\color{black!20},backgroundcolor=\color{black!2},
   showstringspaces=false,aboveskip=0.7em,belowskip=0.7em}
-\title{Contour Processing as Bayesian Inference across Modalities\\
-\large  Building an Interpretable Model Based on Vector Symbolic Architectures}
+\title{Bayesian Visual Inference and Contour Completion\\
+\large From synthetic faces to grouping visible strokes}
 \author{}
-\date{8 December 2026}
+\date{11 December 2026}
 \begin{document}
 \maketitle
 \vspace{-1.5em}
 
+\section*{How to read this manual}
+What evidence justifies drawing a line across a gap?
+
+Sections 2--7 start with a known set of faces. We can hide a feature, change the prior or supply a hint and measure which face the model reconstructs. Section 8 asks how to extend that comparison to brightness patterns and missing boundaries.
+
+Section~\ref{sec:pelican-grouping} starts with a pelican bill beside a stripe. The experiments move from ranking supplied repairs to comparing bends and leaving gaps open. Section~\ref{sec:part-feedback} asks whether the interpretation of neighboring strokes can change a repair, then tests whether the model can assign the strokes itself (Section~\ref{sec:roles}). Section~\ref{sec:future-images} describes the remaining tests on whole images.
+
+\setcounter{tocdepth}{1}
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
 \section{Essential terms}
 The first experiment reconstructs a face from a supplied set of recipes. Sections~\ref{sec:gray-grouping} and~\ref{sec:pelican-grouping} ask what can be recovered when a change in brightness erases an object's outline.
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}p{0.73\linewidth}@{}}
+\subsection*{Face reconstruction and inference}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}p{0.73\linewidth}@{}}
 \toprule
-Term & Meaning in this experiment \\
+Term & Meaning in these experiments \\
 \midrule
-\endhead
 Feature or factor & One variable describing a drawing, such as nose shape, ear shape, or feature layout. Each has a small set of predefined values. \\
 Recipe, $z$ & A complete list of feature values that specifies one drawing. For example, a wide head, long ears, wide eye spacing, a muzzle, aligned layout, and dot eyes. \\
 Candidate & One possible answer. In the face experiment it is a recipe that can be rendered. In the outline experiment it is a drawing with a proposed repair. \\
@@ -44,6 +60,18 @@ Posterior, $q(z)$ & The normalized distribution over recipes after combining ima
 MAP sketch & The rendering of the single recipe with the highest posterior probability. MAP means maximum a posteriori. \\
 Posterior-mean drawing & A pixelwise weighted average of candidate renderings, using their posterior probabilities. Grey regions indicate uncertainty among candidate drawings. \\
 Training / inference & Training fits a prior from complete synthetic examples, with labels available to some methods. Inference estimates the recipe of a new partial image using the fitted prior. \\
+\bottomrule
+\end{tabular}
+\endgroup
+\clearpage
+
+\subsection*{Image measurements and contour grouping}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}p{0.73\linewidth}@{}}
+\toprule
+Term & Meaning in these experiments \\
 \midrule
 Quantization and bin & Quantization replaces a range of intensities (a bin) with one displayed level. Bin width sets the range and bin offset shifts its cutoffs. The portraits use one cutoff at 128 and two displayed levels, 64 and 192. \\
 Signal, background and coverage & Two brightness fields give the foreground and background values at each location. Coverage is the fraction of the pixel occupied by the foreground and determines how the two values mix at its edge. \\
@@ -55,25 +83,45 @@ Calibration and Brier score & Calibration fits the relation between a model scor
 Recurrent update and residual & A recurrent model revises its current interpretation over several steps. A residual is the difference between the observed and predicted values at the locations being compared. \\
 Edge chain and grouping & An edge chain is an ordered list of positions along a visible boundary. OpenCV traces brightness changes in the pelican pilot and the borders of dark regions in the two-choice trials. Grouping asks which fragments belong to a common contour. \\
 Tangent, arc length and chord & A tangent gives the local direction of a chain. Arc length measures distance along it. A chord joins two chain positions by a straight line and can summarize how the chain runs between them. \\
+Guide and normalized weights & A guide is a short piece of visible chain reflected into a gap to compare with a proposed bend. Normalized weights are the shares of the average assigned to the guides, with the shares adding up to one. \\
 Reference outline and repair & The reference outline traces the outside of the source cutout. A repair supplies a stroke across a gap. To score a repair we can compare its drawing with that reference. \\
 Stripe interruption & An edge of a stripe is visible outside the animal and disappears where the same background pattern would have continued inside the silhouette. Several such endings can constrain a missing outline. \\
 Outline coverage and path tolerance & Coverage is the fraction of true outline pixels within two pixels of a guess. A proposed path passes when both ends are within two pixels of the reference arc and at least 80\% of each curve lies within two pixels of the other. \\
+\bottomrule
+\end{tabular}
+\endgroup
+\clearpage
+
+\subsection*{Curve comparisons and part assignments}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}p{0.73\linewidth}@{}}
+\toprule
+Term & Meaning in these experiments \\
+\midrule
 Heading and signed curvature & Heading is the direction of travel along a chain. Signed curvature is the angle turned per pixel traveled. Its sign gives the side of the turn. \\
 Arc slot and local-curve VSA & The local-curve vector records heading and signed curvature at seven interior positions called slots, spaced by one eighth of the arc length. Half-slot tolerance sets the scale for position similarity to half that spacing. \\
+Bend integral and spline & The bend integral averages guide--curve agreement along the arc. A spline fits a curve in smooth pieces. \\
+Open choice and part hypothesis & The open choice leaves a gap unfilled. A part hypothesis proposes what visible fragments belong to. \\
 Random Fourier features & Cosines of randomly chosen weighted sums of measurements, each with a fixed starting angle. Similar measurements tend to give similar vectors of cosine values. \\
 Gestalt closure and visible return & Closure is the inference that separated fragments continue around a common outline. A visible return occurs when the chains at opposite sides of a gap can be followed back to each other's tips around the outside. \\
 Matched scoring and bend shuffle & Matched scorers receive the same measurements, candidates and weights. A bend shuffle rearranges the interior measurements along a visible chain while keeping their values and the endpoints fixed. \\
 Two-choice trial and cubic join & A disk hides a gap, and the model chooses which of two visible tips continues the starting chain. A cubic join is a smooth curve whose direction at each end follows the measured edge. \\
 Unit phasor and unbinding & A unit phasor is a complex number of length one, specified by its angle. Multiplying phasors adds their angles. Multiplying a bound code by the complex conjugate of a known factor reverses that factor's contribution. \\
-Resonator network & A recurrent search for the factors that produced a combined vector. Here the proposed factors include contour shape and location. Each update uses the current estimates of the other factors to refine one estimate. \\
+Resonator network & A repeated search for the factors of a combined vector. Each round uses a current estimate of one factor to recover another. In the stroke experiment these factors are part identity and position. \\
+Part template and role & A template stores a drawing as four rows. Each role specifies the stroke expected in one row, such as the forehead in a head drawing. \\
+Assignment and shift & An assignment pairs each row with a distinct observed stroke or leaves it blank. A shift moves every row by the same horizontal and vertical distances. \\
+VFA & Vector function architecture. Here it represents a function of bend and position by a vector so an inner product can estimate agreement along a curve. \\
 \bottomrule
-\end{longtable}
-\addtocounter{table}{-1}
+\end{tabular}
+\endgroup
+\clearpage
 
 \section{Question and scope}
 The motivating question is how much contextual information is needed for an ambiguous image to support a meaningful part interpretation, such as identifying a patch as a muzzle. Mooney images provide a related setting in which knowledge can change the interpretation of an unchanged two-tone stimulus \cite{schwiedrzik2018,lazarova2025}.
 
-The implemented experiment first asks a more controlled question. Given a supplied feature vocabulary and renderer, how do learned priors and supplied cues affect recovery of missing facial features? We compare alternative priors on the same masked images and use controlled masks to test when a cue can change what the model fills in. The final discussion develops the broader encoder-learning question.
+The implemented experiment first asks a more controlled question. Given a supplied feature vocabulary and renderer, how do learned priors and supplied cues affect recovery of missing facial features? We compare alternative priors on the same masked images and use controlled masks to test when a cue can change what the model fills in. Section~8 develops the broader question of learning an encoder. The grayscale grouping experiments begin in Section~\ref{sec:gray-grouping}.
 
 The synthetic face drawings have a known visibility mask. In a two-tone portrait a boundary can disappear even when every pixel is visible, because the animal and its background receive the same gray level. The later experiments test how well stripe interruptions locate those boundaries, how well a scorer recognizes their shape, and which visible fragment a model chooses when two continuations are plausible.
 
@@ -411,7 +459,7 @@ Here $g$ uses the same $0.95$ versus $0.025$ cue likelihood per feature as above
 
 The comparisons fix $\alpha=12$ for every learned prior. This setting comes from an earlier sweep that varied $\alpha$ to make the effect of the prior on MAP choices visible. Multiplying the log prior by 12 increases the score gap between familiar and unfamiliar recipes relative to the vector-distance and hint scores. This coefficient serves to illustrate prior influence and was not estimated from participants.
 
-\section{Completed experiments and results}
+\section{How priors and cues affect face reconstruction}
 \subsection{Multiple faces, seeds, and visibility levels}
 The seed sweep uses three distinct held-out recipes per sampling category, nine drawings in total. Observation seeds are 17, 37, and 67. Each face/seed pair is tested at requested visibility 15\%, 35\%, and 65\%, giving 27 cases and both comparison figures per case. The split, training draws, learned priors, and VSA codebook remain fixed. Faces are sampled without screening their completion results.
 
@@ -530,7 +578,7 @@ The renderer and inference code are in \path{closure_model.py} and \path{vsa_inf
 
 These experiments reuse a small vocabulary, fixed centered images, and known masks. The targeted tests select masks to manipulate specific features' visual support. In the pilot with disclosed hint accuracy, people can use the count of correct hints to rule out recipes. The current computer comparison receives the hint values and uses an assumed per-hint reliability. The simulation also shares the same rendering rules between prior training and recovery. The results characterize how this particular model combines visible evidence and contextual input.
 
-\section{Discussion on learning a cue-modulated encoder}
+\section{From masked faces to missing boundaries in two-tone images}
 \subsection{The remaining question}
 The present experiment shows how cues influence completion when recipes, feature meanings, and rendering rules are supplied. The broader question concerns the construction of those interpretations from ambiguous pixels. A cue such as ``cow face'' could help a system group disconnected regions into a head, assign a location to a muzzle, and identify which boundaries belong to the same part.
 
@@ -670,10 +718,12 @@ For these scenes the outline diagnostic uses the local sign of $S-B$ at the inte
 \section{From the pelican bill to whole animal outlines}
 \label{sec:pelican-grouping}
 
-\subsection{The completed pilot scores supplied continuations}
-The two-tone pelican carries the quantization experiment into a more naturalistic image. Some parts of the upper bill rim fall into the same gray bin as the background. Other edges come from the background stripes. The follow-up pilot uses a common line drawing with a gap and compares two equal-ink completions. One follows the rim to the bill tip. The other reaches a stripe, either by a direct path or after following the same initial stretch of rim. The generator uses the source silhouette to place the gap and construct the alternatives. Each scorer receives individual raster images.
+Which line best continues a visible edge? Which edges belong together? Section~\ref{sec:roles} tests a resonator, a model that repeatedly estimates a part and its location. A supplied drawing specifies each expected stroke, or role. The model assigns unlabeled strokes to these roles.
 
-For an encoder $f$, write $z(X)=f(X)/\|f(X)\|_2$ for a nonzero embedding of image $X$. The pilot ranks the supplied drawings $D_{\mathrm{tip}}$ and $D_{\mathrm{stripe}}$ by their agreement with a registered pre-quantization grayscale composite $I_{\mathrm{ref}}$:
+\subsection{Does the upper bill continue to its tip or into a stripe?}
+Quantization replaces each range of gray levels, or bin, with a single brightness. Here two bins turn a grayscale pelican portrait into a two-tone image. Some parts of the upper bill rim fall into the same gray bin as the background. Other edges come from the background stripes. The pilot compares two repairs of the same gap using the same number of stroke pixels. One follows the rim to the bill tip. The other reaches a stripe, either by a direct path or after following the same initial stretch of rim. The generator uses the source silhouette to place the gap and construct the alternatives. Each scorer receives individual raster images.
+
+An encoder $f$ turns an image $X$ into a vector. For $f(X)\ne0$, divide by its length to get $z(X)=f(X)/\|f(X)\|_2$. The dot product of two such vectors is their cosine similarity. The pilot ranks the supplied drawings $D_{\mathrm{tip}}$ and $D_{\mathrm{stripe}}$ by their agreement with a registered pre-quantization grayscale composite $I_{\mathrm{ref}}$:
 \[
 \Delta_f
 =z(I_{\mathrm{ref}})^\top
@@ -681,7 +731,7 @@ For an encoder $f$, write $z(X)=f(X)/\|f(X)\|_2$ for a nonzero embedding of imag
 \]
 A positive margin favors the bill tip. The reference provides visual information beyond the two-tone input, so this is a test of a reference-based scorer. The proposed image-only inference task below would reserve this reference for evaluation.
 
-The edge scorers use a shared Edge Drawing front end. For a chain $(p_1,\ldots,p_n)$ and a span $m$, each chord from $p_j$ to $p_{j+m}$ contributes one count to the bin for its midpoint and unsigned orientation. The histogram has a $16\times16$ position grid and eight orientation bins per span. The code smooths the counts, takes their square roots, and normalizes the flattened vector. In the linked variant, two outward endpoint tangents $t_a,t_b$ and a unit gap direction $d$ from $a$ to $b$ define $A=\min(t_a^\top d,-t_b^\top d)$. The linker joins the eligible pair with the lowest $r+4(1-A)$, where $r$ is the gap in pixels. Eligibility requires endpoints on different chains, $1\le r\le6$, and $A>\cos(\pi/4)$. The process repeats until no pair qualifies. A separate comparison uses normalized features from three layers of a frozen SqueezeNet 1.1 \cite{iandola2016}.
+Edge Drawing supplies both edge scorers with chains, or ordered lists of edge pixels. For a chain $(p_1,\ldots,p_n)$ and a span $m$, each chord from $p_j$ to $p_{j+m}$ contributes one count to the bin for its midpoint and unsigned orientation. The histogram has a $16\times16$ position grid and eight orientation bins per span. The code smooths the counts, takes their square roots, and normalizes the flattened vector. In the linked variant, two outward endpoint tangents $t_a,t_b$ and a unit gap direction $d$ from $a$ to $b$ define $A=\min(t_a^\top d,-t_b^\top d)$. The linker joins the eligible pair with the lowest $r+4(1-A)$, where $r$ is the gap in pixels. Eligibility requires endpoints on different chains, $1\le r\le6$, and $A>\cos(\pi/4)$. The process repeats until no pair qualifies. A separate comparison uses normalized features from three layers of SqueezeNet 1.1, a convolutional neural network (CNN) with fixed weights \cite{iandola2016}.
 
 \begin{center}
 \begin{tabular}{lrr}
@@ -696,7 +746,7 @@ Contours after joining gaps ($m=4,12,24$) & 49/76 & 41/76 \\
 \bottomrule
 \end{tabular}
 \end{center}
-These counts are correct rankings on 76 eligible layouts out of 192 attempts, all derived from one portrait. The shared-start alternatives match the first 17--25 stroke pixels. The results motivate testing longer-range assignments. They do not establish that the CNN explicitly represents a bill or that its advantage generalizes to another image. The edge histograms and the CNN embeddings are ordinary feature vectors. Section~\ref{sec:pelican-vsa} proposes a factorized VSA representation for a subsequent experiment.
+These counts are correct rankings on 76 eligible layouts out of 192 attempts, all derived from one portrait. The shared-start alternatives match the first 17--25 stroke pixels. The results motivate testing longer-range assignments. They do not establish that the CNN explicitly represents a bill or that its advantage generalizes to another image. The edge histograms and the CNN embeddings are ordinary feature vectors. Section~\ref{sec:roles} tests whether a model can assign individual strokes to parts. Section~\ref{sec:pelican-vsa} proposes extending that test to a whole image.
 
 \begin{figure}[!htbp]
 \centering
@@ -770,7 +820,7 @@ Snake    & 23/307 (7.5\%)  & 96/307 (31.3\%)  & 7 \\
 \subsection{Does the pixel VSA reward restoring a hidden contour?}
 We tested supplied drawings at the 31 locations in Table~\ref{tab:wide-dark}. In each eligible stretch that disappeared into a broad dark band, we selected the middle six boundary pixels. We tested those same coordinates in both backgrounds. To construct the partial drawing for each view, we kept true boundary pixels whose displayed neighborhood contained an edge and cleared the six selected positions. One candidate put the stroke back in its true position. The other placed an identical stroke four pixels away, entirely off the true outline. The source silhouette supplied the candidates and the scoring reference. No category hint entered this comparison.
 
-The pixel VSA from Section~5 scored each candidate by the squared distance between its code and the complete outline's code. It received line drawings. The background affected which other fragments survived in the partial drawing. The correct repair ranked first at all 31 locations in both views for each of eight random codebooks of dimension 512. Ordinary squared pixel error also favored the correct repair by exactly 12 at every location: displacing the stroke leaves six true pixels missing and adds six incorrect ones.
+A vector symbolic architecture (VSA) represents items with vectors and combines them by operations such as addition and elementwise multiplication. Here a codebook assigns a fixed 512-component random vector to each pixel position. The pixel VSA sums the vectors weighted by pixel values, then scores each drawing by squared distance to the complete outline's code. It received line drawings. The background affected which other fragments survived in the partial drawing. The correct repair ranked first at all 31 locations in both views for each of eight random codebooks of dimension 512. Ordinary squared pixel error also favored the correct repair by exactly 12 at every location: displacing the stroke leaves six true pixels missing and adds six incorrect ones.
 
 The wide dark bands therefore hid substantially more outline on these three portraits. For each animal, the change in the VSA's average advantage for the correct repair was positive with some codebooks and negative with others. The test shows that the pixel VSA can score a supplied repair against the reference. Whether a viewer or a model uses interrupted stripes to discover the missing shape and its location is a separate question.
 
@@ -852,7 +902,13 @@ To see why the dot product compares corresponding bends, expand one coordinate o
 \[
  \E_r[H_d(A)H_d(B)]=\sum_{i=1}^7 c_{id}(A)c_{id}(B).
 \]
-For a matching position, averaging the cosine product over the starting angle leaves half the cosine of the difference. Averaging over the normal weights then gives the random Fourier feature identity~\cite{rahimi2007}. With $\delta_i=f_i(A)-f_i(B)$,
+For the cosine product at slot $i$ and coordinate $d$, let $u=\omega_d^\top f_i(A)$ and $v=\omega_d^\top f_i(B)$. The product-to-sum identity gives
+\begin{equation}
+ \cos(u+b_d)\cos(v+b_d)
+ =\tfrac12\cos(u-v)+\tfrac12\cos(u+v+2b_d).
+ \label{eq:shared-phase-cosine-product}
+\end{equation}
+The shared starting angle cancels in the difference term. As $b_d$ ranges uniformly from $0$ to $2\pi$, the sum term goes through two full periods, so its average is zero. Averaging the remaining term over the normal weights gives the random Fourier feature identity~\cite{rahimi2007}. With $\delta_i=f_i(A)-f_i(B)$,
 \[
  \E_{\omega,b}[c_{id}(A)c_{id}(B)]
  =\tfrac12\E_\omega[\cos(\omega_d^\top\delta_i)]
@@ -929,14 +985,15 @@ All eight vector assignments made the direct scorer's choice on 114 of 136 portr
 
 Adding outside-route evidence changed six direct portrait choices, correcting five and spoiling one (Figure~\ref{fig:matched-chain-examples}). Among the 117 without a unique return, only one admitted a route through an additional fragment under the six-pixel join limit. It left the choice unchanged. Four shuffles of the middle five bend measurements changed four to seven direct portrait choices per shuffle and yielded 79--80 correct, compared with 78 in the observed order. On these development trials, preserving bend order gave no accuracy advantage under this scoring rule.
 
-\begin{figure}[htbp]
+\clearpage
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=.78\linewidth]{../outputs/matched_chain_scores/examples.png}
+\includegraphics[width=.87\linewidth]{../outputs/matched_chain_scores/examples.png}
 \caption{Outside context shifts both choices from B to A. It corrects the capybara decision and leads the snake decision away from the reference. Pink on the right shows the outline revealed during grading.}
 \label{fig:matched-chain-examples}
 \end{figure}
 
-Follow-up controls put a second break in the outside route and moved a distant fragment while keeping the two local joins fixed. Later comparisons offered several shapes for each supplied tip. The half-slot comparison below reused that shape menu in a separate benchmark of natural gaps. A model that jointly infers grouping, shape and placement from visible fragments remains proposed. The cow and dog remain reserved for checking the grouping rules after development.
+Follow-up controls put a second break in the outside route and moved a distant fragment while keeping the two local joins fixed. Later comparisons offered several shapes for each supplied tip. The half-slot comparison below reused that shape menu in a separate benchmark of natural gaps. Section~\ref{sec:roles} tests grouping and placement for four supplied drawings. Jointly fitting new curves and grouping edges in an image remains an open question. The cow and dog remain reserved for checking the grouping rules after development.
 
 Trials and matched decisions are in \path{outputs/edge_chain_choices/} and \path{outputs/matched_chain_scores/}.
 
@@ -970,7 +1027,7 @@ In the half-slot experiment we add the seven cosine vectors directly. The fourth
 \[
  \widetilde H_d(A)=\sum_{i=1}^7 \cos\!\left(\widetilde\omega_d^\top \widetilde f_i(A)+b_d\right).
 \]
-When we multiply $\widetilde H_d(A)$ by $\widetilde H_d(B)$, every slot in $A$ pairs with every slot in $B$. Averaging each cosine product over the random draws, as in Section~\ref{sec:local-curve}, gives $\tfrac12 K_{ij}(A,B)$. If we write $U(A,B)=\sum_{i=1}^7\sum_{j=1}^7 K_{ij}(A,B)$, then the expected dot product is $512\,U(A,B)/2$. The expected squared lengths are $512\,U(A,A)/2$ and $512\,U(B,B)/2$. Replacing the dot products and lengths by their large-sample targets gives the direct score that the normalized vectors approximate,
+When we multiply $\widetilde H_d(A)$ by $\widetilde H_d(B)$, every slot in $A$ pairs with every slot in $B$. Applying Equation~\eqref{eq:shared-phase-cosine-product} and averaging over the random draws gives $\tfrac12 K_{ij}(A,B)$ for each pair. If we write $U(A,B)=\sum_{i=1}^7\sum_{j=1}^7 K_{ij}(A,B)$, then the expected dot product is $512\,U(A,B)/2$. The expected squared lengths are $512\,U(A,A)/2$ and $512\,U(B,B)/2$. Replacing the dot products and lengths by their large-sample targets gives the direct score that the normalized vectors approximate,
 \[
  \widetilde S(A,B)=\frac{U(A,B)}{\sqrt{U(A,A)\,U(B,B)}}.
 \]
@@ -995,7 +1052,424 @@ Across eight codebooks on the same 25 gaps, requiring both the correct tip and a
 The exact-slot encoder remains the default. Run \texttt{soft\_arc\_position} in the grayscale-quantization experiment to reproduce the comparison. See the scores in \path{outputs/soft_arc_position/natural_gaps/}.
 
 \clearpage
-\subsection{Proposed scene code binding geometry to position}
+\subsubsection{Does a longer visible guide deserve more weight?}
+\label{sec:endpoint-weighted-bends}
+Each candidate join has two local bend similarities, $S_s$ at the start and $S_e$ at the destination. In each comparison we reflect a piece of the attached visible trace across a line perpendicular to its direction at the tip. This reflected piece is the guide. The vector scorer takes a dot product between the unit-length codes for the guide and the nearby portion of the candidate. The direct scorer compares the same portions numerically. As in the previous section, we use only the arc length that both curves can supply. At the start, for example,
+\[
+ L_s=\min\!\left(10\,\mathrm{px},\;
+ \text{visible arc length at the start},\;
+ \text{arc length of the starting candidate half}\right).
+\]
+The end length $L_e$ uses the destination trace and the other candidate half. These are lengths walked along the curves, in pixels. The gap length $d$ is the straight-line distance between the two supplied tips. The rule uses $L_s+L_e$ as a proxy for how much of the gap the guides can inform.
+
+\paragraph{How do we make the two weights sum to one?}
+If the usable lengths together reach the gap distance, assign each similarity the fraction of that total supplied by its guide. Otherwise give the two similarities equal weight,
+\begin{equation}
+ B_{\mathrm{weighted}} =
+ \begin{cases}
+ \dfrac{L_sS_s+L_eS_e}{L_s+L_e},
+ & 0<L_s+L_e \text{ and } d\leq L_s+L_e,\\[6pt]
+ \dfrac{S_s+S_e}{2}, & \text{otherwise.}
+ \end{cases}
+ \label{eq:endpoint-weighted-bend}
+\end{equation}
+The implementation allows $10^{-9}$ pixels of slack in the distance comparison for numerical rounding. In the first branch the two weights sum to
+\[
+ \frac{L_s}{L_s+L_e}+\frac{L_e}{L_s+L_e}=1.
+\]
+In the fallback branch they sum to $1/2+1/2=1$. With usable lengths of four and eight pixels and a gap of at most twelve pixels, the weights are $1/3$ and $2/3$. With the same usable lengths and a longer gap, they are $1/2$ and $1/2$.
+
+Putting the length-weighted score and the original equal average $B_{\mathrm{equal}}=(S_s+S_e)/2$ over a common denominator in the first branch gives
+\begin{equation}
+ B_{\mathrm{weighted}}-B_{\mathrm{equal}}
+ =
+ \frac{2L_sS_s+2L_eS_e-(L_s+L_e)(S_s+S_e)}{2(L_s+L_e)}
+ =
+ \frac{(L_e-L_s)(S_e-S_s)}{2(L_s+L_e)}.
+ \label{eq:endpoint-weighted-difference}
+\end{equation}
+The change is zero for equal lengths or equal similarities. It is positive if the longer guide has the higher similarity. The candidate's ranking score is still $(P+B)/3$, with the same endpoint proximity score $P$. We save the choices before revealing the reference used to grade them.
+
+\paragraph{What did the three rules choose?}
+We replayed the same natural gaps with exact slots and the same candidate shapes and visible traces for each rule. The equal average is the baseline. We also tested the draft formula with an extra division by two in the first branch of Equation~\eqref{eq:endpoint-weighted-bend}. Its weights sum to $1/2$ in that branch, so it halves the bend term for those candidates while keeping the proximity term at its original scale. Of 1,216 candidates, 717 entered the first branch and 53 of those had unequal guide lengths.
+
+\clearpage
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Direct (25 runs)} & \multicolumn{2}{c}{VSA (200 runs)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Rule & Correct tip & Full pass & Correct tip & Full pass\\
+\midrule
+Equal average & 19 & 11 & 147 & 87\\
+Normalized length weights & 19 & 11 & 147 & 87\\
+Extra division by two & 17 & 9 & 133 & 76\\
+\bottomrule
+\end{tabular}
+\caption{A full pass requires the correct tip and a passing outline. The 200 VSA runs repeat the same 25 gaps with eight codebooks.}
+\label{tab:endpoint-weighted-results}
+\end{table}
+
+\paragraph{The one changed choice was a different bend to the same tip.}
+Normalized weights changed no direct choices and one VSA choice. On the cat trial \texttt{natural\_014}, codebook~2 changed from a straight join to a cubic. Both selected the correct tip~A and used the same two visible traces. For this pair of tips, $d \simeq 12.04$ pixels. The straight join used equal lengths of about 6.02 pixels per end, so its ranking score stayed at $0.313937$. The cubic used 6.011 pixels at the start and 6.150 at the end. Its end guide also matched better, with a similarity of $0.542$ compared with $0.166$ at the start. Giving the end slightly more weight raised the cubic's ranking score from $0.313570$ to $0.314286$, enough to move it ahead of the straight join.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.83\linewidth]{normalized_choice_change.png}
+\caption{Both joins reach the correct tip A. The dashed curve is the held-out reference used to grade the two joins.}
+\label{fig:endpoint-weighted-choice}
+\end{figure}
+
+The mean nearest-point distance, averaged from the prediction to the reference and from the reference to the prediction, increased from 1.321 to 1.714 pixels. A full outline pass requires the two endpoints and at least 80\% of each path to be within two pixels of the other path. Both winners failed that test. Run \texttt{endpoint\_weighted\_bends} in the grayscale-quantization experiment to reproduce the comparison. The saved choices and grades are in \path{outputs/endpoint_weighted_bends/}.
+
+\clearpage
+\subsubsection{Averaging bend agreement along the arc}
+\label{sec:continuous-bend}
+A local comparison takes a reflected guide $A$ and the nearby half of a proposed join $B$. Start both curves at the same supplied tip and use the common comparison window defined in Section~\ref{sec:half-slot}. Fit a smooth piecewise cubic curve, called a spline, to each window's smoothed samples. Let $t$ denote the fraction of arc length along the fitted curve, measured by walking from the tip. At $t=0.5$ we compare the halfway point of each fitted window. The measurement vector $f_A(t)$ has three entries, the two scaled components of unit heading and the scaled signed curvature. The implementation evaluates derivatives of the fitted spline to obtain these entries.
+
+At any one $t$, the direct comparison is $\exp[-\tfrac12\|f_A(t)-f_B(t)\|^2]$. For the Fourier comparison, use the same projection weights $\omega_d$ and starting angle $b_d$ for both curves, and keep them fixed as $t$ varies. With $D=512$, write
+\begin{align*}
+ c_d(A,t)&=\cos\!\left(\omega_d^\top f_A(t)+b_d\right),\\
+ g(t)&=\frac{2}{D}\sum_{d=1}^D c_d(A,t)c_d(B,t),\\[2pt]
+ S_7(A,B)&=\frac17\sum_{i=1}^7 g(i/8),
+ & S_{\mathrm{int}}(A,B)&=\int_0^1 g(t)\,dt.
+\end{align*}
+At each $t$, Equation~\eqref{eq:shared-phase-cosine-product} leaves half the cosine of the projected difference after averaging over the starting angle. The factor of two cancels that half. Averaging over the Gaussian weights gives the direct comparison at the same $t$. Because $t$ spans an interval of length one, the integral gives an average. The code uses 512 equal intervals and approximates the area on each interval by its width times the average of its two endpoint values. Doubling the resolution from 256 to 512 intervals left the winning candidate sets unchanged.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Correct tip (VSA) & Full pass (VSA) & Full pass (direct)\\
+\midrule
+Original eight-interval method & 147/200 & 87/200 & 11/25\\
+Spline geometry with original encoding & 150/200 & 88/200 & 10/25\\
+Spline geometry and seven pointwise products & 151/200 & 83/200 & 10/25\\
+Spline geometry and integration & 153/200 & 93/200 & 12/25\\
+One fixed random position per vector coordinate & 153/200 & 90/200 & 12/25\\
+\bottomrule
+\end{tabular}
+\caption{Same 25 natural gaps and 1,216 proposed curves for each rule. The VSA counts repeat the 25 gaps across eight codebooks. The random-position variant uses the integrated direct comparison in its last column.}
+\label{tab:continuous-bend-results}
+\end{table}
+
+The comparison between the third and fourth rows holds the splines, Fourier draws and candidate curves fixed. The seven samples can favor a bend whose similarity briefly peaks at a sampled position. The integral gives peaks weight in proportion to how much of the arc they occupy. On capybara gap~016, the two candidate bends shared the same tip pair and visible traces. In the direct comparison, the $+10\%$ bow led at seven positions ($0.0634$ versus $0.0369$). The $-20\%$ bow led after integration ($0.0677$ versus $0.0315$) and passed the outline test. The results and this example are in \path{outputs/continuous_arc/}.
+
+\clearpage
+\subsubsection{Testing a fixed score for leaving a gap open}
+\label{sec:leave-open}
+Let $S_{j,s}$ and $S_{j,e}$ be the integrated bend similarities at the two ends of candidate $j$. Its bend score is $B_j=(S_{j,s}+S_{j,e})/2$. Let $P_j$ be its endpoint proximity score, which uses the straight-line distance divided by the mean distance to the two offered tips. The experiment kept that relative cue and subtracted a penalty for the absolute straight-line distance $d_j$ in pixels. It ranked the proposed joins by
+\begin{equation}
+ R_j=\frac{P_j+B_j}{3}-\lambda d_j,\qquad
+ \lambda=0.00025\ \text{per pixel}.
+ \label{eq:leave-open-score}
+\end{equation}
+An extra ten pixels costs $0.0025$ on this score scale. Give the open choice a score $\tau$ and set $M=\max_j R_j$ over the offered joins. Draw a highest-scoring join when $M>\tau$. Leave the gap open when $M\leq\tau$.
+
+\paragraph{How did we test the open choice?}
+The original trials each offered the correct tip and one distractor. On 13 of the 25 gaps we could build a matched control. The control kept the same quantized image, starting tip and original distractor. It replaced the correct tip with a second visible tip away from the reference outline, chosen to match the original options in distance and end angles. Both offered tips in each control lay more than three pixels from the grading arc. The scorer received the image and offered tips. The outline was used to construct and grade the trials. The scorer recalculated proximity from the two distances in each version.
+
+We chose $\tau$ to maximize the average of two rates, the fraction of originals with a passing join drawn and the fraction of controls correctly left open. A passing join reaches the reference tip and passes the path test. Two originals offered the correct tip but had no passing curve in the candidate pool. For the held-out comparison, we fitted on three animals and tested on the fourth, keeping the two versions of each scene and all its codebooks together.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{VSA (104 runs per condition)} & \multicolumn{2}{c}{Direct (13 runs per condition)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Rule & Passing joins & Controls open & Passing joins & Controls open\\
+\midrule
+Always draw the best join & 33 & 0 & 4 & 0\\
+Always leave open & 0 & 104 & 0 & 13\\
+Trial cutoff $\tau=0.30$ & 28 & 48 & 3 & 4\\
+Fit and evaluate on all pairs & 8 & 104 & 3 & 11\\
+Fit on other animals & 8 & 96 & 1 & 12\\
+\bottomrule
+\end{tabular}
+\caption{Passing joins are counted on the original trials. Correct open choices are counted on the matched trials with two wrong tips. There are 13 distinct gaps from four animals, with eight VSA codebooks per gap.}
+\label{tab:leave-open-results}
+\end{table}
+
+Fitting on all pairs gave $\tau\simeq0.447$ for the VSA and $\tau\simeq0.337$ for the direct scorer. On held-out animals the VSA drew eight passing joins, all on the same cat gap across eight codebooks. It matched the always-open rule on the average of the two rates used for fitting. For a matched pair to succeed on both trials, the original winner must pass and its score must exceed the control's best score. Only 26 of 104 VSA pairs and three of 13 direct pairs met those conditions. With the held-out thresholds, zero pairs succeeded on both trials. This is a test of how far a single local cutoff transfers across animals. Run \texttt{leave\_open} to reproduce the trial matching, scoring and threshold comparison in \path{outputs/leave_open/}.
+
+\clearpage
+\section{How a resonator groups unlabeled strokes}
+\label{sec:part-feedback}
+One mark can serve as the lower rim of a bill in one drawing and the jaw in another. What information lets us tell the difference? We first test how the lower rim of a bill influences the choice of an upper contour when the roles are known. Section~\ref{sec:roles} then removes the role assignments and asks which strokes belong together.
+
+\subsection{A bill with a missing upper edge}
+\label{sec:bill-feedback}
+In the first test we specified the roles of all four strokes. Two horizontal strokes end at $(32,34)$ and $(92,34)$. Two shorter strokes below them might belong to the other rim. Let $B$ mean that these fragments belong to one pelican bill and $U$ that the marks are unrelated. The action $j$ is a straight join $S$, an upward bow $C$, or an open gap $O$. An open gap means that we decline to draw either curve. It is possible to suspect a bill and still leave a gap open.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{bill_rim_feedback.png}
+\caption{The upper strokes stay fixed. Only the lower strokes move. Dashes show the prediction under a straight join in all three panels. Starting from a bill probability of 0.60, we report the mean final probability over eight sets of random vectors. All eight selected the action shown in each panel.}
+\label{fig:rim-feedback}
+\end{figure}
+
+\paragraph{What does a proposed curve predict?}
+Let $u=(x-32)/60$ measure horizontal progress between the tips. Image height increases downward. The two candidate heights are
+\[
+ y_S(x)=34,\qquad y_C(x)=34-24u(1-u).
+\]
+The bow rises six pixels at the midpoint. We specified a taper for the bill. At $x=52$ and $72$, the lower rim lies 22 and 16 pixels below the proposed upper edge. A straight join therefore predicts lower heights $(56,50)$. For the bow, $u$ equals $1/3$ and $2/3$, so both heights decrease by $24(2/9)=5.33$ pixels. The predicted pair $(50.67,44.67)$ lies close to the observed $(50,44)$ in the middle panel. Moving the lower pair down to $(68,62)$ leaves both predictions far away. The local preference for a straight join stays the same. The lower pair weakens the case for either join, so open wins.
+
+\paragraph{What is fixed?}
+The bill proportions, candidate labels and numerical weights are explicit assumptions. No categories were learned. A complete bill may have a closed boundary even though the visible upper edge is an open arc. This test checks the opposite rim, leaving recovery of a complete loop for a later experiment.
+
+\clearpage
+\subsection{Combining local bend evidence with a predicted lower rim}
+\label{sec:bill-table}
+\paragraph{The upper strokes.}
+For each curve $j\in\{S,C\}$, let $s_j$ be the mean of the two integrated end similarities in Section~\ref{sec:continuous-bend}. This use of vector function architecture (VFA) compares continuous changes in direction and curvature through vector products. Both curves share their tips, so proximity cannot distinguish them. Define
+\[
+ w_j=\frac{\exp(2s_j)}{\exp(2s_S)+\exp(2s_C)}.
+\]
+With the first set of random weights, $s_S=1.0090$ and $s_C=0.7782$. The finite cosine approximation can exceed one slightly. The straight curve receives $w_S=1/[1+\exp(2(s_C-s_S))]=0.6134$ of the support for drawing a curve. This preference is identical across Figure~\ref{fig:rim-feedback}.
+
+\paragraph{The initial interpretation.}
+Set $q=P(B)$ before using the lower strokes. At $q\leq 0.50$ the demonstration defers the test. Otherwise it proposes the preferred curve and also considers the other curve and the open gap. Set the chance of drawing either curve to $a_B=0.95$ under a bill and $a_U=0.10$ under unrelated marks. The starting table $A$ has rows $h\in\{B,U\}$ and columns $S,C,O$. Row $h$ is
+\[
+ A(h,\cdot)=P(h)\bigl(a_hw_S,\ a_hw_C,\ 1-a_h\bigr).
+\]
+
+\paragraph{The lower strokes.}
+Let $y$ denote one of the three visible layouts. Both lower strokes span ten pixels horizontally and rise three pixels to the right. Stroke $i$ has angle $\theta_i$ and midpoint $x_i$. Project $(\cos 2\theta_i,\sin 2\theta_i)$ onto 512 fixed random axes with independent standard normal entries to form $d_i$. For each coordinate, use a separately shifted grid with eight-pixel cells. Multiply independent random signs for the horizontal and vertical bins containing $x_i$ to obtain the position code $p_i$. Combine the two strokes as in the position binding of Neubert and Schubert \cite{neubert2021},
+\[
+ b_y=\sum_{i=1}^2 d_i\odot p_i,\qquad v_y=b_y/\|b_y\|_2.
+\]
+Here $\odot$ multiplies corresponding entries. Encode each predicted pair of strokes in exactly the same way to obtain $v_j$. Compare $v_j$ with the observation while keeping them separate. For a proposed curve the three possible layouts have probabilities
+\begin{equation}
+ L_y(B,j)=\frac{\exp(4v_j^\top v_y)}
+ {\sum_{y'}\exp(4v_j^\top v_{y'})},\qquad j\in\{S,C\}.
+ \label{eq:rim-likelihood}
+\end{equation}
+For $U$ or $O$ every layout has probability $1/3$. The factors 2 and 4 set how strongly differences in the two scores affect the weights. We chose both values by hand.
+
+For example, with the first set of weights the raised layout has probability $0.8373$ under the bow and $0.0700$ under the straight join. Its likelihood ratio is about $12$ in favor of the bow. This is enough to overcome the local straight-to-bow odds of $0.6134/0.3866\simeq1.59$.
+
+\clearpage
+\subsection{Why another round can change the choice}
+\label{sec:bill-rounds}
+The upper and lower strokes enter once each. With the lower layout $y$ observed, multiply corresponding entries of the starting table and the likelihood. Their sum $Z$ normalizes the six entries to a joint probability table $T$,
+\[
+ Z=\sum_{h,j}A(h,j)L_y(h,j),\qquad
+ T(h,j)=A(h,j)L_y(h,j)/Z.
+\]
+The main run used $q=0.60$. Its first update already selected the final action on all 24 runs. In an exploratory run we started just above the threshold at $q=0.51$. For the raised strokes and the first set of weights the numbers are
+\[
+ A\simeq\begin{pmatrix}0.2972&0.1873&0.0255\\0.0301&0.0189&0.4410\end{pmatrix},
+ \qquad
+ L_y\simeq\begin{pmatrix}0.0700&0.8373&1/3\\1/3&1/3&1/3\end{pmatrix}.
+\]
+The cell for a bill and a bow contributes $0.1873(0.8373)\simeq0.1568$. With $Z\simeq0.3495$, the resulting joint probability is $0.4488$. Adding the three cells in the bill row gives $P(B\mid y)=0.0595+0.4488+0.0243\simeq0.5326$.
+
+\paragraph{Passing information in both directions.}
+Divide each row of $T$ by its sum to obtain $T(j\mid h)$. Divide each column by its sum to obtain $T(h\mid j)$. Starting from $q_0=(0.51,0.49)$, let each part vote for actions and each action vote for parts,
+\begin{equation}
+ r_{t+1}(j)=\sum_h q_t(h)T(j\mid h),\qquad
+ q_{t+1}(h)=\sum_j r_{t+1}(j)T(h\mid j).
+ \label{eq:bill-update}
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Round & Bill & Straight & Bow & Open & Leading action\\
+\midrule
+1 & 0.5154 & 0.0871 & 0.4486 & 0.4643 & Open\\
+2 & 0.5196 & 0.0873 & 0.4530 & 0.4596 & Open\\
+3 & 0.5227 & 0.0876 & 0.4563 & 0.4561 & Bow\\
+Settled & 0.5326 & 0.0882 & 0.4668 & 0.4449 & Bow\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bill column and the three action columns describe different variables. The action probabilities alone sum to one. Three of eight runs with the raised rim switched from open to bow after round one. Removing position information or the prediction of a lower rim kept bill support at its initial 0.60 in the two controls.
+
+The table $T$ stays fixed. Its row and column sums reproduce each other in Equation~\eqref{eq:bill-update} by the law of total probability. We stopped when the largest change in part probability fell below $10^{-11}$. Across 96 runs, the final estimates agreed with direct summation within $10^{-10}$. This calculation tests the feedback rule with the roles already specified.
+
+\clearpage
+\subsection{What does the vocabulary supply?}
+\label{sec:roles}
+In the second experiment each input stroke is unlabeled. The model receives a shuffled list of endpoint pairs. We supply a vocabulary of four drawings, called \emph{templates}. Each drawing specifies four expected strokes in a fixed order. A \emph{role} is one row of that drawing. The names below help us read the result. The algorithm uses the geometry stored in each row.
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Template & Role 1 & Role 2 & Role 3 & Role 4\\
+\midrule
+Straight bill & Upper left & Upper right & Lower left & Lower right\\
+Bowed bill & Upper left & Upper right & Lower left & Lower right\\
+Head and neck & Crown & Forehead & Jaw & Neck\\
+Eye & Upper left lid & Upper right lid & Lower left lid & Lower right lid\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two bills share the upper strokes and differ in their predicted lower rims. The crown and jaw reuse two strokes from the straight bill. A single stroke can therefore fit more than one drawing exactly.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.84\linewidth]{../outputs/fragment_roles/role_examples.png}
+\caption{Above, changing two neighbors changes the roles of both fixed strokes. Below, the input stays fixed across rounds. The sloping stroke replaces a horizontal stroke as the forehead. Gray strokes remain unused. The two forehead scores measure similarity to the chosen head template.}
+\label{fig:role-change}
+\end{figure}
+
+The four strokes assigned to a single drawing at a common location form the inferred group. Any extra strokes can remain outside it. Only after this choice do we read the names of the drawing and its rows. Renaming the crown would leave every score unchanged. Moving the expected crown would change which strokes fit. This experiment uses no supervised or unsupervised training.
+
+\clearpage
+\subsection{How a common shift appears in four different strokes}
+\label{sec:role-code}
+A stroke with endpoints $a,b$ has midpoint $m=(a+b)/2$, length $\ell=\|b-a\|_2>0$ and direction $\theta$ measured from the horizontal. Reversing its endpoints adds $\pi$ to the angle. Doubling the angle makes the change a full revolution, so both endpoint orders give the same description,
+\[
+ f=\left(m_x/5,\ m_y/5,\ \cos(2\theta)/0.65,\ \sin(2\theta)/0.65,\ \ell/6\right).
+\]
+The divisors set the comparison scales. For example, moving the midpoint five pixels horizontally changes the first coordinate by one. For each of $D=512$ components draw a five-dimensional vector $\omega_k$ with independent standard normal entries. Keep these vectors fixed within a run. The code for stroke $i$ is $z_i=\phi(f_i)$, where
+\[
+ \phi(f)_k=\exp(\mathrm{i}\,\omega_k^\top f)
+          =\cos(\omega_k^\top f)+\mathrm{i}\sin(\omega_k^\top f),\qquad \mathrm{i}^2=-1 .
+\]
+Each component is a \emph{unit phasor}, a complex number of length one. Its angle records a weighted sum of the five measurements.
+
+\paragraph{Comparing strokes.}
+A bar denotes complex conjugation, which reverses the sign of a phasor's angle. Define the match between two vectors and apply it to two stroke descriptions $f,g$,
+\begin{align*}
+ \langle u,v\rangle_R
+ &=\frac{1}{D}\operatorname{Re}\sum_{k=1}^D\overline{u_k}\,v_k,\\
+ \langle\phi(f),\phi(g)\rangle_R
+ &=\frac{1}{D}\sum_{k=1}^D\cos\bigl(\omega_k^\top(g-f)\bigr).
+\end{align*}
+For two strokes this similarity ranges from $-1$ to $1$. It measures agreement in geometry and has no probability interpretation. The angle difference is normal with mean zero and variance $\|g-f\|_2^2$. Averaging its cosine over random projections gives $\exp(-\|g-f\|_2^2/2)$ \cite{rahimi2007}. This gives us a direct comparison against which to check the finite vectors.
+
+\paragraph{Separating location from shape.}
+Encode each expected stroke with the same $\phi$ as the input. Write $U_{hr}$ for row $r$ in drawing $h$. The allowed shifts are $t=(t_x,t_y)\in\{-12,0,12\}^2$ pixels. Translation adds $d(t)=(t_x/5,t_y/5,0,0,0)$ to $f$. Since the exponential of a sum is a product,
+\begin{align*}
+ P(t)&=\phi(d(t)), & \phi(f+d(t))&=\phi(f)\odot P(t),\\
+ (U_{hr}\odot P(t))\odot\overline{U_{hr}}&=P(t),&
+ (U_{hr}\odot P(t))\odot\overline{P(t)}&=U_{hr}.
+\end{align*}
+The last line uses $e^{\mathrm{i}\alpha}e^{-\mathrm{i}\alpha}=1$ in every component. Removing one factor this way is called \emph{unbinding}. With an exact match, all four rows reveal the same shift. With uncertain assignments, the rows can disagree.
+
+\paragraph{What holds a group together?}
+The vocabulary stores each drawing as a single ordered set $(U_{h1},U_{h2},U_{h3},U_{h4})$. All four predictions $U_{hr}\odot P(t)$ must use the same $h$ and $t$. The model cannot pick a crown from one drawing and an eyelid from another to improve a local match. Only the stored rows have a meaningful order.
+
+\clearpage
+\subsection{Alternating the shift, template and stroke assignments}
+\label{sec:role-round}
+A \emph{resonator network} repeatedly removes one estimated factor and compares the remainder with a list of possible values of the other factor \cite{frady2020,renner2024}. Here those factors are a drawing and its location. Because the input strokes arrive in arbitrary order, we add a separate step that pairs strokes with rows.
+
+For $N$ observed strokes, let $W_r$ represent what we currently see in role $r$ and $M_r$ what we expect there. Start every role with the same mean observation. Average the four templates row by row to initialize the expectations,
+\[
+ W_r=\frac{1}{N}\sum_{i=1}^N z_i,\qquad M_r=\frac14\sum_{h=1}^4U_{hr}.
+\]
+We store all sixteen expected stroke vectors $U_{hr}$, four per drawing. The individual $z_i$ also stay available. Their mean alone would lose track of which input stroke filled a role.
+
+\paragraph{Estimate the shift.}
+Remove each expected row from its observation and add the four estimates. Select the closest stored shift, then undo it in every stroke,
+\[
+ A=\sum_{r=1}^4 W_r\odot\overline{M_r},\qquad
+ \hat t=\arg\max_t\langle P(t),A\rangle_R,\qquad
+ v_i=z_i\odot\overline{P(\hat t)}.
+\]
+
+\paragraph{Choose a part.}
+Compare all four observed rows, aligned to the same origin, with each possible drawing. Replace the average expectation with the rows of the winning template,
+\[
+ \hat h=\arg\max_h\frac14\sum_{r=1}^4
+ \langle U_{hr}, W_r\odot\overline{P(\hat t)}\rangle_R,\qquad M_r\gets U_{\hat h r}.
+\]
+
+\paragraph{Assign the strokes.}
+An assignment $\pi$ puts one stroke or a blank $\varnothing$ in each row. Each stroke can be used at most once. Set $v_\varnothing=z_\varnothing=0$. A conventional assignment algorithm finds the largest total under this constraint,
+\[
+ \hat\pi=\arg\max_\pi\sum_{r=1}^4 \langle M_r,v_{\pi(r)}\rangle_R,
+ \qquad W_r\gets z_{\hat\pi(r)}.
+\]
+A blank contributes zero. The proposed group is the set of used stroke indices $G=\{\hat\pi(r):\hat\pi(r)\ne\varnothing\}$. Returning the original stroke to $W_r$ preserves its location for the next shift estimate.
+
+\paragraph{Which update comes first?}
+Both versions estimate the shift first. The \emph{part-first} version then chooses a template and assigns strokes as above. The \emph{roles-first} version assigns strokes using the current $M_r$ and then chooses a template using the new $W_r$. It can thus revise a tentative assignment made under the average of four drawings. We stop when $(\hat h,\hat t,\hat\pi)$ repeats on consecutive rounds. We reject a return to an earlier, different round or a run still changing after twelve rounds.
+
+\clearpage
+\subsection{Why the forehead moved from stroke 3 to stroke 6}
+\label{sec:forehead}
+In the lower pair of Figure~\ref{fig:role-change}, six strokes compete for four roles. We follow scene 144 with the first set of random vectors, assigning roles first. Number the strokes from one in input order. The estimated shift is $(0,12)$ throughout. For example, the entire input for stroke 6 is the pair $(62.13,49.44)$ and $(71.48,63.72)$, rounded here to two decimals. The answer key is used only for grading.
+
+\paragraph{Round 1.}
+Before the drawing has a name, role 2 could be an upper right bill edge, a forehead or part of an eyelid. Because the match is linear in the first vector, the score for stroke $i$ is
+\[
+ \langle M_2,v_i\rangle_R=\frac14\sum_{h=1}^4\langle U_{h2},v_i\rangle_R.
+\]
+Both bill templates give the horizontal stroke 3 a match of about $0.961$. The average across all four templates favors it. Here are the two scores for the competing strokes before and after choosing a part.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Expectation for role 2 & Horizontal stroke 3 & Sloping stroke 6\\
+\midrule
+Mean over four templates & 0.5051 & 0.2472\\
+Forehead of the selected head & 0.0650 & 0.8731\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first assignment is $(1,3,2,5)$. Holding it fixed, the head and neck receive a mean score of
+\[
+ (0.8194+0.0650+0.7058+0.9185)/4\simeq0.6272.
+\]
+The crown, jaw and neck give the head a narrow lead over the straight bill ($0.6241$). The bowed bill scores $0.5135$ and the eye $0.0286$. The $0.07$ in the figure is the rounded forehead match measured \emph{after} selecting the head. The earlier $0.5051$ explains why stroke 3 entered the assignment.
+
+\paragraph{Rounds 2 and 3.}
+The stored forehead runs from $(62,35)$ to $(72,49)$. Subtracting the shift moves stroke 6's midpoint from $(66.80,56.58)$ to $(66.80,44.58)$, near the template midpoint $(67,42)$. Including orientation and length gives squared scaled distance $0.2837$. The direct match $e^{-0.2837/2}\simeq0.8677$ agrees closely with the vector estimate $0.8731$. The new assignment $(1,6,2,5)$ raises the mean to $0.8292$. Round three repeats it. Reading the winning rows in order gives stroke 1 as crown, 6 as forehead, 2 as jaw and 5 as neck. Strokes 3 and 4 remain outside this group.
+
+\paragraph{When to withhold a name.}
+Every role must score at least $0.45$. At the chosen shift we also require a lead above $0.02$ in mean match over both the best other template and the best different assignment of the same template. To find the latter, forbid each chosen pairing in turn and solve again. Here the final lead is $0.0904$. A lead within $\pm0.02$ is ambiguous and a lower one signals a conflict. These checks can withhold a result. They never change the next round.
+
+\clearpage
+\subsection{When did feedback recover more assignments?}
+\label{sec:role-results}
+Each condition used four drawings at nine shifts. We shuffled the strokes and randomly reversed endpoints. A complete recovery requires an accepted answer with the intended part, shift and all four stroke identities. Eight sets of random vectors give 288 runs on the same 36 scenes. We also searched all 36 template and shift combinations per scene, solving the assignment for each. One search used vector matches and one used the direct exponential comparison in Section~\ref{sec:role-code}. The direct calculation needs only one pass per scene.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Complete recoveries. The arrows compare the first round with the settled answer. The final two columns search every combination.}
+\label{tab:roles-results}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Input & Part first & Roles first & All, vectors & All, direct\\
+ & of 288 & of 288 & of 288 & of 36\\
+\midrule
+Clean & $288\to288$ & $288\to288$ & 288 & 36\\
+Perturbed & $288\to288$ & $288\to288$ & 288 & 36\\
+Two extra copies & $284\to288$ & $283\to288$ & 288 & 36\\
+Two competing strokes & $245\to251$ & $160\to225$ & 268 & 34\\
+Between allowed shifts & $166\to166$ & $166\to166$ & 166 & 21\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the bowed bill we used the observed six-pixel rise. Perturbations added normal errors to each midpoint coordinate and angle (standard deviations 1.5 pixels and $5^\circ$) and scaled lengths uniformly by $0.95$ to $1.05$. The last three conditions added to these changes. We either supplied two displaced copies, added two strokes from another template with larger errors (3.5 pixels and $10^\circ$), or moved the whole drawing by up to four pixels along each axis. The last two conditions and the roles-first order were exploratory.
+
+\paragraph{Competing strokes.}
+With roles first, 103 runs revised their assignments. Feedback recovered 65 additional complete answers across 11 scenes and lost none. With the part first, six additional recoveries came from revising the template while retaining the strokes. Searching all combinations recovered more answers than either update order.
+
+\paragraph{Uncertain location.}
+Between allowed shifts, the part-first version chose the intended strokes, part and nearest allowed shift in 269 runs before checking confidence. Of all 288 runs, 97 had at least one weak or missing role, 15 were ambiguous and 10 accepted the wrong answer, leaving 166 accepted and correct.
+
+\paragraph{What the controls establish.}
+Removing position made the two bills indistinguishable and prevented acceptance on all 144 clean bill runs. Supplying both lower rims produced 72 ambiguous answers in 72 runs. A missing, displaced or mismatched set of strokes also prevented a complete answer. Withholding a label here differs from computing the probability of leaving a gap open in Section~\ref{sec:bill-table}.
+
+The model recovered assignments within a supplied vocabulary. We generated the trials from those same drawings. The assignment uses the two stored bill shapes. It does not rerun the VFA curve comparison or discover categories. The saved trials, answers and round histories are in \path{outputs/fragment_roles/}. The probability tables for the earlier demonstration are in \path{outputs/bill_feedback/}.
+
+\clearpage
+\section{From supplied fragments to whole images}
+\label{sec:future-images}
+The next experiment would keep the part vocabulary fixed and use independently drawn contours. In a two-tone image we must also find the strokes, decide where a curve might belong and explain why parts of it disappeared. The following proposals combine these questions.
+
+\subsection{How could one vector represent the visible chains?}
 \label{sec:pelican-vsa}
 Resample each ordered chain $C_i$ at equal arc-length intervals, using image coordinates normalized by the image dimensions. Let $x_i$ denote its midpoint and let $z_{ij}$ denote a geometric measurement, such as length, a turning angle at a specified arc-length position, or a chord displacement. A canonical tracing direction, for example the direction from the lexicographically smaller endpoint, keeps the descriptor independent of which end OpenCV reports first. Retain both endpoints and their outward tangents for candidate generation. The role $r_j$ identifies the measurement and, where relevant, its location in arc-length order. This preserves information about where a bend occurs within the chain.
 
@@ -1013,13 +1487,30 @@ For a turning angle, use its sine and cosine as a pair of measurements to preser
 \]
 Here $\odot$ is elementwise multiplication, and $w_i$ can initially be one for each chain. Multiplication binds geometry to its role and location. Addition bundles measurements and chains \cite{kanerva2009,renner2024}. Fix the codebook across all trials. A view yielding no chains is treated as missing contour evidence. Section~\ref{sec:matched-grouping} compared separate codes for three cues. Bundling all chains into the single scene vector $v$ remains a proposed experiment.
 
-\subsection{Proposed inference of fragment assignments}
-For an ambiguous endpoint, let $g$ specify a continuation to another endpoint or an open gap. Candidate generation can use endpoint position and tangent estimated from the observed chains. Eligibility should allow short and longer paths under study. It can retain competing bill-like and stripe-like completions. A candidate model specifies what chains its geometry would make visible after rendering and quantization. One initial visual score is
+\subsection{Predicting which edges survive quantization}
+\label{sec:fragment-inference}
+\paragraph{Which bend fits a proposed join?}
+The bend integral in Section~\ref{sec:continuous-bend} compares each proposed curve with the visible guide at each end. Given a pair of tips and their traces, it can favor a cubic over a bow or a straight join. The same local cue can also help rank joins to different offered tips. Its input is an already proposed connection, with the local traces needed to compare the bends.
+
+\paragraph{Do the fragments belong to a contour that should continue here?}
+This is a question about what the visible edges represent. In the cow example, two visible triangles could be ears. If they are ears, the rest of the visible edges may support a particular head shape. That shape predicts where the top of the head could join the ears and which portions of the boundary may have disappeared into the background. A proposed join that fits those other edges strengthens the head-and-ears interpretation. One that conflicts with them weakens it. A pelican interpretation can likewise support a long join where it expects the upper edge of the bill to continue, provided the predicted edge could have the observed visibility after quantization.
+
+The proposed resonator would use that feedback in both directions. The visible fragments suggest parts and their placement. The current guesses about the parts generate likely connections and predict which edges should be visible. Evidence from the image, including the local bend integral where guides are available, would then revise the part and connection estimates. A given gap can remain open under one interpretation and close under another while the alternatives compete. The open probability in Section~\ref{sec:bill-table} was set by hand for three possible lower rims. A corresponding rule for arbitrary images still needs testing. If we learn expectations for a category such as pelican bills, the intended test uses new source images within that category. Changing the gaps or gray levels on one portrait yields repeated measurements of that portrait.
+
+\paragraph{How could we score a joint interpretation?}
+Let $m$ be an assignment of visible fragments to parts and let $g$ specify a particular continuation or the open choice. The hypothesis $H=(m,g)$ predicts which edges should appear after rendering and quantization. As in Section~\ref{sec:pelican-vsa}, $v$ denotes the observed scene code. To make the comparison conditional on a part assignment, write one initial visual score as
 \[
-s_g=-\|v-\mu_g\|_2^2,\qquad
-\mu_g=E\!\left(\mathrm{ED}\!\left(Q_\eta(R(g,\eta))\right)\right).
+s_H=-\|v-\mu_H\|_2^2,\qquad
+\mu_H=E\!\left(\mathrm{ED}\!\left(Q_\eta(R(H,\eta))\right)\right).
 \]
-Here $R$ renders the scene, $Q_\eta$ models the known quantization setting, $\mathrm{ED}$ traces its predicted edges, and $E$ applies the same VSA encoder as for $v$. The nuisance parameters $\eta$ describe lighting and other scene conditions. For an initial controlled test they can be fixed. A probabilistic model could instead average $p(v\mid g,\eta)$ over plausible $\eta$. If two alternatives predict identical observable evidence, their scores tie even if their hidden paths differ.
+Here $R$ renders the scene, $Q_\eta$ models the known quantization setting, $\mathrm{ED}$ traces its predicted edges, and $E$ applies the same VSA encoder as for $v$. The nuisance parameters $\eta$ describe lighting and other scene conditions. For an initial controlled test they can be fixed. A probabilistic model could instead average $p(v\mid H,\eta)$ over plausible $\eta$. If two alternatives predict identical observable evidence, their visual scores tie even if their hidden paths differ.
+
+In a probabilistic version with the scene conditions $\eta$ fixed, Bayes' rule gives the negative log posterior up to a constant common to all alternatives,
+\begin{equation}
+ C(m,g)=-\log p(v\mid m,g,\eta)-\log p(g\mid m,\eta)-\log p(m\mid\eta).
+ \label{eq:context-contour-cost}
+\end{equation}
+The first term measures how well the hypothesis accounts for the observed edges, including visibility after quantization. The next term gives the cost of a continuation or open choice given the proposed parts. The last term gives the cost of the part interpretation itself. At a fixed $m$, the last term cancels when we compare join and open. Across different part assignments it still matters. With higher scores preferred, a candidate's score is $-C(m,g)$ and the score to beat is $-C(m,g_{\mathrm{open}})$. That open score depends on the part interpretation and on the observed edges. If the same edges suggest ears and serve as bend guides, the likelihood term must account for their shared evidence. The fixed cutoff tested in Section~\ref{sec:leave-open} was fitted on the ranking score in Equation~\eqref{eq:leave-open-score}.
 
 With a few candidates, enumerate each and compare scores. For a larger search, a resonator would require a generative factorization of a particular chain or relation code $u$. For example, suppose learning supplies a dictionary of unit-phasor codes for shape $k$, placement $x$, and grouping relation $g$, and the relation to retrieve is approximately $u\simeq d(k)\odot P(x)\odot L(g)$. One Renner-style update for the shape is
 \[
@@ -1027,9 +1518,9 @@ With a few candidates, enumerate each and compare scores. For a larger search, a
 D D^{*}\bigl[u\odot\overline{\widehat P^{\,t}}
               \odot\overline{\widehat L^{\,t}}\bigr]\right).
 \]
-Here $D$ is the shape codebook matrix, $D^*$ is its conjugate transpose, and $f$ is a normalization or projection to unit phasors. The other modules exchange estimates in the same manner, each unbinding the other factors before comparing against its own codebook \cite{renner2024,frady2020}. This update assumes that the variables are recoverable from the bound code. The bundle of observed chains alone does not supply a factor for $g$. Testing the factorization requires a model that predicts the effects of each relation on the observable chain codes, plus isolation of the chain or relation of interest when several are superposed.
+Here $D$ is the shape codebook matrix, $D^*$ is its conjugate transpose, and $f$ is a normalization or projection to unit phasors. The other modules exchange estimates in the same manner, each unbinding the other factors before comparing against its own codebook \cite{renner2024,frady2020}. This update assumes that the variables are recoverable from the bound code. To test that assumption, we need a model that predicts how each relation affects the bundle of observed chains and a way to isolate a relation of interest when several are superposed. The broader proposal also needs a representation for the part assignment $m$ and an update that links it to the connection estimate.
 
-\subsection{Proposed test of how hints revise grouping probabilities}
+\subsection{How could a hint change the preferred grouping?}
 For the first test, keep the image and its observed chains fixed and vary the hint. Let $z=T(v)$ be the visual statistic used for calibration, such as the vector of candidate scores. Let $p(g)$ be the prior and $p(h\mid g)$ the chance of receiving hint $h$ under that grouping. Assuming the image and hint are conditionally independent given $g$, a direct readout is
 \[
 p(g\mid z,h)\propto p(z\mid g)\,p(h\mid g)\,p(g).
@@ -1047,11 +1538,12 @@ A binary hint that names the right continuation with probability $0.8$ supplies 
 
 The evaluation would hold out entire scenes, keep the grayscale reference for scoring the inferred continuation, and compare the same input with absent, correct, and misleading hints. Useful measurements are the posterior probability of the correct fragment assignment, the location of the inferred path, and the frequency with which a cue creates a false link to a stripe. An explicit chain descriptor and the current histogram scorer provide baselines alongside the proposed VSA. This tests whether the new representation preserves the information needed to change a grouping, while the completed pelican pilot establishes performance on supplied drawings.
 
-For a whole-portrait test, the proposed resonator would infer both the shape of a missing contour and its placement from the observed fragments, with the option to leave the gap open. On small examples we can score every candidate against the observed image and check whether the resonator finds the same solution. The source outline would be revealed after inference to measure error. With observers, we would show the same image under absent, correct, or misleading category hints and measure where their traces diverge. Our prediction is local: where several stripe endings constrain an outline, traces should agree across hints. Where several outlines fit the pixels, the cue may move part of a trace toward the hinted shape. This human tracing experiment and the resonator search remain proposals.
+For a whole-portrait test, the proposed resonator would infer both the shape of a missing contour and its placement from the observed fragments, with the option to leave the gap open. On small examples we can score every candidate against the observed image and check whether the resonator finds the same solution. The source outline would be revealed after inference to measure error. With observers, we would show the same image under absent, correct, or misleading category hints and measure where their traces diverge. Our prediction is local: where several stripe endings constrain an outline, traces should agree across hints. Where several outlines fit the pixels, the cue may move part of a trace toward the hinted shape. The human tracing experiment and the search for contours in whole portraits remain proposals.
 
 The parts of this question have precedents. Froyen, Feldman, and Singh compared competing assignments of contour elements and predicted missing boundaries from global shape \cite{froyen2015}. Hu and Niebur modeled how feedback can change the grouping of edges \cite{hu2017}. Neubert and Schubert bound local image descriptors to their positions for scene comparison \cite{neubert2021}. The experiment proposed here asks whether an encoding of ordered fragments preserves enough evidence to predict which particular repair a fallible hint will favor.
 
 \begin{thebibliography}{99}
+\raggedright
 \bibitem{schwiedrzik2018}
 C. M. Schwiedrzik, L. Melloni, and A. Schurger.
 Mooney face stimuli for visual perception research.
@@ -1116,7 +1608,7 @@ C. Topal and C. Akinlar. Edge Drawing: A combined real-time edge and segment det
 
 \bibitem{opencv-ed412}
 OpenCV contributors. Edge Drawing implementation, OpenCV contrib 4.12.0.
-\url{https://github.com/opencv/opencv_contrib/blob/4.12.0/modules/ximgproc/src/edge_drawing.cpp}.
+\href{https://github.com/opencv/opencv_contrib/blob/4.12.0/modules/ximgproc/src/edge_drawing.cpp}{OpenCV source for Edge Drawing}.
 
 \bibitem{iandola2016}
 F. N. Iandola et al. SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and $<0.5$ MB model size.
