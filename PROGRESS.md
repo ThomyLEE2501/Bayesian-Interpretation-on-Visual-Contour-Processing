@@ -541,7 +541,47 @@ Read it in order: after seeing the image, how plausible is the familiar width? T
 
 **You restating your clarified intentions.** You want the encoder to decide whether to connect the bill edge to an inferred tip, connect it to a stripe, or leave the gap open. A semantic hint should guide the model's own search for continuations, and the stimulus generator should supply the image and evaluation reference.
 
-## December 1, 2026
+## November 28, 2026 — What existing grouping models explain
+
+**You asked** how our goal overlaps with Feldman's work, models of visual area V4, and visual applications of vector symbolic architectures (VSAs) and resonator networks.
+
+**I did** review precedents for grouping fragments, predicting a missing boundary from global shape, and binding image measurements to position. Feldman's group already modeled competing groupings and missing boundaries. Hu and Niebur modeled how feedback changes contour grouping. Neubert and Schubert combined local visual descriptors with their image positions. Renner and colleagues used resonators to estimate object identity and pose. The targeted search found no exact match for the proposed test of cue-guided assignment of ordered edge chains. [Froyen et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4593740/) · [Hu and Niebur](https://pmc.ncbi.nlm.nih.gov/articles/PMC5693639/) · [Neubert and Schubert](https://arxiv.org/abs/2101.07720) · [Renner et al.](https://arxiv.org/abs/2208.12880)
+
+**What needed a plain-language explanation.** A hint could change one part of a drawing more than another. Several stripe ends might already locate the back of a head, while the same image leaves room for a wider or narrower neck.
+
+**Your new ideas and questions.** You suggested that breaks in background stripes could reveal a whole head and neck. You wanted to consider the other animal portraits and eventually other objects and scenes.
+
+**My clarifications.** Whether a correct or misleading word changes a particular stretch of a person's outline is a proposed tracing experiment. Earlier human work already showed that verbal cues can aid recognition of two-tone images. [Samaha et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5920106/)
+
+**You restating your clarified intentions.** The pelican bill is one example. You want to understand how people infer larger shapes from both the object and its surroundings.
+
+## November 30, 2026 — Screening whole outlines before scoring repairs
+
+**You asked** for a tractable sequence of benchmarks and then for the first stimulus set. Every striped view had to lose part of the animal's true outline. You allowed three retries after the first settings and requested six development portraits and two for checking.
+
+**I did** screen eleven portraits in matched plain, striped, shifted-stripe and rotated-stripe views. Ten sets qualified, giving 40 two-tone images. The bullfrog failed after four settings because its last shifted view lacked a sufficiently long missing stretch near an interruption. The six development portraits were the platypus, snake, pelican, capybara, cat and rooster. The cow and dog were held for checking, and the lion and Oski were in reserve.
+
+**What needed a plain-language explanation.** Here quantization means displaying two tones. A stripe ending is observable. A curve drawn through several endings is a proposed outline.
+
+**Your new ideas and questions.** You asked whether the VSA would be given missing contours to place and wanted the scorer's job defined before moving on.
+
+**My clarifications.** A candidate can already specify both a stroke and its position. Comparing it with a known outline measures the scoring rule. A model solving the puzzle must infer a candidate before seeing that outline.
+
+**You restating your clarified intentions.** Use the VSA as in the original 40 × 40 face experiment to measure how close a supplied candidate is to the truth. The later resonator should infer both the missing contour's shape and its location.
+
+## December 1, 2026 — Reversing the background and scoring matched repairs
+
+**You asked** to replace the shifted stripes with wider dark bands, examine the platypus, cow and snake, and update the writeup and its essential terms for review before publication.
+
+**I did** invert the background before adding the portrait. All eleven portraits passed screening, for 44 images across four views. The dog needed denser stripes and the bullfrog newly qualified for reserve. The same six development and two check portraits kept their assignments. The share of the full outline lost in dark bands rose from 19.9% to 57.7% for the platypus, 14.6% to 43.6% for the cow, and 7.5% to 31.3% for the snake. [Paired portraits](outputs/animal_outline_benchmark_wide_dark/stripe_comparison.png) · [Screening measurements](outputs/animal_outline_benchmark_wide_dark/answers/screening.csv)
+
+**What needed a plain-language explanation.** At each of 31 locations we compared putting the same six pixels in the correct place or four pixels away. Both the pixel VSA and ordinary pixel comparison ranked the correct repair first in both views. The VSA ranking held across eight random codebooks. For each animal, changing codebooks could reverse which background gave the correct repair the larger average advantage. [Paired repair scores](outputs/animal_outline_benchmark_wide_dark/answers/vsa_repair_scores.csv)
+
+**Your new ideas and questions.** You asked whether a VSA gives extra credit for restoring a dark outline where it blends into a broad dark stripe. The negative background makes that question testable at the same image coordinates.
+
+**My clarifications.** The background determines which parts of the reference outline are present in the supplied drawings. The pixel VSA sees those drawings. Searching for a missing path from the puzzle and measuring where human traces move after a hint remain future experiments. The writeup now defines the relevant terms in Section 1 and reports both the screening and scoring results in Section 9. [Writeup](writeup/closure_experiment.pdf) · [Benchmark methods](computationalExperiments/recovery_from_grayscale_quantization/outline_benchmark.md)
+
+**You restating your clarified intentions.** Preserve the animal while making the broad light background bands dark, so we can test contours that blend into them. You will check the updated writeup and log before a push.
 
 ### 128 × 128 pixel editor
 
@@ -617,3 +657,301 @@ Read it in order: after seeing the image, how plausible is the familiar width? T
 **My clarifications.** In the curve-similarity test, the scorer received a reference arc. In the grouping benchmark, each method saved its choice before grading against the answer. Only one of the 117 difficult gaps admitted a route through an additional fragment under the six-pixel join limit. The planned second-break controls would change a distant fragment while holding the local choices fixed. The separate test of alternative shapes at a known destination and the resonator search are also still planned.
 
 **You restating your clarified intentions.** The project began as a Gestalt closure experiment. You want OpenCV to provide ordered fragments and the later resonator to infer which fragments belong together, where the contour goes and how it bends.
+
+### Closing Step 4 with a second break in the outline
+
+**You asked** to move a distant fragment while keeping both local joins identical, then test what the vector symbolic architecture (VSA) could reliably carry into Step 5. You also asked for records of [Step 1](computationalExperiments/recovery_from_grayscale_quantization/step1_record.json), [Step 2](computationalExperiments/recovery_from_grayscale_quantization/step2_record.json) and [Step 3](computationalExperiments/recovery_from_grayscale_quantization/step3_record.json), and a [Step 5 plan](computationalExperiments/recovery_from_grayscale_quantization/step5_plan.json).
+
+**I did** separate three questions in the [completed checks before Step 5](computationalExperiments/recovery_from_grayscale_quantization/pre_step5_plan.json).
+
+- **Can a distant stroke change the choice?** The original OpenCV extraction discarded the isolated stroke. Both scorers missed every pair. Keeping the physical ends of thin strokes let direct scoring solve all 40 pairs within the six-pixel join limit. The VSA solved 16–40 depending on which vectors represented the features. Erasing the stroke eliminated every correct switch. [Paired drawings](outputs/second_break_controls/examples.png) · [Scores](outputs/second_break_controls/summary.csv)
+- **What if the ends stay put?** With both ends fixed, the old score could not distinguish the two drawings in any of 16 pairs. Measuring the direction over the last five pixels let direct scoring and all eight VSA dictionaries solve every pair. The stroke's bend changed too, so this test leaves the effect of curvature alone open. [Direction examples](outputs/pre_step5/direction_examples.png)
+- **Can the scorer pick a good curve?** At least one of twelve curves passed on 124 of 136 portrait gaps. Given the correct tip, the VSA picked a passing shape on 74–78. Choosing both tip and shape reduced that to 46–49. Direct scoring got 47. [Curve examples](outputs/pre_step5/shape_examples.png) · [Results](outputs/pre_step5/shape_summary.csv)
+
+**What needed a plain-language explanation.** A dictionary assigns vectors to the choices. Two vectors can overlap enough that adding their scores into one vector changes which choice wins. Correcting for that overlap preserved the winners on all 168 trials in all eight dictionaries. [Score checks](outputs/pre_step5/score_transfer_summary.csv)
+
+**Your new ideas and questions.** Was the completed plan the record for all of Step 4?
+
+**My clarifications.** It covered the final checks. They gave us a way to test whether the resonator could recover a preference we had already encoded. The full Step 4 record followed on December 6.
+
+**You restating your clarified intentions.** No further restatement was recorded.
+
+### Background brightness and the power of spatial patterns
+
+**You asked** to vary background brightness, filter two-tone images toward a 1/f power spectrum, and check whether the results depended on the stripes or the faces. You also asked for a [plotting tool](tools/plot_spectral_density.py) that reports the fitted slope.
+
+**I did** compare four faces on backgrounds 40 gray levels above and below each face's mean. The platypus outline coverage rose from 4.1% on dark to 55.8% on bright. The pelican went from 57.2% to 25.8%. No stripe stops appeared. Only one gap qualified for grouping on both backgrounds, so the grouping totals compare different gaps. [Face pairs](outputs/uniform_backgrounds/uniform_backgrounds.png) · [Coverage](outputs/uniform_backgrounds/outline_scores.csv)
+
+**What needed a plain-language explanation.** Spatial frequency measures how often brightness patterns repeat across an image. Under 1/f, doubling that frequency halves the power. The global filter uses one measurement for the image. The local filter adjusts overlapping neighborhoods separately.
+
+- On 18 striped views, local filtering raised whole-outline coverage from 14.2% to 29.9%. Coverage where the input had no local contrast rose only from 1.7% to 4.4%. Gains were smaller on uniform fields and gradients. [Striped examples](outputs/one_over_f_density/examples.png) · [Simpler backgrounds](outputs/one_over_f_density/simple_backgrounds/examples.png)
+- Before quantization, five generated scenes averaged a slope of −2.22, closer to the 1/f slope of −1 than the portraits on uniform fields (−2.65) or stripes (−2.94). [Scene comparison](outputs/natural_scene_spectra/comparison.png)
+- Giving the filter each image's original power spectrum reduced average gray-level error inside the face from 35.56 to 25.25 across 54 views. Even with that extra information, only 5.57% of the hidden outline was reached. [Examples](outputs/original_face_density/examples.png) · [Controls](outputs/original_face_density/summary.csv)
+
+**Your new ideas and questions.** Could a correct category hint change which spatial patterns an observer expects?
+
+**My clarifications.** The image comparisons leave that question open. A test would vary the hint while holding the two-tone image fixed.
+
+**You restating your clarified intentions.** You wanted to try your own images and compare the fitted slopes before and after quantization.
+
+## December 3, 2026 — Image comparisons and local project instructions
+
+**You asked** to keep the project instructions on this computer and remove them from the remote repository.
+
+**I did** verify that [commit `04fa56f`](https://github.com/ThomyLEE2501/Bayesian-Interpretation-on-Visual-Contour-Processing/commit/04fa56f2af241b1ea33babfa846d558cc3745cda) removed the tracked copy and that [the ignore rule](.gitignore) covers the local file. The day's image work also left ten [spectrum plots](outputs/image_spectra/) and three [two-tone movie scenes](assets/grayscale_images/movie_scenes/quantized/).
+
+**What needed a plain-language explanation.** Removing a file from the current branch leaves earlier copies in the commit history.
+
+**Your new ideas and questions.** No new experiment was proposed in the repository discussion.
+
+**My clarifications.** The local instructions remained in place.
+
+**You restating your clarified intentions.** No separate restatement was recorded.
+
+## December 4, 2026 — From learned weights to a probability for a whole face
+
+**You asked** how the two Hebbian learning rules in [Sections 4.3–4.7](writeup/closure_experiment.tex) turn updated weights into a prior, the probability of each complete face before seeing the test image.
+
+**I did** work through one face using the [supervised weights](outputs/hebbian/learned_weights.npz) and [competitive weights](outputs/competitive/weights_seed_0.npz). Its prior was 4.374% with labels and 4.225% in the first run without labels. Each distribution summed to one over the 729 possible faces.
+
+**What needed a plain-language explanation.** Each weight concerns one feature value. Multiply the six feature probabilities within a category or learned unit, then average those products across the three categories or units. Supervised learning uses category counts for that average. Competitive learning uses each unit's accumulated share of training activity.
+
+**Your new ideas and questions.** Which parts of the calculation come from the weights themselves?
+
+**My clarifications.** Supervised weights need to be divided by the row total. Competitive rows already sum to one. A test image and hint change the probabilities for that trial while the learned prior stays fixed. [Calculation in code](contour_models/hebbian_category_priors.py)
+
+**You restating your clarified intentions.** You wanted plain-language explanations alongside the intermediate mathematical steps.
+
+### Image tools and comparison material
+
+The [pixel editor](tools/pixel_editor.py) now supports pasting images, plotting their spectra, assigning random gray levels to a chosen fraction of pixels, and undoing noise and quantization one operation at a time. The day's files include two more [comparison plots](outputs/image_spectra/) and 1,000 JPEGs from the [Bainbridge and Baker boundary transformation database](assets/grayscale_images/natural_scenes/source_originals/Large-scale%20boundary%20transformation%20database%20Wilma%20A.%20Bainbridge,%20Chris%20I.%20Baker/Images/). I found no completed comparison across that collection.
+
+## December 5, 2026 — Record coverage
+
+I found no separate request, discussion, or experiment result dated December 5 Pacific time in the available project records.
+
+## December 6, 2026 — Can the resonator recover the preferred contour?
+
+**You asked** for the [full Step 4 record](computationalExperiments/recovery_from_grayscale_quantization/step4_record.json) and the first [Step 5 run](computationalExperiments/recovery_from_grayscale_quantization/step5_record.json). You asked whether edge chains, positions and shape descriptions would share a vector space, and whether their encoding rules could eventually be learned.
+
+**I did** compare two ways of choosing from the same twelve paths. The edge-chain VSA scored six shapes for each of two destination tips. We packed their scores into one vector with 512 components and saved the choices before grading against the hidden outlines.
+
+- **Finding the highest score.** The resonator matched exhaustive search on 1,055 of 1,088 portrait runs (97.0%). These were eight dictionaries applied to the same 136 gaps on six animals. It also grouped all 16 synthetic pairs correctly with every dictionary. [Search comparison](outputs/step5_resonator/search_comparison.csv)
+- **Following the outline.** The resonator passed on 393 runs (36.1%) and exhaustive search on 383. On 582 runs both chose the same wrong contour even though a passing one was available. The cow and dog remained reserved. [Examples](outputs/step5_resonator/examples.png) · [Graded choices](outputs/step5_resonator/graded_trials.csv)
+- **Keeping alternatives together.** The resonator recovered all 96 single combinations. It preserved both tied answers in all 288 tests where they shared a tip or bend. When both differed, it never returned exactly the two intended pairs in 240 tests. Keeping separate lists of tips and bends lost which went with which. [Tied choices](outputs/step5_resonator/mixtures.csv)
+
+**What needed a plain-language explanation.** Exhaustive search checks every combination and takes the highest score. The resonator starts with equal support, chooses a tip using the average across shapes, then updates the shape using that tip. It repeats until the choices settle. In all 33 disagreements, the tip with the higher average won over the tip with the best individual curve.
+
+**Your new ideas and questions.** Could we learn encoding rules as we learned face priors? Would Step 7 be where we stop supplying the candidates?
+
+**My clarifications.** Step 5 used fixed rules and twelve pre-scored paths. I proposed learning which joins are likely in Step 6, encoding visible fragments and their positions directly in a shared vector space in Step 7, and learning visual features in Step 8. Those stages remain proposals.
+
+**You restating your clarified intentions.** No further restatement was recorded.
+
+## December 7, 2026 — A recurrent encoder for contour completion
+
+**You asked** for a more detailed version of your sketch showing how visible edge chains and a semantic cue could guide the same contour estimate.
+
+![Original recurrent encoder sketch showing edge fragments and prior knowledge feeding grouping, with feedback from factor recovery](diagrams/recurrentEncoderv1.svg)
+
+**I did** redraw the feedback loop and add the measured Step 5 platypus example. Across six shapes per tip, B had the higher mean score. The resonator settled on the straight path to B. The cubic curve to A had the highest individual score and followed the hidden outline. [Editable diagram](diagrams/recurrentEncoderv2.svg) · [Step 5 record](computationalExperiments/recovery_from_grayscale_quantization/step5_record.json)
+
+![Proposed encoder and resonator with the Step 5 platypus scores and a roadmap for learning priors, encoding rules and visual features](diagrams/recurrentEncoderv2.png)
+
+**My clarifications.** Step 5 used twelve supplied paths per gap. The proposed Step 7 encoder would start from visible fragments and keep each possible join paired with its bend while feedback revises the grouping.
+
+### Step 7 discussion — From isolated marks to a neck contour
+
+**You asked** why the fitted capybara curve had no visible inflection, how even and odd polynomial terms could make the curve dictionary more flexible, and how parametric interpolation might work when the pelican's neck is visible only in isolated marks.
+
+**I did** check the fitted cubic to tip B in capybara trial 0114. Its curvature keeps the same sign throughout the gap, so the bend never reverses. The pelican discussion concerned a proposed Step 7 design. [Capybara example](outputs/step5_resonator/examples.png) · [Cubic construction](computationalExperiments/recovery_from_grayscale_quantization/edge_chain_choices.py)
+
+**What needed a plain-language explanation.** The cubic describes both image coordinates as functions of a parameter that runs along the curve. It matches the two endpoints and the direction of the visible edge at each end. An inflection is where the bend reverses. An even sideways adjustment acts symmetrically about the middle of the parameter range, while an odd adjustment pushes the two halves in opposite directions. Both can preserve the endpoints and their directions. Parametric Lagrange interpolation passes through specified points. Hermite interpolation also lets us specify tangent vectors, which describe the direction and rate at which the curve leaves or reaches a point.
+
+![Quantized pelican with isolated marks near the head and neck on a plain background](assets/grayscale_images/grayscale_animal_faces/Quantized/06_pelican/w128/06_pelican_uniform_b96_replace_w128_p96.png)
+
+**Your new ideas and questions.** Start with tentative straight or low-degree joins between nearby marks. If the resonator groups several joins along the neck, fit one curve through their supporting marks and feed its geometry back to reconsider the grouping. An isolated dot gives a position without a measured tangent, so which dots belong together and their order along the curve are part of the inference.
+
+**My clarifications.** A longer fit could support adding a mark or dropping an earlier join. Score each revision against the observed dots, visible fragments, and stripe interruptions where present. A smoothing spline joins short polynomial pieces smoothly and can pass near uncertain marks. It gives a longer contour room to bend without requiring a higher polynomial degree for every additional mark.
+
+**You restating your clarified intentions.** You preferred a smoothing spline as the group grows. You wanted recurrence to work in both directions, so grouping guides the curve fit and the fitted curve can revise the grouping.
+
+### Capybara forehead — When the ear edges lead inward
+
+**You asked** to record the capybara forehead diagnostic and the follow-up on natural gaps excluded from Step 6.
+
+**I did** check the two circled ear fragments in the plain-background capybara trial `natural_010`. Projected into the gap, the left and right edge directions point downward at 53.5° and 32.9° from horizontal. All eight vector dictionaries chose an inward-bending curve from local evidence alone. With the learned prior, all eight chose the inward-bending cubic. [Saved choices](outputs/step6_plain_natural/graded_trials.csv)
+
+| Curve between the correct tips | Mean distance from the reference outline |
+| --- | ---: |
+| Selected inward-bending cubic | 5.63 px |
+| Straight connection | 1.91 px |
+| Slightly outward-bending bow | 0.82 px |
+
+**What needed a plain-language explanation.** Continuing each ear edge in its current direction pulls the join down into the forehead. If an observer groups those edges with the ears and uses other fragments to infer the forehead, the inferred outline can instead curve outward. That is a hypothesis about how a person might see this portrait.
+
+**Your new ideas and questions.** The discussion raised a Step 7 benchmark. Can the model distinguish ear edges from forehead edges, group several disconnected fragments into a head outline, and use that larger shape to revise the local connection?
+
+**My clarifications.** The follow-up found visible fragments on both sides of 41 of the 99 natural gaps originally excluded for insufficient visible edges nearby, when the search extended up to 20 outline samples farther away. The search followed the known reference outline. This count identifies cases for testing whether the model can find those fragments from the image itself. [Original screening record](computationalExperiments/recovery_from_grayscale_quantization/step6_plain_record.json)
+
+**You restating your clarified intentions.** VSA based on only two endpoints is likely to choose incorrectly because it can be midlead by the local tangents at the end points. In an ideal Gestalt sense, the model would have a prior that animal faces are largely convex!!
+
+### Step 6a - Keep competing interpretations before applying a hint
+
+**You asked** why the Step 5 resonator passed the capybara example when exhaustive scoring missed, whether the first update could lock in a favorite, and what would let the encoder eventually propose joins rather than receive them.
+
+**I did** replay the marked-gap capybara trial `0114`, distinct from the natural forehead example above. The exhaustive scorer picked A with a −20% bow (score 0.2741). The resonator picked B's cubic (score 0.2543), which passed at a mean reference distance of 1.14 px. Reversing update order changed 49 of 1,088 portrait decisions. Gradual competition cut that sensitivity to six decisions but reduced passes from 393 to 385. With two guesses each, keeping the best bend per endpoint retained at least one passing answer in 604 of 1,088 runs versus 494 for the two highest scores overall. [Step 5 trials](outputs/step5_resonator/graded_trials.csv) · [Follow-up record](computationalExperiments/recovery_from_grayscale_quantization/pre_step6_record.json)
+
+**I did** test learned weights and a learned contour prior on the same development benchmark, holding each animal out of training when testing it. Learned evidence alone passed 295/1,088; adding the prior raised that to 348, below the 393 Step 5 passes. Keeping Step 5's endpoint and fitting a cubic passed 448, an exploratory comparison. On the 144 runs the simulated orientation hint could distinguish, passes changed from 53 without a hint to 82 with a matching hint and zero with a misleading one. These were orientation cues, not animal names or human data. [Step 6 record](computationalExperiments/recovery_from_grayscale_quantization/step6_record.json) · [Hint examples](outputs/step6_prior/hint_examples.png)
+
+**What needed a plain-language explanation.** The highest score is not necessarily the best outline. Averaging across bends can favor a different endpoint than picking the single strongest candidate. Keeping a different join alive gives a later hint something to reconsider, but retaining one bend per endpoint can still discard the right shape.
+
+**Your new ideas and questions.** You asked whether continuous geometric variables call for non-binary vectors and whether complex exponentials would introduce new problems. Position and local geometry already use continuous codes in parts of the model; a complex-code resonator remains a proposal. A pilot extraction found four endpoints and five eligible pairings around a marked capybara gap without supplying the endpoints. It did not discover the gap itself.
+
+**My clarifications.** Those results separate the quality of the score, the search procedure, and the available curves. They do not yet show end-to-end contour discovery. No further restatement was recorded for these comparisons.
+
+### Natural gaps first on plain backgrounds
+
+**You asked** whether stripes were necessary when a circular mask already hides the contour. You clarified that gaps created by quantization should take priority over artificial masks.
+
+**I did** test plain light and dark backgrounds with five quantization thresholds on six development animals, without masking. Of 150 naturally missing intervals, 25 met the existing two-endpoint test criteria and 99 lacked enough visible support on both flanks. Across the 25 eligible gaps and eight dictionaries, Step 5 passed 78/200, gradual competition 83/200, Step 6 with its learned model 77/200, and the Step 5 endpoint plus cubic 94/200. [Methods and results](computationalExperiments/recovery_from_grayscale_quantization/step6_plain_record.json) · [Screening](outputs/step6_plain_natural/screening.csv)
+
+![Examples of naturally missing contours after two-tone quantization on plain backgrounds](outputs/step6_plain_natural/examples.png)
+
+**What needed a plain-language explanation.** A mask tells the experiment where a boundary was removed. Here the boundary vanishes when the pixels on either side fall into the same gray bin. The benchmark still supplies the local chains, so it does not test whether the model can locate these gaps by itself.
+
+**Your new ideas and questions.** The cases without nearby flanks motivate grouping farther-apart fragments, as discussed above. **My clarifications.** The masked results are a separate control with different gaps, not a measured effect of masking or stripes. **You restating your clarified intentions.** Prioritize natural quantization gaps before adding mask patches.
+
+### Ten-minute talk draft - How do we see a missing outline?
+
+**You asked** for a plain-language Quarto talk connecting the results after the poster to the Bayesian account, with only one to two minutes of background and the rest on quantized faces, edge-chain vectors, and the encoder through Step 6a.
+
+**I did** prepare an [11-slide Quarto draft](presentation/Missing_Outlines_Talk_Draft.qmd) with timed speaker notes. The first 1:35 covers the cow demonstration and poster; the remaining 8:25 moves from absent image evidence to visible clues, competing contours, and how a hint can change their support. The draft rendered and the speaker-note source links were checked. **My clarifications.** This was a presentation draft of existing results, not a new experiment or finished article. No separate new research question or restatement was recorded in the talk chat.
+
+## December 8, 2026 — Two tangent directions at the same contour tip
+
+**You asked** whether both directions enter the candidate pool when two visible curve segments meet at an endpoint, as in the capybara ear example.
+
+![Sketch of two fixed endpoints with two possible tangent directions at each](diagrams/endpoint-tangent-choices-sketch.jpg)
+
+**I did** replay the visible traces at both ear tips in the plain-background capybara trial. The extractor found two traces at each pixel. Trial preparation had used the visible flanks of the reference outline to select one trace per tip. The scorer received those fixed traces and could compare several bends, including a straight line and bows in both directions. In a replay with both traces at both tips, all four pairings met the cubic generator's length and angle limits. The closest cubic in that replay had a mean distance of 1.60 pixels from the reference, compared with 5.63 for the original cubic. None of the four met the full two-pixel path test. [Trial inputs](outputs/step6_plain_natural/trials.jsonl#L10) · [Trace selection](computationalExperiments/recovery_from_grayscale_quantization/plain_gaps.py#L61)
+
+**My clarifications.** A tangent belongs to a particular segment at a tip. A model that infers its own joins can keep several segment pairings at the same two pixels. It can use the visible contours farther from the gap to judge which pairing belongs to the forehead. The current benchmark tested alternative bends with fixed traces.
+
+### Score all visible tangent traces at supplied tips
+
+**You asked** to let every distinct visible trace at the two supplied endpoints reach the scorer, then regenerate the capybara figure with the actual choice.
+
+**I did** add a matched comparison across 25 saved natural gaps. The local-curve VSA passed both the destination and path tests in 87/200 gap-by-codebook runs with all visible traces, versus 82/200 with the supplied traces. The direct scorer passed 11/25 in both conditions. In the capybara panel, the same VSA scorer switches from an inward curve to an outward bow; mean outline distance drops from 6.14 to 2.58 px, still short of the full path test. [Saved comparison](outputs/step6_plain_natural/tangent_comparison/summary.json)
+
+![Capybara forehead: fixed traces favor the inward curve; scoring all traces favors an outward bow, compared with the reference outline](outputs/step6_plain_natural/tangent_comparison/capybara_tangents.png)
+
+**What needed a plain-language explanation.** The earlier 1.60 px result was the best cubic found by looking at the reference after trying the four tangent pairings. The new figure shows what the scorer itself chooses, using only its input evidence to rank paths.
+
+**Your new ideas and questions.** Can the initial two-tip benchmark consider every traced direction rather than fixing one before scoring? **My clarifications.** This tests trace choice at supplied endpoints. It neither finds the endpoints nor establishes that the better bow generalizes beyond these development images. This fixed-trace comparator is distinct from the learned Step 6a run. **You restating your clarified intentions.** Send all extracted tangents to scoring in the initial two-endpoint pairs and show the resulting choice.
+
+### Derive the local-curve vector in the writeup
+
+**You asked** for the derivation in Section 9.6, including why a 25° heading change counts as one unit of squared distance and why the model uses one joint projection rather than separate vectors for heading and curvature.
+
+**I did** expand [the LaTeX writeup](writeup/closure_experiment.tex) and rebuild [the PDF](writeup/closure_experiment.pdf). The section now follows the seven samples from geometry through random cosine features, position binding, and comparison in either tracing direction. Codex reported replaying all 288 saved control scores during the derivation update.
+
+**What needed a plain-language explanation.** A 25° difference gives about 0.1874 squared distance between the raw unit arrows. Dividing both arrows by their chord length makes that squared distance 1. The choice of 25° is a sensitivity setting, not a result derived from pixel spacing. Joint projection approximates the product of the component similarities; concatenating equal-weight unit vectors averages them. In the worked example, identical headings but very different curvature give 0.011 under the product and 0.670 under the average.
+
+**Your new ideas and questions.** What is gained by mixing the measurements into one code? **My clarifications.** The product makes a good match require agreement in both heading and curvature. Separate codes could also approximate that product if their scores were multiplied afterward. **You restating your clarified intentions.** Include the justification and numerical clarification in the writeup.
+
+### Revise the short talk and save the workspace hypothesis separately
+
+**You asked** to make the cow and pelican demonstrations interactive, illustrate quantization ambiguity, and show how scoring image evidence differs from finding the right contour.
+
+**I did** revise the [Quarto talk](presentation/Missing_Outlines_Talk_Draft.qmd) to 12 slides while keeping the ten-minute framing. The rendered deck includes the click-to-reveal demonstrations, the selected likelihood passage, an example of how small curve shifts accumulate in pixel scoring, a worked cosine projection, and the preliminary natural-gap and capybara examples.
+
+**What needed a plain-language explanation.** Each cosine coordinate uses one fixed set of random weights and an offset; these are reused across strokes so similar local measurements are comparable. The location code distinguishes where in the stroke a measurement was taken.
+
+**Your new ideas and questions.** Separately, you proposed a temporary, task-dependent vector workspace with persistent encoders or memory and requested a developed research memo rather than putting theory into AGENTS.md. **I did** verify the distinct [workspace memo](docs/research/DYNAMIC_VECTOR_SYMBOLIC_WORKSPACE.md) in the checkout. It develops the binding algebra and proposes comparing fixed width, growing prefixes, and fresh codebooks.
+
+**My clarifications.** The revised talk presents existing results. The workspace memo is a separate research proposal, not an implemented encoder, a completed experiment, or evidence about neural activity. No further restatement was recorded for the talk revisions.
+
+## December 9, 2026 - Should a bend match one slot over?
+
+**You asked** how to describe the relation between our curve code, random Fourier features, and earlier vector-symbolic work. You also asked why position is handled separately from heading and curvature, and what would happen if all four measurements shared one projection.
+
+**I did** compare the existing [local-curve encoder](contour_models/local_curve_vsa.py) with the constructions discussed in [Frady et al.](https://arxiv.org/abs/2109.03429), [Neubert and Schubert](https://openaccess.thecvf.com/content/CVPR2021/html/Neubert_Hyperdimensional_Computing_as_a_Framework_for_Systematic_Aggregation_of_Image_CVPR_2021_paper.html), and [Schlegel et al.](https://doi.org/10.1007/s10618-025-01162-y). The closest description is a curve-specific adaptation of bind-and-sum sequence encoding. The outer operation labels successive samples along an arc; the inner features encode local heading and signed curvature rather than time. The discussion clarified the attribution; it did not establish that the general combination is new.
+
+**What needed a plain-language explanation.** At each of seven positions, the current code multiplies the local cosine vector by that slot's random sign pattern, then sums the results. The same sign pattern cancels when comparing the same slot; different-slot terms average toward zero across random draws. A bend is therefore compared mainly with the bend at the same place along the other arc. The concatenation discussed yesterday was an alternative for the three geometry coordinates, not how the position labels are applied.
+
+**Your new ideas and questions.** Could arc position be a fourth numerical input? Could the three geometry measurements instead have their own 512-component codes? With a Gaussian position kernel of one-slot width, an otherwise identical bend has an illustrative weight of 1 at the same slot, 0.61 one slot away, and 0.14 two slots away, before normalizing the full arc vectors. This would tolerate small shifts in where a bend occurs but also give some credit to a misplaced bend.
+
+**My clarifications.** Separate numerical codes could approximate the same product of geometry similarities if they preserve numerical distance, are sampled independently, and are combined by elementwise multiplication with appropriate scaling. Assigning an unrelated sign vector to each numerical value would throw away closeness. Soft positional matching is a proposal, not a benchmark result or implementation change.
+
+**You restating your clarified intentions.** You distinguished putting position into the common numerical projection from giving each geometry coordinate its own vector and binding them.
+
+## December 10, 2026 — The curve used to score a candidate before grading
+
+**You asked** where the scorer gets its second curve when the true outline is held out, and drew the visible stroke meeting a dashed continuation at the tip.
+
+![Sketch showing a solid visible stroke reaching the origin and a dashed continuation into the gap](diagrams/visible-trace-reflection-sketch.jpg)
+
+**What needed a plain-language explanation.** The solid stroke supplies evidence at the tip. The dashed stroke represents the guide made from that evidence. The scorer reflects the short visible trace across the line through the tip perpendicular to its estimated tangent. In the sketch, the stroke approaches diagonally, so the mirror line also runs diagonally.
+
+**My clarifications.** At each end, the reflected trace is compared with the corresponding half of the proposed join. The true outline is revealed to grade the saved choice. [Local comparison](computationalExperiments/recovery_from_grayscale_quantization/matched_chain_scores.py#L65)
+
+### Test how much a bend can move along the arc
+
+**You asked** whether putting arc position into the Fourier projection would let the same bend match slightly earlier or later. **I did** test half-slot tolerance as an optional variant. On the same 25 natural gaps and eight codebooks, full passes went from 87/200 to 90/200 (eight gains, five losses), but with the correct tip supplied the passing curves fell from 122 to 120. The exact-slot rule remains the default. [Results](outputs/soft_arc_position/natural_gaps/summary.json) and [writeup, Sections 9.6 and 9.7.1](writeup/closure_experiment.pdf).
+
+**What needed a plain-language explanation.** OpenCV traces the pixel boundary; our encoder divides its measured length into eight intervals with seven interior samples. With a Gaussian width of half an interval, a one-slot shift still receives about 0.135 of the same-slot weight before normalization. Each output coordinate reuses one Gaussian weight vector and one random starting phase across curves and slots. The phase-dependent term vanishes in expectation, not exactly in a single finite codebook.
+
+### Weight the visible guides and consider leaving a gap open
+
+**You asked** what happens when the guides don't cover the gap, and proposed giving the longer usable guide more weight when they do. **I did** compare three rules on saved scores. Equal weights and length weights summing to one each passed 87/200; the draft formula with an extra division by two passed 76/200. Just 53 of 1,216 candidates qualified for unequal weighting. Normalized weights changed one bend (straight to cubic on cat gap 014, codebook 2), not the tip or pass result; mean reference error rose from 1.321 to 1.714 px. The writeup now derives the normalization in Section 9.7.2. [Saved scores](outputs/endpoint_weighted_bends/summary.json) and [worked example](writeup/figures/normalized_choice_change.png).
+
+**What needed a plain-language explanation.** Each tip contributes at most the first 10 px, limited by the visible trace and candidate half; the middle can go unscored by the bend comparison. Proximity ranks the supplied tips by relative distance, so 8 vs. 12 px is treated like 80 vs. 120 px. It does not tell the model whether any join is plausible.
+
+**Your new ideas and questions.** Let leaving the gap open compete explicitly with drawing a join. **My clarifications.** An absolute distance penalty of 0.00025 per pixel preserved all 95 farther-tip choices in the VSA replay and all 14 in the direct replay, as reported in the chat's replay of [saved predictions](outputs/endpoint_weighted_bends/predictions.jsonl). The leave-open threshold itself was not tuned or tested; it needs cases with and without a valid offered join. **You restating your clarified intentions.** Start with a small penalty so a sufficiently better bend can still win at the farther tip.
+
+### Compare curves over the whole arc
+
+**You asked** to multiply the two Fourier features at the same normalized arc position before integrating, rather than averaging each curve first. **I did** compare the seven-slot baseline, numerical integration, and a 512-dimensional code with one shared random position per dimension. On 25 natural gaps and eight codebooks, full passes were 87/200, 93/200, and 90/200 respectively; correct tips were 147, 153, and 153. The direct Gaussian comparison went from 11/25 to 12/25. Doubling numerical resolution from 256 to 512 intervals changed no winners. [Results](outputs/continuous_arc/summary.json) and [resolution check](outputs/continuous_arc/integration_check.json).
+
+![Example choices from the seven-slot baseline, integration, and the random-position code](outputs/continuous_arc/choice_examples.png)
+
+**My clarifications.** Multiplying first compares the same position in both curves. Averaging the two curves separately before multiplying would mix different positions unless a positional tolerance is added. The eight gains on snake gap 025 account for more than the net gain of six. This run also changed curvature estimation, so it does not isolate integration. **You restating your clarified intentions.** Compare the same spline-based geometry at the original seven slots and across the full arc before tuning the leave-open threshold. That control was underway at review time; no result is recorded here.
+
+## December 11, 2026 - Which bend wins, whether to join, and what the fragments mean
+
+### Hold the geometry fixed and test the integral
+
+**You asked** to measure the same spline-derived heading and curvature at seven positions and over the full arc, without changing the random features or candidate set. **I did** verify the completed comparison: full passes rose from 83/200 to 93/200 across 25 natural gaps and eight codebooks; the direct Gaussian comparison went from 10/25 to 12/25. Snake gap 025 accounted for six of the ten net vector passes; without it the change was 81/192 to 85/192. [Results](outputs/continuous_arc/summary.json)
+
+![Capybara gap 016: sample points and the full similarity profiles for competing bends](outputs/continuous_arc/spline_slots.png)
+
+**What needed a plain-language explanation.** Seven samples can land on a narrow peak or skip a wider one. With the same tips and guides in capybara gap 016, the integral reversed the direct scorer's ranking and selected the passing bow. This isolates how the score is accumulated; it does not test whether the model can find the gap from the image.
+
+### Test leaving gaps open, then reconsider what should decide
+
+**You asked** to tune an open-gap threshold with the small distance penalty held fixed. **I did** verify the matched test: for 13 of 25 gaps, the control kept the starting tip and distractor but replaced the true destination with a similarly placed wrong tip. Always drawing yielded 33/104 passing joins and left no controls open. A cutoff of 0.30 kept 28/104 passing joins and left 48/104 controls open. The held-out-animal cutoff left 96/104 controls open but retained only 8 of the original 33 passing joins, all from one cat gap; no matched run got both decisions right. [Results](outputs/leave_open/summary.json) and [control matching](outputs/leave_open/matching.json).
+
+**You restating your clarified intentions.** Do not treat openness as a universal cutoff and do not reduce it to gap length. Let interpretations of the visible fragments predict *whether and where* an edge would continue: if the cow's two triangles are ears, that predicts a missing forehead contour; the rest of the image must still support it. The bend integral ranks shapes for a proposed join. A recurrent model can revisit the join itself. The [main writeup](writeup/closure_experiment.pdf) records this split and the threshold failure; it also makes the random-phase cosine identity explicit. An average of cosines is not the cosine of the average angle.
+
+### Separate how a curve is proposed from how it is scored
+
+**You asked** whether a start-tangent quadratic could serve as either a candidate or a guide. **I did** verify the distinct replays. Adding the quadratic to a two-sided scoring menu changed full passes from 93/200 to 92/200. In a matched replacement comparison, the one-tangent quadratic gave 77/200 versus 93/200 for the two-tangent cubic. Scoring the added quadratic only at the start raised correct-tip-constrained shape passes from 117 to 128 but reduced correct-tip choices from 153 to 139. Replacing the reflected *guides* with a quadratic while holding all 1,216 candidate rows fixed reduced full passes from 93/200 to 69/200, even though both methods selected the same upward bow in the worked cow example. A quadratic candidate needs one tangent to construct it; that does not prevent checking its arrival against the visible trace. [Candidate results](outputs/quadratic_joins/summary.json), [start-only score](outputs/quadratic_start_only/summary.json), and [guide comparison](outputs/quadratic_guide_comparison/summary.json).
+
+### Reconstruct Steps 5 to 8 around contextual grouping
+
+**You asked** to revise the roadmap so part identity and candidate contours can revise each other. The [roadmap](docs/research/CONTOUR_STEPS_5_TO_8.md) now separates local scoring, context, recurrent grouping, and learning. In the capybara ranking audit the passing bend was third in all eight runs despite the correct destination; retaining one, two, or three bends at the correct tip preserved a passing option in 116, 138, or 168 out of 200 runs. These are retained possibilities, not predictions.
+
+**I did** verify two separate synthetic examples. In the [bill-feedback demo](outputs/bill_feedback/results.json), changing the lower strokes alters join/open or straight/bowed preferences despite fixed local scores, under explicitly supplied roles and priors. In the [fragment-role experiment](outputs/fragment_roles/summary.json), four part templates were supplied but the strokes were unlabeled. Recurrence raised complete recovery from 160/288 to 225/288 for roles-first and from 245/288 to 251/288 for part-first; exhaustive search got 268/288. In the worked example, feedback reassigned the forehead from a horizontal to a diagonal stroke. The examples reuse their generating templates; they are not learned recognition or results on animal photos. The full and [reconstructed writeups](writeup/contour_grouping.pdf) explain the assignment.
+
+**Your new ideas and questions.** Use a longer spline to link several fragments rather than just one gap. In chat you also proposed Pelican Bench Pro, recovering missing outlines from a two-tone pelican riding a bicycle. A no-bike control could test false joins. Neither is reported as a completed benchmark. You clarified that the research, not the size of any individual script, is what can no longer be settled in one pass. The [short cow-centered report](writeup/VFA_progress_report/Methods_and_Results.md) focuses on integrated scoring and keeps separate the clean input and hand-drawn reference.
+
+## December 12, 2026 - Finish the report figures and connect them to the workspace hypothesis
+
+**You asked** for the report's examples, candidate menu and Discussion to reflect the current scorer and future direction. **I did** verify the [Markdown](writeup/VFA_progress_report/Methods_and_Results.md) and [rendered report](writeup/VFA_progress_report/Methods_and_Results.pdf). The report added cow endpoint and guide examples, presented the straight, bowed and eligible cubic candidate types as bullets, and renamed Tip A to End in Figure 4 without changing Figure 3. The native chat verified seven pages including references after the Discussion expansion. It also records your separate approval to make the cross-modal GitHub Project board public; the new repository was reported private and empty.
+
+**What needed a plain-language explanation.** Discrete headings average two unit segment directions because the sampled polyline has no single tangent at a corner. The spline lets the continuous scorer take the tangent directly. Its signed curvature is turning per pixel, even though comparison positions use fractions of each arc. The divisor of three in the total score is inherited from the old proximity/shape/route-evidence formula. Replacing it with two was discussed, not applied; it preserves ranking but would rescale any absolute threshold.
+
+**Your new ideas and questions.** Could independently encoded sensory and semantic representations use a workspace whose dimension changes with the task? Random Fourier features can map to more or fewer coordinates than the input has; that approximates a chosen similarity, not invertibility or cross-modal alignment. The report Discussion now discusses pretrained semantic representations, adaptive feature recruitment, and testing computation across changing representations.
+
+**My clarifications.** These are future extensions, not demonstrations. At the cutoff, the proposed unified paragraph tying together modality-specific dimensions, persistent semantic memory, reusable operations, temporary workspace size, and release of intermediate representations was discussed but not yet added. **You restating your clarified intentions.** Keep the report centered on the integrated scorer and distinguish what it tested from the broader cross-modal hypothesis.
