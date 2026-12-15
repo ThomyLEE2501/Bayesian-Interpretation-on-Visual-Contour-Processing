@@ -1,0 +1,256 @@
+{
+  "decision": "ready_for_controlled_one_gap_resonator",
+  "direction": {
+    "pairs": 16,
+    "frozen": {
+      "direct": 0,
+      "vsa_0": 0,
+      "vsa_1": 0,
+      "vsa_2": 0,
+      "vsa_3": 0,
+      "vsa_4": 0,
+      "vsa_5": 0,
+      "vsa_6": 0,
+      "vsa_7": 0
+    },
+    "with_heading": {
+      "direct": 16,
+      "vsa_0": 16,
+      "vsa_1": 16,
+      "vsa_2": 16,
+      "vsa_3": 16,
+      "vsa_4": 16,
+      "vsa_5": 16,
+      "vsa_6": 16,
+      "vsa_7": 16
+    },
+    "erased_switches_across_width_and_direction": 0
+  },
+  "distance": {
+    "eligible": [
+      {
+        "dim": 512,
+        "by_scorer": {
+          "direct": 40,
+          "vsa_0": 16,
+          "vsa_1": 20,
+          "vsa_2": 24,
+          "vsa_3": 24,
+          "vsa_4": 28,
+          "vsa_5": 36,
+          "vsa_6": 16,
+          "vsa_7": 40
+        },
+        "pairs": 40
+      },
+      {
+        "dim": 2048,
+        "by_scorer": {
+          "direct": 40,
+          "vsa_0": 28,
+          "vsa_1": 32,
+          "vsa_2": 24,
+          "vsa_3": 32,
+          "vsa_4": 20,
+          "vsa_5": 28,
+          "vsa_6": 28,
+          "vsa_7": 28
+        },
+        "pairs": 40
+      }
+    ],
+    "beyond_six_pixel_gate_switches": 0
+  },
+  "portraits": {
+    "trials": 136,
+    "any_shape_passes": 124,
+    "cubic_passes": 83,
+    "given_correct_tip": {
+      "direct": 78,
+      "vsa_0": 76,
+      "vsa_1": 77,
+      "vsa_2": 78,
+      "vsa_3": 75,
+      "vsa_4": 75,
+      "vsa_5": 75,
+      "vsa_6": 74,
+      "vsa_7": 74
+    },
+    "joint_tip_correct": {
+      "direct": 79,
+      "vsa_0": 75,
+      "vsa_1": 80,
+      "vsa_2": 81,
+      "vsa_3": 79,
+      "vsa_4": 81,
+      "vsa_5": 77,
+      "vsa_6": 79,
+      "vsa_7": 81
+    },
+    "joint_tip_and_shape_pass": {
+      "direct": 47,
+      "vsa_0": 47,
+      "vsa_1": 49,
+      "vsa_2": 48,
+      "vsa_3": 49,
+      "vsa_4": 46,
+      "vsa_5": 48,
+      "vsa_6": 47,
+      "vsa_7": 49
+    },
+    "ties": {
+      "direct": 0,
+      "vsa_0": 0,
+      "vsa_1": 0,
+      "vsa_2": 0,
+      "vsa_3": 0,
+      "vsa_4": 0,
+      "vsa_5": 0,
+      "vsa_6": 0,
+      "vsa_7": 0
+    },
+    "historical_cubic_scores_reproduced": 3024
+  },
+  "known_bound_observations": {
+    "recovered": 96,
+    "products": 96,
+    "both_tied_at_top": 528,
+    "equal_mixtures": 528
+  },
+  "score_transfer": {
+    "exact_all_trials_and_seeds": true,
+    "portraits": [
+      {
+        "group": "portraits",
+        "seed": 0,
+        "method": "overlap_corrected",
+        "trials": 136,
+        "same_winners": 136,
+        "max_score_error": 1.942890293094024e-16
+      },
+      {
+        "group": "portraits",
+        "seed": 0,
+        "method": "weighted_sum",
+        "trials": 136,
+        "same_winners": 105,
+        "max_score_error": 0.05485497366702108
+      },
+      {
+        "group": "portraits",
+        "seed": 1,
+        "method": "overlap_corrected",
+        "trials": 136,
+        "same_winners": 136,
+        "max_score_error": 2.220446049250313e-16
+      },
+      {
+        "group": "portraits",
+        "seed": 1,
+        "method": "weighted_sum",
+        "trials": 136,
+        "same_winners": 106,
+        "max_score_error": 0.05499647432707985
+      },
+      {
+        "group": "portraits",
+        "seed": 2,
+        "method": "overlap_corrected",
+        "trials": 136,
+        "same_winners": 136,
+        "max_score_error": 1.942890293094024e-16
+      },
+      {
+        "group": "portraits",
+        "seed": 2,
+        "method": "weighted_sum",
+        "trials": 136,
+        "same_winners": 103,
+        "max_score_error": 0.04617005734386273
+      },
+      {
+        "group": "portraits",
+        "seed": 3,
+        "method": "overlap_corrected",
+        "trials": 136,
+        "same_winners": 136,
+        "max_score_error": 1.942890293094024e-16
+      },
+      {
+        "group": "portraits",
+        "seed": 3,
+        "method": "weighted_sum",
+        "trials": 136,
+        "same_winners": 108,
+        "max_score_error": 0.04633894560131285
+      },
+      {
+        "group": "portraits",
+        "seed": 4,
+        "method": "overlap_corrected",
+        "trials": 136,
+        "same_winners": 136,
+        "max_score_error": 1.6653345369377348e-16
+      },
+      {
+        "group": "portraits",
+        "seed": 4,
+        "method": "weighted_sum",
+        "trials": 136,
+        "same_winners": 101,
+        "max_score_error": 0.06510341345819787
+      },
+      {
+        "group": "portraits",
+        "seed": 5,
+        "method": "overlap_corrected",
+        "trials": 136,
+        "same_winners": 136,
+        "max_score_error": 1.942890293094024e-16
+      },
+      {
+        "group": "portraits",
+        "seed": 5,
+        "method": "weighted_sum",
+        "trials": 136,
+        "same_winners": 87,
+        "max_score_error": 0.06008937912953624
+      },
+      {
+        "group": "portraits",
+        "seed": 6,
+        "method": "overlap_corrected",
+        "trials": 136,
+        "same_winners": 136,
+        "max_score_error": 1.6653345369377348e-16
+      },
+      {
+        "group": "portraits",
+        "seed": 6,
+        "method": "weighted_sum",
+        "trials": 136,
+        "same_winners": 101,
+        "max_score_error": 0.06106570691199986
+      },
+      {
+        "group": "portraits",
+        "seed": 7,
+        "method": "overlap_corrected",
+        "trials": 136,
+        "same_winners": 136,
+        "max_score_error": 1.6653345369377348e-16
+      },
+      {
+        "group": "portraits",
+        "seed": 7,
+        "method": "weighted_sum",
+        "trials": 136,
+        "same_winners": 99,
+        "max_score_error": 0.05265051445463903
+      }
+    ],
+    "largest_corrected_error": 2.7755575615628914e-16
+  },
+  "step5_entry": "First recover known products and record ambiguous ties. Then feed the saved one-gap vectors to the resonator. Compare its destination and bend with exhaustive decoding before grading the contour.",
+  "interpretation": "The saved observation is built from a fully enumerated score table. Recovering its best choice tests search. Discovering missing fragments, inventing a curve outside the menu, inferring a free location, deciding whether to leave a gap open and directly encoding a full scene require separate tests."
+}

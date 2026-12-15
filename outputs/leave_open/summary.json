@@ -1,0 +1,211 @@
+{
+  "source_trials": 25,
+  "matched_pairs": 13,
+  "distance_penalty": 0.00025,
+  "results": {
+    "direct": {
+      "force_join": {
+        "original_runs": 13,
+        "passing_joins": 4,
+        "failed_joins": 9,
+        "original_open": 0,
+        "control_runs": 13,
+        "false_joins": 13,
+        "correct_open": 0
+      },
+      "always_open": {
+        "original_runs": 13,
+        "passing_joins": 0,
+        "failed_joins": 0,
+        "original_open": 13,
+        "control_runs": 13,
+        "false_joins": 0,
+        "correct_open": 13
+      },
+      "pilot": {
+        "threshold": 0.3,
+        "original_runs": 13,
+        "passing_joins": 3,
+        "failed_joins": 6,
+        "original_open": 4,
+        "control_runs": 13,
+        "false_joins": 9,
+        "correct_open": 4
+      },
+      "fit_all": {
+        "threshold": 0.336782502892469,
+        "original_runs": 13,
+        "passing_joins": 3,
+        "failed_joins": 3,
+        "original_open": 7,
+        "control_runs": 13,
+        "false_joins": 2,
+        "correct_open": 11
+      },
+      "held_out": {
+        "original_runs": 13,
+        "passing_joins": 1,
+        "failed_joins": 2,
+        "original_open": 10,
+        "control_runs": 13,
+        "false_joins": 1,
+        "correct_open": 12
+      },
+      "folds": [
+        {
+          "animal": "03_cat",
+          "threshold": 0.336782502892469,
+          "original_runs": 2,
+          "passing_joins": 1,
+          "failed_joins": 0,
+          "original_open": 1,
+          "control_runs": 2,
+          "false_joins": 1,
+          "correct_open": 1
+        },
+        {
+          "animal": "05_capybara",
+          "threshold": 0.336782502892469,
+          "original_runs": 3,
+          "passing_joins": 0,
+          "failed_joins": 2,
+          "original_open": 1,
+          "control_runs": 3,
+          "false_joins": 0,
+          "correct_open": 3
+        },
+        {
+          "animal": "07_snake",
+          "threshold": 0.45152234219605936,
+          "original_runs": 7,
+          "passing_joins": 0,
+          "failed_joins": 0,
+          "original_open": 7,
+          "control_runs": 7,
+          "false_joins": 0,
+          "correct_open": 7
+        },
+        {
+          "animal": "08_rooster",
+          "threshold": 0.336782502892469,
+          "original_runs": 1,
+          "passing_joins": 0,
+          "failed_joins": 0,
+          "original_open": 1,
+          "control_runs": 1,
+          "false_joins": 0,
+          "correct_open": 1
+        }
+      ],
+      "original_menus_without_passing_shape": [
+        "natural_004",
+        "natural_013"
+      ],
+      "pair_runs": 13,
+      "pairs_that_any_single_threshold_could_get_right": 3,
+      "pairs_both_right_held_out": 0
+    },
+    "vsa": {
+      "force_join": {
+        "original_runs": 104,
+        "passing_joins": 33,
+        "failed_joins": 71,
+        "original_open": 0,
+        "control_runs": 104,
+        "false_joins": 104,
+        "correct_open": 0
+      },
+      "always_open": {
+        "original_runs": 104,
+        "passing_joins": 0,
+        "failed_joins": 0,
+        "original_open": 104,
+        "control_runs": 104,
+        "false_joins": 0,
+        "correct_open": 104
+      },
+      "pilot": {
+        "threshold": 0.3,
+        "original_runs": 104,
+        "passing_joins": 28,
+        "failed_joins": 40,
+        "original_open": 36,
+        "control_runs": 104,
+        "false_joins": 56,
+        "correct_open": 48
+      },
+      "fit_all": {
+        "threshold": 0.4470671555497894,
+        "original_runs": 104,
+        "passing_joins": 8,
+        "failed_joins": 0,
+        "original_open": 96,
+        "control_runs": 104,
+        "false_joins": 0,
+        "correct_open": 104
+      },
+      "held_out": {
+        "original_runs": 104,
+        "passing_joins": 8,
+        "failed_joins": 0,
+        "original_open": 96,
+        "control_runs": 104,
+        "false_joins": 8,
+        "correct_open": 96
+      },
+      "folds": [
+        {
+          "animal": "03_cat",
+          "threshold": 0.33917327449226686,
+          "original_runs": 16,
+          "passing_joins": 8,
+          "failed_joins": 0,
+          "original_open": 8,
+          "control_runs": 16,
+          "false_joins": 8,
+          "correct_open": 8
+        },
+        {
+          "animal": "05_capybara",
+          "threshold": 0.4470671555497894,
+          "original_runs": 24,
+          "passing_joins": 0,
+          "failed_joins": 0,
+          "original_open": 24,
+          "control_runs": 24,
+          "false_joins": 0,
+          "correct_open": 24
+        },
+        {
+          "animal": "07_snake",
+          "threshold": 0.4470671555497894,
+          "original_runs": 56,
+          "passing_joins": 0,
+          "failed_joins": 0,
+          "original_open": 56,
+          "control_runs": 56,
+          "false_joins": 0,
+          "correct_open": 56
+        },
+        {
+          "animal": "08_rooster",
+          "threshold": 0.4470671555497894,
+          "original_runs": 8,
+          "passing_joins": 0,
+          "failed_joins": 0,
+          "original_open": 8,
+          "control_runs": 8,
+          "false_joins": 0,
+          "correct_open": 8
+        }
+      ],
+      "original_menus_without_passing_shape": [
+        "natural_004",
+        "natural_013"
+      ],
+      "pair_runs": 104,
+      "pairs_that_any_single_threshold_could_get_right": 26,
+      "pairs_both_right_held_out": 0
+    }
+  }
+}

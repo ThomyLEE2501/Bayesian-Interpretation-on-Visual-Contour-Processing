@@ -1,0 +1,102 @@
+[
+  {
+    "mode": "eight_intervals",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 19,
+    "conditional_pass": 15,
+    "joint_pass": 11,
+    "joint_any_pass": 11
+  },
+  {
+    "mode": "eight_intervals",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 147,
+    "conditional_pass": 122,
+    "joint_pass": 87,
+    "joint_any_pass": 87
+  },
+  {
+    "mode": "spline_slots",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 19,
+    "conditional_pass": 13,
+    "joint_pass": 10,
+    "joint_any_pass": 10
+  },
+  {
+    "mode": "spline_slots",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 150,
+    "conditional_pass": 117,
+    "joint_pass": 88,
+    "joint_any_pass": 88
+  },
+  {
+    "mode": "spline_pointwise",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 19,
+    "conditional_pass": 13,
+    "joint_pass": 10,
+    "joint_any_pass": 10
+  },
+  {
+    "mode": "spline_pointwise",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 151,
+    "conditional_pass": 114,
+    "joint_pass": 83,
+    "joint_any_pass": 83
+  },
+  {
+    "mode": "integrated",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 19,
+    "conditional_pass": 15,
+    "joint_pass": 12,
+    "joint_any_pass": 12
+  },
+  {
+    "mode": "integrated",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 153,
+    "conditional_pass": 116,
+    "joint_pass": 93,
+    "joint_any_pass": 93
+  },
+  {
+    "mode": "random_position",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 19,
+    "conditional_pass": 15,
+    "joint_pass": 12,
+    "joint_any_pass": 12
+  },
+  {
+    "mode": "random_position",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 153,
+    "conditional_pass": 119,
+    "joint_pass": 90,
+    "joint_any_pass": 90
+  }
+]

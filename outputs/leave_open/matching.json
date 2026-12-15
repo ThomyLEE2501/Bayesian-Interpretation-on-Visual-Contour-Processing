@@ -1,0 +1,782 @@
+[
+  {
+    "source_id": "natural_001",
+    "control_id": "natural_001_open",
+    "animal": "09_platypus",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 180,
+      "off_outline": 124,
+      "matched_to_original_join": 0,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      12.806248474865697,
+      25.725480084354672,
+      6.3401917459097925
+    ],
+    "distractor_geometry": [
+      12.649110640673518,
+      45.950339515522764,
+      0.6706727433125705
+    ],
+    "distractor_silhouette_distance_px": 5.0,
+    "status": "no_matched_replacement",
+    "reason": "original_join_geometry"
+  },
+  {
+    "source_id": "natural_002",
+    "control_id": "natural_002_open",
+    "animal": "09_platypus",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 92,
+      "off_outline": 66,
+      "matched_to_original_join": 0,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      7.0,
+      0.0,
+      8.543154814892311
+    ],
+    "distractor_geometry": [
+      10.770329614269007,
+      21.801409486351798,
+      20.115266144634806
+    ],
+    "distractor_silhouette_distance_px": 3.0,
+    "status": "no_matched_replacement",
+    "reason": "original_join_geometry"
+  },
+  {
+    "source_id": "natural_003",
+    "control_id": "natural_003_open",
+    "animal": "07_snake",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 156,
+      "off_outline": 141,
+      "matched_to_original_join": 25,
+      "eligible": 22
+    },
+    "reference_geometry": [
+      62.64982043070834,
+      28.197407205228973,
+      35.49516190026929
+    ],
+    "distractor_geometry": [
+      62.00806399170998,
+      35.532799832335066,
+      29.27109709542035
+    ],
+    "distractor_silhouette_distance_px": 7.810249675906654,
+    "status": "matched",
+    "replacement_tip": [
+      27,
+      30
+    ],
+    "replacement_geometry": [
+      64.19501538281614,
+      31.989686123718506,
+      43.07218312397714
+    ],
+    "replacement_silhouette_distance_px": 3.605551275463989,
+    "matching_distance": 0.4586646984813634
+  },
+  {
+    "source_id": "natural_004",
+    "control_id": "natural_004_open",
+    "animal": "05_capybara",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 72,
+      "off_outline": 67,
+      "matched_to_original_join": 15,
+      "eligible": 3
+    },
+    "reference_geometry": [
+      45.0111097397076,
+      24.34168164149852,
+      28.508753940447185
+    ],
+    "distractor_geometry": [
+      43.41658669218482,
+      17.671239850964795,
+      27.32091787216428
+    ],
+    "distractor_silhouette_distance_px": 3.605551275463989,
+    "status": "matched",
+    "replacement_tip": [
+      38,
+      21
+    ],
+    "replacement_geometry": [
+      48.373546489791295,
+      18.489695312653403,
+      17.78825411909598
+    ],
+    "replacement_silhouette_distance_px": 6.708203932499369,
+    "matching_distance": 0.8312153827935731
+  },
+  {
+    "source_id": "natural_005",
+    "control_id": "natural_005_open",
+    "animal": "07_snake",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 128,
+      "off_outline": 59,
+      "matched_to_original_join": 0,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      10.04987562112089,
+      11.622693048573408,
+      5.710593137499633
+    ],
+    "distractor_geometry": [
+      7.280109889280518,
+      10.033295989849112,
+      18.401490782733138
+    ],
+    "distractor_silhouette_distance_px": 3.0,
+    "status": "no_matched_replacement",
+    "reason": "original_join_geometry"
+  },
+  {
+    "source_id": "natural_006",
+    "control_id": "natural_006_open",
+    "animal": "09_platypus",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 524,
+      "off_outline": 451,
+      "matched_to_original_join": 0,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      50.00999900019995,
+      47.73820458161029,
+      64.34864548533906
+    ],
+    "distractor_geometry": [
+      50.99019513592785,
+      57.90237421745541,
+      57.35821466760572
+    ],
+    "distractor_silhouette_distance_px": 5.0,
+    "status": "no_matched_replacement",
+    "reason": "original_join_geometry"
+  },
+  {
+    "source_id": "natural_007",
+    "control_id": "natural_007_open",
+    "animal": "07_snake",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 388,
+      "off_outline": 166,
+      "matched_to_original_join": 28,
+      "eligible": 26
+    },
+    "reference_geometry": [
+      60.67124524847005,
+      27.926079575159633,
+      34.145477271503374
+    ],
+    "distractor_geometry": [
+      61.00819617067857,
+      35.51765423937219,
+      37.39603613084331
+    ],
+    "distractor_silhouette_distance_px": 7.615773105863909,
+    "status": "matched",
+    "replacement_tip": [
+      31,
+      37
+    ],
+    "replacement_geometry": [
+      60.07495318350236,
+      39.319250411219535,
+      24.373318694278773
+    ],
+    "replacement_silhouette_distance_px": 11.40175425099138,
+    "matching_distance": 0.6121287846545445
+  },
+  {
+    "source_id": "natural_008",
+    "control_id": "natural_008_open",
+    "animal": "07_snake",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 114,
+      "off_outline": 50,
+      "matched_to_original_join": 0,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      11.045361017187261,
+      3.4028712929138525,
+      5.1944289077348
+    ],
+    "distractor_geometry": [
+      6.708203932499369,
+      28.35660879189903,
+      28.251194518794936
+    ],
+    "distractor_silhouette_distance_px": 4.0,
+    "status": "no_matched_replacement",
+    "reason": "original_join_geometry"
+  },
+  {
+    "source_id": "natural_009",
+    "control_id": "natural_009_open",
+    "animal": "07_snake",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 104,
+      "off_outline": 96,
+      "matched_to_original_join": 1,
+      "eligible": 1
+    },
+    "reference_geometry": [
+      19.026297590440446,
+      15.314419847949699,
+      3.012787504183286
+    ],
+    "distractor_geometry": [
+      21.2602916254693,
+      28.884292821943244,
+      2.221633090855238
+    ],
+    "distractor_silhouette_distance_px": 15.0,
+    "status": "matched",
+    "replacement_tip": [
+      22,
+      69
+    ],
+    "replacement_geometry": [
+      17.69180601295413,
+      34.98897769887212,
+      12.34819655253981
+    ],
+    "replacement_silhouette_distance_px": 14.0,
+    "matching_distance": 0.9110519484542933
+  },
+  {
+    "source_id": "natural_010",
+    "control_id": "natural_010_open",
+    "animal": "05_capybara",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 254,
+      "off_outline": 246,
+      "matched_to_original_join": 34,
+      "eligible": 28
+    },
+    "reference_geometry": [
+      35.014282800023196,
+      31.24393376849374,
+      55.17973185650901
+    ],
+    "distractor_geometry": [
+      35.84689665786984,
+      34.13077238780892,
+      51.57419836339281
+    ],
+    "distractor_silhouette_distance_px": 27.85677655436824,
+    "status": "matched",
+    "replacement_tip": [
+      67,
+      47
+    ],
+    "replacement_geometry": [
+      31.304951684997057,
+      30.55443801281158,
+      58.81091839418059
+    ],
+    "replacement_silhouette_distance_px": 26.248809496813376,
+    "matching_distance": 0.7564542054517219
+  },
+  {
+    "source_id": "natural_011",
+    "control_id": "natural_011_open",
+    "animal": "07_snake",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 378,
+      "off_outline": 197,
+      "matched_to_original_join": 18,
+      "eligible": 16
+    },
+    "reference_geometry": [
+      63.50590523722971,
+      46.30623278892435,
+      34.47264594635849
+    ],
+    "distractor_geometry": [
+      63.0,
+      53.543154814892354,
+      36.45684518510774
+    ],
+    "distractor_silhouette_distance_px": 7.810249675906654,
+    "status": "matched",
+    "replacement_tip": [
+      27,
+      39
+    ],
+    "replacement_geometry": [
+      65.19202405202648,
+      57.941860169887875,
+      32.058139830112204
+    ],
+    "replacement_silhouette_distance_px": 10.295630140987,
+    "matching_distance": 0.582810543177538
+  },
+  {
+    "source_id": "natural_012",
+    "control_id": "natural_012_open",
+    "animal": "06_pelican",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 22,
+      "off_outline": 16,
+      "matched_to_original_join": 0,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      31.78049716414141,
+      36.447174304188046,
+      11.843909616655232
+    ],
+    "distractor_geometry": [
+      32.55764119219941,
+      22.921287619921525,
+      25.837189908952595
+    ],
+    "distractor_silhouette_distance_px": 8.246211251235321,
+    "status": "no_matched_replacement",
+    "reason": "original_join_geometry"
+  },
+  {
+    "source_id": "natural_013",
+    "control_id": "natural_013_open",
+    "animal": "05_capybara",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 134,
+      "off_outline": 94,
+      "matched_to_original_join": 1,
+      "eligible": 1
+    },
+    "reference_geometry": [
+      21.095023109728988,
+      5.814853953283217,
+      32.955722723606264
+    ],
+    "distractor_geometry": [
+      20.615528128088304,
+      25.291429452215233,
+      37.407715544512556
+    ],
+    "distractor_silhouette_distance_px": 7.0710678118654755,
+    "status": "matched",
+    "replacement_tip": [
+      80,
+      26
+    ],
+    "replacement_geometry": [
+      16.278820596099706,
+      16.89573541644554,
+      52.392749199932055
+    ],
+    "replacement_silhouette_distance_px": 7.0,
+    "matching_distance": 1.3148256757756258
+  },
+  {
+    "source_id": "natural_014",
+    "control_id": "natural_014_open",
+    "animal": "03_cat",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 152,
+      "off_outline": 144,
+      "matched_to_original_join": 8,
+      "eligible": 4
+    },
+    "reference_geometry": [
+      12.041594578792296,
+      20.85106997082906,
+      12.322887522462741
+    ],
+    "distractor_geometry": [
+      10.63014581273465,
+      15.571213504154446,
+      13.95020124531915
+    ],
+    "distractor_silhouette_distance_px": 7.0,
+    "status": "matched",
+    "replacement_tip": [
+      95,
+      49
+    ],
+    "replacement_geometry": [
+      15.0,
+      11.255185984288785,
+      9.722544097591163
+    ],
+    "replacement_silhouette_distance_px": 9.0,
+    "matching_distance": 0.7129059868635598
+  },
+  {
+    "source_id": "natural_015",
+    "control_id": "natural_015_open",
+    "animal": "07_snake",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 44,
+      "off_outline": 42,
+      "matched_to_original_join": 0,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      19.313207915827967,
+      15.206339677974464,
+      15.206339677974464
+    ],
+    "distractor_geometry": [
+      14.560219778561036,
+      20.511449284184792,
+      9.669315760632374
+    ],
+    "distractor_silhouette_distance_px": 5.0,
+    "status": "no_matched_replacement",
+    "reason": "original_join_geometry"
+  },
+  {
+    "source_id": "natural_016",
+    "control_id": "natural_016_open",
+    "animal": "05_capybara",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 104,
+      "off_outline": 56,
+      "matched_to_original_join": 1,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      10.770329614269007,
+      20.115266144634806,
+      46.30700116283769
+    ],
+    "distractor_geometry": [
+      12.36931687685298,
+      15.722386809643442,
+      62.30947841373883
+    ],
+    "distractor_silhouette_distance_px": 5.385164807134504,
+    "status": "no_matched_replacement",
+    "reason": "retained_distractor_geometry"
+  },
+  {
+    "source_id": "natural_017",
+    "control_id": "natural_017_open",
+    "animal": "07_snake",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 154,
+      "off_outline": 132,
+      "matched_to_original_join": 2,
+      "eligible": 1
+    },
+    "reference_geometry": [
+      18.384776310850235,
+      22.619864948040405,
+      2.6195368726383284
+    ],
+    "distractor_geometry": [
+      18.027756377319946,
+      41.820169880135765,
+      14.584445959745212
+    ],
+    "distractor_silhouette_distance_px": 19.0,
+    "status": "matched",
+    "replacement_tip": [
+      81,
+      56
+    ],
+    "replacement_geometry": [
+      22.090722034374522,
+      39.80557109226519,
+      7.107203436031571
+    ],
+    "replacement_silhouette_distance_px": 21.2602916254693,
+    "matching_distance": 1.0267139734142452
+  },
+  {
+    "source_id": "natural_018",
+    "control_id": "natural_018_open",
+    "animal": "07_snake",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 68,
+      "off_outline": 21,
+      "matched_to_original_join": 0,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      9.433981132056603,
+      21.537771606808708,
+      12.994616791916542
+    ],
+    "distractor_geometry": [
+      13.038404810405298,
+      32.05813983011225,
+      4.398705354995591
+    ],
+    "distractor_silhouette_distance_px": 10.816653826391969,
+    "status": "no_matched_replacement",
+    "reason": "original_join_geometry"
+  },
+  {
+    "source_id": "natural_019",
+    "control_id": "natural_019_open",
+    "animal": "08_rooster",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 230,
+      "off_outline": 200,
+      "matched_to_original_join": 6,
+      "eligible": 3
+    },
+    "reference_geometry": [
+      27.018512172212592,
+      14.422728740427836,
+      17.8434832063048
+    ],
+    "distractor_geometry": [
+      27.459060435491963,
+      22.793109356097997,
+      15.115507441073172
+    ],
+    "distractor_silhouette_distance_px": 4.123105625617661,
+    "status": "matched",
+    "replacement_tip": [
+      78,
+      106
+    ],
+    "replacement_geometry": [
+      28.792360097775937,
+      32.624769173429335,
+      21.205544925808397
+    ],
+    "replacement_silhouette_distance_px": 9.055385138137417,
+    "matching_distance": 0.8210053802561904
+  },
+  {
+    "source_id": "natural_020",
+    "control_id": "natural_020_open",
+    "animal": "03_cat",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 184,
+      "off_outline": 134,
+      "matched_to_original_join": 0,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      15.033296378372908,
+      16.115707178056752,
+      13.950201245319203
+    ],
+    "distractor_geometry": [
+      15.231546211727817,
+      35.50022285741459,
+      15.714453384010922
+    ],
+    "distractor_silhouette_distance_px": 5.0,
+    "status": "no_matched_replacement",
+    "reason": "original_join_geometry"
+  },
+  {
+    "source_id": "natural_021",
+    "control_id": "natural_021_open",
+    "animal": "06_pelican",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 86,
+      "off_outline": 38,
+      "matched_to_original_join": 3,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      17.46424919657298,
+      6.323181975080116,
+      11.133896997236347
+    ],
+    "distractor_geometry": [
+      20.223748416156685,
+      15.448103550055157,
+      10.216908951665035
+    ],
+    "distractor_silhouette_distance_px": 7.211102550927978,
+    "status": "no_matched_replacement",
+    "reason": "retained_distractor_geometry"
+  },
+  {
+    "source_id": "natural_022",
+    "control_id": "natural_022_open",
+    "animal": "07_snake",
+    "replaced_label": "B",
+    "preserved_label": "A",
+    "search_counts": {
+      "distinct_at_matching_distance": 148,
+      "off_outline": 123,
+      "matched_to_original_join": 4,
+      "eligible": 3
+    },
+    "reference_geometry": [
+      18.027756377319946,
+      30.69522081246493,
+      4.539137860680598
+    ],
+    "distractor_geometry": [
+      19.313207915827967,
+      43.1347828313115,
+      5.985218413257193
+    ],
+    "distractor_silhouette_distance_px": 5.0,
+    "status": "matched",
+    "replacement_tip": [
+      34,
+      32
+    ],
+    "replacement_geometry": [
+      17.26267650163207,
+      54.377308537003394,
+      15.606731860113893
+    ],
+    "replacement_silhouette_distance_px": 8.54400374531753,
+    "matching_distance": 1.0567622978388973
+  },
+  {
+    "source_id": "natural_023",
+    "control_id": "natural_023_open",
+    "animal": "03_cat",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 50,
+      "off_outline": 25,
+      "matched_to_original_join": 3,
+      "eligible": 1
+    },
+    "reference_geometry": [
+      14.035668847618199,
+      4.085616779974798,
+      4.085616779974798
+    ],
+    "distractor_geometry": [
+      12.36931687685298,
+      14.036243467926457,
+      0.39753618844754746
+    ],
+    "distractor_silhouette_distance_px": 5.0,
+    "status": "matched",
+    "replacement_tip": [
+      25,
+      23
+    ],
+    "replacement_geometry": [
+      17.11724276862369,
+      6.70983680775695,
+      6.70983680775695
+    ],
+    "replacement_silhouette_distance_px": 4.0,
+    "matching_distance": 0.6339407004115823
+  },
+  {
+    "source_id": "natural_024",
+    "control_id": "natural_024_open",
+    "animal": "07_snake",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 72,
+      "off_outline": 57,
+      "matched_to_original_join": 0,
+      "eligible": 0
+    },
+    "reference_geometry": [
+      9.848857801796104,
+      14.684410141643756,
+      9.926245506651668
+    ],
+    "distractor_geometry": [
+      13.152946437965905,
+      18.024241095489607,
+      18.48956165783524
+    ],
+    "distractor_silhouette_distance_px": 7.0,
+    "status": "no_matched_replacement",
+    "reason": "original_join_geometry"
+  },
+  {
+    "source_id": "natural_025",
+    "control_id": "natural_025_open",
+    "animal": "07_snake",
+    "replaced_label": "A",
+    "preserved_label": "B",
+    "search_counts": {
+      "distinct_at_matching_distance": 194,
+      "off_outline": 159,
+      "matched_to_original_join": 4,
+      "eligible": 3
+    },
+    "reference_geometry": [
+      17.0,
+      12.30163234376637,
+      12.209891829612944
+    ],
+    "distractor_geometry": [
+      16.278820596099706,
+      35.18792057823276,
+      4.805338942728737
+    ],
+    "distractor_silhouette_distance_px": 13.0,
+    "status": "matched",
+    "replacement_tip": [
+      22,
+      64
+    ],
+    "replacement_geometry": [
+      20.615528128088304,
+      26.792226542463098,
+      22.408906003252035
+    ],
+    "replacement_silhouette_distance_px": 14.0,
+    "matching_distance": 1.0125597672989677
+  }
+]

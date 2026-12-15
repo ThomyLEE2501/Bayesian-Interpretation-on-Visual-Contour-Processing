@@ -1,0 +1,11 @@
+{
+  "trials": 25,
+  "candidates": 1216,
+  "covered": 717,
+  "covered_unequal": 53,
+  "trials_with_covered": 16,
+  "trials_with_covered_unequal": 16,
+  "gap_definition": "Euclidean distance between the supplied tips, in pixels",
+  "length_definition": "Minimum of 10 pixels, visible trace length, and candidate half length",
+  "gate_tolerance_px": 1e-09
+}

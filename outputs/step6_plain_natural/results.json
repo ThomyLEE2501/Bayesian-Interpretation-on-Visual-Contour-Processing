@@ -1,0 +1,220 @@
+{
+  "gaps": 25,
+  "dictionaries": 8,
+  "runs": 200,
+  "supplied_pass_exists": 176,
+  "frozen_pair_contains_pass": 110,
+  "learned_pair_contains_pass": 112,
+  "learned_outcomes": {
+    "no_retained_pass": 64,
+    "passed": 77,
+    "no_supplied_pass": 24,
+    "passing_branch_not_selected": 35
+  },
+  "informative_gaps": 5,
+  "diagonal_reference_runs": 0,
+  "no_hint": {
+    "visual": {
+      "runs": 200,
+      "tip": 140,
+      "passes": 55,
+      "ties": 0,
+      "gains": 22,
+      "losses": 45
+    },
+    "prior_only": {
+      "runs": 200,
+      "tip": 140,
+      "passes": 32,
+      "ties": 168,
+      "gains": 10,
+      "losses": 56
+    },
+    "combined": {
+      "runs": 200,
+      "tip": 140,
+      "passes": 77,
+      "ties": 0,
+      "gains": 33,
+      "losses": 34
+    },
+    "fixed_bend": {
+      "runs": 200,
+      "tip": 140,
+      "passes": 74,
+      "ties": 0,
+      "gains": 12,
+      "losses": 16
+    },
+    "straight": {
+      "runs": 200,
+      "tip": 140,
+      "passes": 84,
+      "ties": 0,
+      "gains": 40,
+      "losses": 34
+    },
+    "cubic": {
+      "runs": 200,
+      "tip": 140,
+      "passes": 87,
+      "ties": 0,
+      "gains": 25,
+      "losses": 16
+    },
+    "step5_tip_combined": {
+      "runs": 200,
+      "tip": 142,
+      "passes": 78,
+      "ties": 0,
+      "gains": 24,
+      "losses": 24
+    },
+    "step5_tip_straight": {
+      "runs": 200,
+      "tip": 142,
+      "passes": 86,
+      "ties": 0,
+      "gains": 32,
+      "losses": 24
+    },
+    "step5_tip_cubic": {
+      "runs": 200,
+      "tip": 142,
+      "passes": 94,
+      "ties": 0,
+      "gains": 16,
+      "losses": 0
+    },
+    "step5": {
+      "runs": 200,
+      "tip": 142,
+      "passes": 78,
+      "ties": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "gradual": {
+      "runs": 200,
+      "tip": 148,
+      "passes": 83,
+      "ties": 0,
+      "gains": 7,
+      "losses": 2
+    },
+    "exhaustive": {
+      "runs": 200,
+      "tip": 145,
+      "passes": 82,
+      "ties": 0,
+      "gains": 7,
+      "losses": 3
+    }
+  },
+  "hint_control": [
+    {
+      "hint": "matching",
+      "confidence": "all",
+      "eligibility": "all",
+      "runs": 200,
+      "switches": 5,
+      "tip": 145,
+      "tip_before": 140,
+      "before": 77,
+      "passes": 80,
+      "gains": 3,
+      "losses": 0
+    },
+    {
+      "hint": "matching",
+      "confidence": "ambiguous",
+      "eligibility": "all",
+      "runs": 200,
+      "switches": 5,
+      "tip": 145,
+      "tip_before": 140,
+      "before": 77,
+      "passes": 80,
+      "gains": 3,
+      "losses": 0
+    },
+    {
+      "hint": "misleading",
+      "confidence": "all",
+      "eligibility": "all",
+      "runs": 200,
+      "switches": 35,
+      "tip": 105,
+      "tip_before": 140,
+      "before": 77,
+      "passes": 64,
+      "gains": 0,
+      "losses": 13
+    },
+    {
+      "hint": "misleading",
+      "confidence": "ambiguous",
+      "eligibility": "all",
+      "runs": 200,
+      "switches": 35,
+      "tip": 105,
+      "tip_before": 140,
+      "before": 77,
+      "passes": 64,
+      "gains": 0,
+      "losses": 13
+    },
+    {
+      "hint": "matching",
+      "confidence": "all",
+      "eligibility": "different_axes",
+      "runs": 40,
+      "switches": 5,
+      "tip": 40,
+      "tip_before": 35,
+      "before": 13,
+      "passes": 16,
+      "gains": 3,
+      "losses": 0
+    },
+    {
+      "hint": "matching",
+      "confidence": "ambiguous",
+      "eligibility": "different_axes",
+      "runs": 40,
+      "switches": 5,
+      "tip": 40,
+      "tip_before": 35,
+      "before": 13,
+      "passes": 16,
+      "gains": 3,
+      "losses": 0
+    },
+    {
+      "hint": "misleading",
+      "confidence": "all",
+      "eligibility": "different_axes",
+      "runs": 40,
+      "switches": 35,
+      "tip": 0,
+      "tip_before": 35,
+      "before": 13,
+      "passes": 0,
+      "gains": 0,
+      "losses": 13
+    },
+    {
+      "hint": "misleading",
+      "confidence": "ambiguous",
+      "eligibility": "different_axes",
+      "runs": 40,
+      "switches": 35,
+      "tip": 0,
+      "tip_before": 35,
+      "before": 13,
+      "passes": 0,
+      "gains": 0,
+      "losses": 13
+    }
+  ]
+}

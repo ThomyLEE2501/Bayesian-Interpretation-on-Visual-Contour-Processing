@@ -1,0 +1,42 @@
+[
+  {
+    "mode": "supplied",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 22,
+    "correct_tip": 19,
+    "conditional_pass": 14,
+    "joint_pass": 11,
+    "joint_any_pass": 11
+  },
+  {
+    "mode": "supplied",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 176,
+    "correct_tip": 145,
+    "conditional_pass": 110,
+    "joint_pass": 82,
+    "joint_any_pass": 82
+  },
+  {
+    "mode": "all_visible",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 19,
+    "conditional_pass": 15,
+    "joint_pass": 11,
+    "joint_any_pass": 11
+  },
+  {
+    "mode": "all_visible",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 147,
+    "conditional_pass": 122,
+    "joint_pass": 87,
+    "joint_any_pass": 87
+  }
+]

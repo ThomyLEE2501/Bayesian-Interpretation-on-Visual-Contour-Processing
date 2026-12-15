@@ -1,0 +1,128 @@
+{
+  "position_width_slots": 0.5,
+  "dimension": 512,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "controls": [
+    {
+      "kernel": "exact",
+      "variant": "aligned",
+      "controls": 6,
+      "direct_mean": 1.0,
+      "vsa_mean": 1.0,
+      "vsa_mean_absolute_error": 9.945747928933694e-17
+    },
+    {
+      "kernel": "exact",
+      "variant": "shifted_earlier",
+      "controls": 6,
+      "direct_mean": 0.6537134846951248,
+      "vsa_mean": 0.6715301650737043,
+      "vsa_mean_absolute_error": 0.0256620394386399
+    },
+    {
+      "kernel": "exact",
+      "variant": "shifted_later",
+      "controls": 6,
+      "direct_mean": 0.4580276771176601,
+      "vsa_mean": 0.47894283744008037,
+      "vsa_mean_absolute_error": 0.03218128615177673
+    },
+    {
+      "kernel": "exact",
+      "variant": "shifted_farther",
+      "controls": 6,
+      "direct_mean": 0.35163471571804666,
+      "vsa_mean": 0.3716367510862432,
+      "vsa_mean_absolute_error": 0.03334748727126097
+    },
+    {
+      "kernel": "exact",
+      "variant": "swapped",
+      "controls": 6,
+      "direct_mean": 0.09738027865769604,
+      "vsa_mean": 0.10400538318593405,
+      "vsa_mean_absolute_error": 0.04208178917789934
+    },
+    {
+      "kernel": "exact",
+      "variant": "shallower",
+      "controls": 6,
+      "direct_mean": 0.7770854530550028,
+      "vsa_mean": 0.7812331154436986,
+      "vsa_mean_absolute_error": 0.012576685323553277
+    },
+    {
+      "kernel": "exact",
+      "variant": "straight",
+      "controls": 6,
+      "direct_mean": 0.4361276143283317,
+      "vsa_mean": 0.44992940597866876,
+      "vsa_mean_absolute_error": 0.03265421097361635
+    },
+    {
+      "kernel": "half_slot",
+      "variant": "aligned",
+      "controls": 6,
+      "direct_mean": 1.0,
+      "vsa_mean": 1.0,
+      "vsa_mean_absolute_error": 9.020562075079397e-17
+    },
+    {
+      "kernel": "half_slot",
+      "variant": "shifted_earlier",
+      "controls": 6,
+      "direct_mean": 0.6838206363765633,
+      "vsa_mean": 0.6799541696189025,
+      "vsa_mean_absolute_error": 0.02202937360259796
+    },
+    {
+      "kernel": "half_slot",
+      "variant": "shifted_later",
+      "controls": 6,
+      "direct_mean": 0.5074010150455006,
+      "vsa_mean": 0.4907325757743446,
+      "vsa_mean_absolute_error": 0.03112053602477698
+    },
+    {
+      "kernel": "half_slot",
+      "variant": "shifted_farther",
+      "controls": 6,
+      "direct_mean": 0.4403742607061784,
+      "vsa_mean": 0.4190367528865632,
+      "vsa_mean_absolute_error": 0.037898054893395115
+    },
+    {
+      "kernel": "half_slot",
+      "variant": "swapped",
+      "controls": 6,
+      "direct_mean": 0.1344059579153773,
+      "vsa_mean": 0.14360930465255053,
+      "vsa_mean_absolute_error": 0.04559501921286919
+    },
+    {
+      "kernel": "half_slot",
+      "variant": "shallower",
+      "controls": 6,
+      "direct_mean": 0.787507867128831,
+      "vsa_mean": 0.7874411304683965,
+      "vsa_mean_absolute_error": 0.01700573980813924
+    },
+    {
+      "kernel": "half_slot",
+      "variant": "straight",
+      "controls": 6,
+      "direct_mean": 0.4666399065581794,
+      "vsa_mean": 0.46757589306113534,
+      "vsa_mean_absolute_error": 0.02947446560013432
+    }
+  ]
+}

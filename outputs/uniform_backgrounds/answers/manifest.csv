@@ -1,0 +1,9 @@
+file,split,animal,view,face_mean,pre_background,displayed_background
+stimuli/development/09_platypus_dark.png,development,09_platypus,dark,89.13589915351609,49,64
+stimuli/development/09_platypus_bright.png,development,09_platypus,bright,89.13589915351609,129,192
+stimuli/development/06_pelican_dark.png,development,06_pelican,dark,144.5883237041056,105,64
+stimuli/development/06_pelican_bright.png,development,06_pelican,bright,144.5883237041056,185,192
+stimuli/development/05_capybara_dark.png,development,05_capybara,dark,115.08672879992584,75,64
+stimuli/development/05_capybara_bright.png,development,05_capybara,bright,115.08672879992584,155,192
+stimuli/development/03_cat_dark.png,development,03_cat,dark,110.56665460182462,71,64
+stimuli/development/03_cat_bright.png,development,03_cat,bright,110.56665460182462,151,192

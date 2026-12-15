@@ -1,0 +1,19 @@
+{
+  "repeated_run_identical_sha256": {
+    "predictions.jsonl": "c7e7e43f8289b731f32409f48558aaba2d9916485c8029f9a807b4e44c604967",
+    "models.json": "cccbc7c75c4d91b57cda225eea89ee19132b6fab56828fc549760d8ec7c44d12",
+    "summary.csv": "eb1db05058f000adbea924b38a7c122a6e35108f60f9a656f673113fc862d661",
+    "graded_trials.csv": "d9c017ccf2f41be80ab2b3f7f7d6ff46698cbea51451224e8f647a5abdbbd558",
+    "hints.csv": "c59265d5772d5c9532a0f67c93ea6c0a3d7af3fa42a0185c17ab5d5b5f9fcf07",
+    "hint_examples.png": "25a110d63d18271256e68778b1753f17212c7498d8f338827a975392fe0e20c6"
+  },
+  "intervention": "For each excluded animal, switch its A/B training labels and shift its reference arc by (8, 3) pixels in memory. Refit all folds. The tested fold's parameters and all its predictions must be identical. At least one other fold's predictions must change.",
+  "unchanged_excluded_predictions": {
+    "03_cat": 272,
+    "05_capybara": 104,
+    "06_pelican": 112,
+    "07_snake": 232,
+    "08_rooster": 152,
+    "09_platypus": 216
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "03_cat": {
+    "training_ids": [
+      "trial_0033",
+      "trial_0034",
+      "trial_0035",
+      "trial_0036",
+      "trial_0037",
+      "trial_0038",
+      "trial_0039",
+      "trial_0040",
+      "trial_0060",
+      "trial_0061",
+      "trial_0062",
+      "trial_0063",
+      "trial_0064",
+      "trial_0065",
+      "trial_0089",
+      "trial_0150",
+      "trial_0151",
+      "trial_0152"
+    ],
+    "test_ids": [
+      "trial_0116",
+      "trial_0117",
+      "trial_0118",
+      "trial_0119",
+      "trial_0120",
+      "trial_0121",
+      "trial_0122",
+      "trial_0123",
+      "trial_0124"
+    ],
+    "training_animals": [
+      "06_pelican",
+      "07_snake",
+      "08_rooster",
+      "09_platypus"
+    ],
+    "prior": {
+      "cubic": 0.16666666666666666,
+      "straight": 0.25,
+      "bow_-0.1": 0.20833333333333334,
+      "bow_+0.1": 0.20833333333333334,
+      "bow_-0.2": 0.08333333333333333,
+      "bow_+0.2": 0.08333333333333333
+    },
+    "tip": {
+      "proximity": -0.06534555500169884,
+      "mean_bend": 0.5571961829379685,
+      "best_bend": 0.7141571215529199,
+      "route": 0.9049723768419973,
+      "mean_longer": 0.695576059439152,
+      "remote": 0.0
+    },
+    "visual": {
+      "bend": 0.6238275136463992,
+      "longer": 0.598556615037138
+    },
+    "combined": {
+      "bend": 0.4256477213448204,
+      "longer": 0.5937558912867756
+    }
+  },
+  "06_pelican": {
+    "training_ids": [
+      "trial_0033",
+      "trial_0034",
+      "trial_0035",
+      "trial_0036",
+      "trial_0037",
+      "trial_0038",
+      "trial_0039",
+      "trial_0040",
+      "trial_0060",
+      "trial_0061",
+      "trial_0062",
+      "trial_0063",
+      "trial_0064",
+      "trial_0065",
+      "trial_0116",
+      "trial_0117",
+      "trial_0118",
+      "trial_0119",
+      "trial_0120",
+      "trial_0121",
+      "trial_0122",
+      "trial_0123",
+      "trial_0124",
+      "trial_0150",
+      "trial_0151",
+      "trial_0152"
+    ],
+    "test_ids": [
+      "trial_0089"
+    ],
+    "training_animals": [
+      "03_cat",
+      "07_snake",
+      "08_rooster",
+      "09_platypus"
+    ],
+    "prior": {
+      "cubic": 0.15625,
+      "straight": 0.21875,
+      "bow_-0.1": 0.25,
+      "bow_+0.1": 0.25,
+      "bow_-0.2": 0.0625,
+      "bow_+0.2": 0.0625
+    },
+    "tip": {
+      "proximity": -0.1538852493089038,
+      "mean_bend": 0.5660485671410034,
+      "best_bend": 0.7972855615422906,
+      "route": 1.2945842012142106,
+      "mean_longer": 0.6038432682108685,
+      "remote": -0.004572806480402826
+    },
+    "visual": {
+      "bend": 0.8575583339393743,
+      "longer": 0.9220036694189019
+    },
+    "combined": {
+      "bend": 0.6681276051193236,
+      "longer": 0.9726827411781551
+    }
+  },
+  "07_snake": {
+    "training_ids": [
+      "trial_0033",
+      "trial_0034",
+      "trial_0035",
+      "trial_0036",
+      "trial_0037",
+      "trial_0038",
+      "trial_0039",
+      "trial_0040",
+      "trial_0089",
+      "trial_0116",
+      "trial_0117",
+      "trial_0118",
+      "trial_0119",
+      "trial_0120",
+      "trial_0121",
+      "trial_0122",
+      "trial_0123",
+      "trial_0124",
+      "trial_0150",
+      "trial_0151",
+      "trial_0152"
+    ],
+    "test_ids": [
+      "trial_0060",
+      "trial_0061",
+      "trial_0062",
+      "trial_0063",
+      "trial_0064",
+      "trial_0065"
+    ],
+    "training_animals": [
+      "03_cat",
+      "06_pelican",
+      "08_rooster",
+      "09_platypus"
+    ],
+    "prior": {
+      "cubic": 0.14814814814814814,
+      "straight": 0.25925925925925924,
+      "bow_-0.1": 0.24074074074074073,
+      "bow_+0.1": 0.24074074074074073,
+      "bow_-0.2": 0.05555555555555555,
+      "bow_+0.2": 0.05555555555555555
+    },
+    "tip": {
+      "proximity": -0.06139490462373564,
+      "mean_bend": 0.37697119843411847,
+      "best_bend": 0.5371108251872111,
+      "route": 1.4094042827282098,
+      "mean_longer": 0.5127540170356194,
+      "remote": -0.004613685979646345
+    },
+    "visual": {
+      "bend": 0.6037278279430026,
+      "longer": 0.7905063060482244
+    },
+    "combined": {
+      "bend": 0.4408396489237482,
+      "longer": 0.8232172589915315
+    }
+  },
+  "08_rooster": {
+    "training_ids": [
+      "trial_0033",
+      "trial_0034",
+      "trial_0035",
+      "trial_0036",
+      "trial_0037",
+      "trial_0038",
+      "trial_0039",
+      "trial_0040",
+      "trial_0060",
+      "trial_0061",
+      "trial_0062",
+      "trial_0063",
+      "trial_0064",
+      "trial_0065",
+      "trial_0089",
+      "trial_0116",
+      "trial_0117",
+      "trial_0118",
+      "trial_0119",
+      "trial_0120",
+      "trial_0121",
+      "trial_0122",
+      "trial_0123",
+      "trial_0124"
+    ],
+    "test_ids": [
+      "trial_0150",
+      "trial_0151",
+      "trial_0152"
+    ],
+    "training_animals": [
+      "03_cat",
+      "06_pelican",
+      "07_snake",
+      "09_platypus"
+    ],
+    "prior": {
+      "cubic": 0.16666666666666666,
+      "straight": 0.26666666666666666,
+      "bow_-0.1": 0.23333333333333334,
+      "bow_+0.1": 0.23333333333333334,
+      "bow_-0.2": 0.05,
+      "bow_+0.2": 0.05
+    },
+    "tip": {
+      "proximity": -0.058963647480272,
+      "mean_bend": 0.5205758837322542,
+      "best_bend": 0.714964061682886,
+      "route": 1.5441438100738751,
+      "mean_longer": 0.5825744433251154,
+      "remote": -0.004602387170365449
+    },
+    "visual": {
+      "bend": 1.1200068034299253,
+      "longer": 0.7713042731881171
+    },
+    "combined": {
+      "bend": 0.8585323034039626,
+      "longer": 0.8142528296333568
+    }
+  },
+  "09_platypus": {
+    "training_ids": [
+      "trial_0060",
+      "trial_0061",
+      "trial_0062",
+      "trial_0063",
+      "trial_0064",
+      "trial_0065",
+      "trial_0089",
+      "trial_0116",
+      "trial_0117",
+      "trial_0118",
+      "trial_0119",
+      "trial_0120",
+      "trial_0121",
+      "trial_0122",
+      "trial_0123",
+      "trial_0124",
+      "trial_0150",
+      "trial_0151",
+      "trial_0152"
+    ],
+    "test_ids": [
+      "trial_0033",
+      "trial_0034",
+      "trial_0035",
+      "trial_0036",
+      "trial_0037",
+      "trial_0038",
+      "trial_0039",
+      "trial_0040"
+    ],
+    "training_animals": [
+      "03_cat",
+      "06_pelican",
+      "07_snake",
+      "08_rooster"
+    ],
+    "prior": {
+      "cubic": 0.12,
+      "straight": 0.2,
+      "bow_-0.1": 0.26,
+      "bow_+0.1": 0.26,
+      "bow_-0.2": 0.08,
+      "bow_+0.2": 0.08
+    },
+    "tip": {
+      "proximity": -0.16034025442897493,
+      "mean_bend": 0.3579107550387382,
+      "best_bend": 0.5926754530951209,
+      "route": 0.9164738977288384,
+      "mean_longer": 0.5294992611799886,
+      "remote": -0.004557876727907607
+    },
+    "visual": {
+      "bend": 0.6504151871487862,
+      "longer": 1.1144115666762533
+    },
+    "combined": {
+      "bend": 0.5965482908422524,
+      "longer": 1.1175190704046598
+    }
+  }
+}

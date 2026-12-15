@@ -1,0 +1,374 @@
+{
+  "03_cat": {
+    "training_ids": [
+      "natural_001",
+      "natural_002",
+      "natural_003",
+      "natural_004",
+      "natural_005",
+      "natural_006",
+      "natural_007",
+      "natural_008",
+      "natural_009",
+      "natural_010",
+      "natural_011",
+      "natural_012",
+      "natural_013",
+      "natural_015",
+      "natural_016",
+      "natural_017",
+      "natural_018",
+      "natural_019",
+      "natural_021",
+      "natural_022",
+      "natural_024",
+      "natural_025"
+    ],
+    "test_ids": [
+      "natural_014",
+      "natural_020",
+      "natural_023"
+    ],
+    "training_animals": [
+      "05_capybara",
+      "06_pelican",
+      "07_snake",
+      "08_rooster",
+      "09_platypus"
+    ],
+    "prior": {
+      "cubic": 0.17857142857142858,
+      "straight": 0.14285714285714285,
+      "bow_-0.1": 0.19642857142857142,
+      "bow_+0.1": 0.19642857142857142,
+      "bow_-0.2": 0.14285714285714285,
+      "bow_+0.2": 0.14285714285714285
+    },
+    "tip": {
+      "proximity": 0.09600807595232945,
+      "mean_bend": 0.4766739927754651,
+      "best_bend": 0.8598117382135649,
+      "route": 0.0,
+      "mean_longer": 0.5366166106615158,
+      "remote": 0.0
+    },
+    "visual": {
+      "bend": 0.3688934565895958,
+      "longer": 0.86144051738409
+    },
+    "combined": {
+      "bend": 0.3375945318820555,
+      "longer": 0.8604918468249652
+    }
+  },
+  "05_capybara": {
+    "training_ids": [
+      "natural_001",
+      "natural_002",
+      "natural_003",
+      "natural_005",
+      "natural_006",
+      "natural_007",
+      "natural_008",
+      "natural_009",
+      "natural_011",
+      "natural_012",
+      "natural_014",
+      "natural_015",
+      "natural_017",
+      "natural_018",
+      "natural_019",
+      "natural_020",
+      "natural_021",
+      "natural_022",
+      "natural_023",
+      "natural_024",
+      "natural_025"
+    ],
+    "test_ids": [
+      "natural_004",
+      "natural_010",
+      "natural_013",
+      "natural_016"
+    ],
+    "training_animals": [
+      "03_cat",
+      "06_pelican",
+      "07_snake",
+      "08_rooster",
+      "09_platypus"
+    ],
+    "prior": {
+      "cubic": 0.2222222222222222,
+      "straight": 0.14814814814814814,
+      "bow_-0.1": 0.18518518518518517,
+      "bow_+0.1": 0.18518518518518517,
+      "bow_-0.2": 0.12962962962962962,
+      "bow_+0.2": 0.12962962962962962
+    },
+    "tip": {
+      "proximity": 0.016482246029745906,
+      "mean_bend": 0.5228332179762463,
+      "best_bend": 0.8882008153726475,
+      "route": 0.0,
+      "mean_longer": 0.537882684545929,
+      "remote": 0.0
+    },
+    "visual": {
+      "bend": 0.4719659986891965,
+      "longer": 0.7254282261352147
+    },
+    "combined": {
+      "bend": 0.32696746337919663,
+      "longer": 0.7105939877521275
+    }
+  },
+  "06_pelican": {
+    "training_ids": [
+      "natural_001",
+      "natural_002",
+      "natural_003",
+      "natural_004",
+      "natural_005",
+      "natural_006",
+      "natural_007",
+      "natural_008",
+      "natural_009",
+      "natural_010",
+      "natural_011",
+      "natural_013",
+      "natural_014",
+      "natural_015",
+      "natural_016",
+      "natural_017",
+      "natural_018",
+      "natural_019",
+      "natural_020",
+      "natural_022",
+      "natural_023",
+      "natural_024",
+      "natural_025"
+    ],
+    "test_ids": [
+      "natural_012",
+      "natural_021"
+    ],
+    "training_animals": [
+      "03_cat",
+      "05_capybara",
+      "07_snake",
+      "08_rooster",
+      "09_platypus"
+    ],
+    "prior": {
+      "cubic": 0.20689655172413793,
+      "straight": 0.06896551724137931,
+      "bow_-0.1": 0.22413793103448276,
+      "bow_+0.1": 0.22413793103448276,
+      "bow_-0.2": 0.13793103448275862,
+      "bow_+0.2": 0.13793103448275862
+    },
+    "tip": {
+      "proximity": -0.008957406607681797,
+      "mean_bend": 0.6491189053163681,
+      "best_bend": 1.0829353712232477,
+      "route": 0.0,
+      "mean_longer": 0.5147535786485848,
+      "remote": 0.0
+    },
+    "visual": {
+      "bend": 0.41127399253236036,
+      "longer": 0.8031277357189117
+    },
+    "combined": {
+      "bend": 0.41342658721288605,
+      "longer": 0.7868398377639092
+    }
+  },
+  "07_snake": {
+    "training_ids": [
+      "natural_001",
+      "natural_002",
+      "natural_004",
+      "natural_006",
+      "natural_010",
+      "natural_012",
+      "natural_013",
+      "natural_014",
+      "natural_016",
+      "natural_019",
+      "natural_020",
+      "natural_021",
+      "natural_023"
+    ],
+    "test_ids": [
+      "natural_003",
+      "natural_005",
+      "natural_007",
+      "natural_008",
+      "natural_009",
+      "natural_011",
+      "natural_015",
+      "natural_017",
+      "natural_018",
+      "natural_022",
+      "natural_024",
+      "natural_025"
+    ],
+    "training_animals": [
+      "03_cat",
+      "05_capybara",
+      "06_pelican",
+      "08_rooster",
+      "09_platypus"
+    ],
+    "prior": {
+      "cubic": 0.15789473684210525,
+      "straight": 0.15789473684210525,
+      "bow_-0.1": 0.21052631578947367,
+      "bow_+0.1": 0.21052631578947367,
+      "bow_-0.2": 0.13157894736842105,
+      "bow_+0.2": 0.13157894736842105
+    },
+    "tip": {
+      "proximity": 0.10360667540883144,
+      "mean_bend": 0.4128542898091098,
+      "best_bend": 0.687084789827081,
+      "route": 0.0,
+      "mean_longer": 0.11423260727485494,
+      "remote": 0.0
+    },
+    "visual": {
+      "bend": 0.02528478626142861,
+      "longer": 0.1838519241105159
+    },
+    "combined": {
+      "bend": 0.0015292926079509075,
+      "longer": 0.16565578811958642
+    }
+  },
+  "08_rooster": {
+    "training_ids": [
+      "natural_001",
+      "natural_002",
+      "natural_003",
+      "natural_004",
+      "natural_005",
+      "natural_006",
+      "natural_007",
+      "natural_008",
+      "natural_009",
+      "natural_010",
+      "natural_011",
+      "natural_012",
+      "natural_013",
+      "natural_014",
+      "natural_015",
+      "natural_016",
+      "natural_017",
+      "natural_018",
+      "natural_020",
+      "natural_021",
+      "natural_022",
+      "natural_023",
+      "natural_024",
+      "natural_025"
+    ],
+    "test_ids": [
+      "natural_019"
+    ],
+    "training_animals": [
+      "03_cat",
+      "05_capybara",
+      "06_pelican",
+      "07_snake",
+      "09_platypus"
+    ],
+    "prior": {
+      "cubic": 0.2,
+      "straight": 0.13333333333333333,
+      "bow_-0.1": 0.2,
+      "bow_+0.1": 0.2,
+      "bow_-0.2": 0.13333333333333333,
+      "bow_+0.2": 0.13333333333333333
+    },
+    "tip": {
+      "proximity": 0.03222730310857411,
+      "mean_bend": 0.5713205148513629,
+      "best_bend": 0.9848025256400795,
+      "route": 0.0,
+      "mean_longer": 0.40135520704428396,
+      "remote": 0.0
+    },
+    "visual": {
+      "bend": 0.47629107570714374,
+      "longer": 0.6844699231581811
+    },
+    "combined": {
+      "bend": 0.3932166126581916,
+      "longer": 0.6702309584474707
+    }
+  },
+  "09_platypus": {
+    "training_ids": [
+      "natural_003",
+      "natural_004",
+      "natural_005",
+      "natural_007",
+      "natural_008",
+      "natural_009",
+      "natural_010",
+      "natural_011",
+      "natural_012",
+      "natural_013",
+      "natural_014",
+      "natural_015",
+      "natural_016",
+      "natural_017",
+      "natural_018",
+      "natural_019",
+      "natural_020",
+      "natural_021",
+      "natural_022",
+      "natural_023",
+      "natural_024",
+      "natural_025"
+    ],
+    "test_ids": [
+      "natural_001",
+      "natural_002",
+      "natural_006"
+    ],
+    "training_animals": [
+      "03_cat",
+      "05_capybara",
+      "06_pelican",
+      "07_snake",
+      "08_rooster"
+    ],
+    "prior": {
+      "cubic": 0.17857142857142858,
+      "straight": 0.14285714285714285,
+      "bow_-0.1": 0.23214285714285715,
+      "bow_+0.1": 0.23214285714285715,
+      "bow_-0.2": 0.10714285714285714,
+      "bow_+0.2": 0.10714285714285714
+    },
+    "tip": {
+      "proximity": -0.05593643436101223,
+      "mean_bend": 0.47227095508471867,
+      "best_bend": 0.6832945609083072,
+      "route": 0.0,
+      "mean_longer": 0.6554224817413696,
+      "remote": 0.0
+    },
+    "visual": {
+      "bend": 0.6994799135245179,
+      "longer": 1.0666458928107703
+    },
+    "combined": {
+      "bend": 0.6051975449999871,
+      "longer": 1.0767800245997152
+    }
+  }
+}

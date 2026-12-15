@@ -1,0 +1,301 @@
+{
+  "intervals": 512,
+  "comparison_intervals": 256,
+  "dimension": 512,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "spline_slot_fractions": [
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875
+  ],
+  "trials": [
+    {
+      "id": "natural_001",
+      "candidates": 42,
+      "max_change_direct": 0.00047292693165496,
+      "max_change_fourier": 0.0005283343458409862,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_002",
+      "candidates": 42,
+      "max_change_direct": 8.91391113339024e-06,
+      "max_change_fourier": 1.00639501394717e-05,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_003",
+      "candidates": 66,
+      "max_change_direct": 0.00036127187862652205,
+      "max_change_fourier": 0.000824862408564532,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_004",
+      "candidates": 42,
+      "max_change_direct": 5.37006032297338e-06,
+      "max_change_fourier": 7.4193613560924465e-06,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_005",
+      "candidates": 42,
+      "max_change_direct": 6.320199409465266e-06,
+      "max_change_fourier": 9.18161882829116e-06,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_006",
+      "candidates": 42,
+      "max_change_direct": 9.414906195825967e-06,
+      "max_change_fourier": 1.4892046340087006e-05,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_007",
+      "candidates": 45,
+      "max_change_direct": 4.781405558318408e-06,
+      "max_change_fourier": 0.000636197434927821,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_008",
+      "candidates": 42,
+      "max_change_direct": 3.439425823995035e-06,
+      "max_change_fourier": 1.2854603675720166e-05,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_009",
+      "candidates": 44,
+      "max_change_direct": 4.154041411262577e-06,
+      "max_change_fourier": 1.4044318273939704e-05,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_010",
+      "candidates": 46,
+      "max_change_direct": 2.802818456271172e-06,
+      "max_change_fourier": 7.120385908027105e-06,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_011",
+      "candidates": 63,
+      "max_change_direct": 0.000263808039953543,
+      "max_change_fourier": 0.0005857486411131041,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_012",
+      "candidates": 42,
+      "max_change_direct": 5.665055302139788e-06,
+      "max_change_fourier": 8.20263052059289e-06,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_013",
+      "candidates": 66,
+      "max_change_direct": 0.00026772486375531424,
+      "max_change_fourier": 0.0009522770069884945,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_014",
+      "candidates": 44,
+      "max_change_direct": 6.62402778459914e-05,
+      "max_change_fourier": 0.00021063442726161619,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_015",
+      "candidates": 66,
+      "max_change_direct": 5.284876559263907e-06,
+      "max_change_fourier": 0.0009251354968481951,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_016",
+      "candidates": 63,
+      "max_change_direct": 0.00018643678807984954,
+      "max_change_fourier": 0.0009530236526802682,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_017",
+      "candidates": 43,
+      "max_change_direct": 9.980191554800899e-05,
+      "max_change_fourier": 0.0007036052879411774,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_018",
+      "candidates": 42,
+      "max_change_direct": 4.224430673299695e-06,
+      "max_change_fourier": 7.112619145821508e-06,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_019",
+      "candidates": 43,
+      "max_change_direct": 5.802542223987128e-05,
+      "max_change_fourier": 0.00019435997594174914,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_020",
+      "candidates": 43,
+      "max_change_direct": 1.0442659511222807e-05,
+      "max_change_fourier": 0.0006648277321235491,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_021",
+      "candidates": 70,
+      "max_change_direct": 9.859340981444031e-05,
+      "max_change_fourier": 0.0005942125641739959,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_022",
+      "candidates": 42,
+      "max_change_direct": 6.72768687481895e-06,
+      "max_change_fourier": 8.252580182110947e-06,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_023",
+      "candidates": 48,
+      "max_change_direct": 0.0004818040951191094,
+      "max_change_fourier": 0.0009511524375909464,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_024",
+      "candidates": 44,
+      "max_change_direct": 1.1349084226286443e-05,
+      "max_change_fourier": 0.0007537827924577259,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    },
+    {
+      "id": "natural_025",
+      "candidates": 44,
+      "max_change_direct": 0.000248658584206779,
+      "max_change_fourier": 0.0005656366356144582,
+      "changed_winners": {
+        "joint": [],
+        "A": [],
+        "B": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+hint,confidence,eligibility,runs,switches,tip,tip_before,before,passes,gains,losses
+matching,all,all,1080,61,642,581,348,377,29,0
+matching,ambiguous,all,928,61,506,445,274,303,29,0
+misleading,all,all,1080,75,506,581,348,295,0,53
+misleading,ambiguous,all,928,51,394,445,274,231,0,43
+matching,clearer,all,152,0,136,136,74,74,0,0
+misleading,clearer,all,152,24,112,136,74,64,0,10
+matching,all,different_axes,144,61,144,83,53,82,29,0
+matching,clearer,different_axes,32,0,32,32,10,10,0,0
+misleading,all,different_axes,144,75,8,83,53,0,0,53
+misleading,clearer,different_axes,32,24,8,32,10,0,0,10
+matching,ambiguous,different_axes,112,61,112,51,43,72,29,0
+misleading,ambiguous,different_axes,112,51,0,51,43,0,0,43

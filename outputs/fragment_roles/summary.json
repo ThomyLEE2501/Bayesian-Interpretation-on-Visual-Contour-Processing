@@ -1,0 +1,858 @@
+[
+  {
+    "condition": "between",
+    "method": "exhaustive",
+    "runs": 288,
+    "status": {
+      "incomplete": 97,
+      "accepted": 176,
+      "ambiguous": 15
+    },
+    "complete": 166,
+    "exact_before_checks": 269,
+    "correct_part": 166,
+    "role_matches": 664,
+    "accepted": 176
+  },
+  {
+    "condition": "between",
+    "method": "geometry",
+    "runs": 36,
+    "status": {
+      "incomplete": 12,
+      "accepted": 22,
+      "ambiguous": 2
+    },
+    "complete": 21,
+    "exact_before_checks": 33,
+    "correct_part": 21,
+    "role_matches": 84,
+    "accepted": 22
+  },
+  {
+    "condition": "between",
+    "method": "no_position",
+    "runs": 288,
+    "status": {
+      "ambiguous": 216,
+      "incomplete": 29,
+      "accepted": 43
+    },
+    "complete": 5,
+    "exact_before_checks": 7,
+    "correct_part": 43,
+    "role_matches": 172,
+    "accepted": 43
+  },
+  {
+    "condition": "between",
+    "method": "one_round",
+    "runs": 288,
+    "status": {
+      "incomplete": 97,
+      "accepted": 176,
+      "ambiguous": 15
+    },
+    "complete": 166,
+    "exact_before_checks": 259,
+    "correct_part": 166,
+    "role_matches": 664,
+    "accepted": 176
+  },
+  {
+    "condition": "between",
+    "method": "resonator",
+    "runs": 288,
+    "status": {
+      "incomplete": 97,
+      "accepted": 176,
+      "ambiguous": 15
+    },
+    "complete": 166,
+    "exact_before_checks": 269,
+    "correct_part": 166,
+    "role_matches": 664,
+    "accepted": 176
+  },
+  {
+    "condition": "between",
+    "method": "roles_first",
+    "runs": 288,
+    "status": {
+      "incomplete": 97,
+      "accepted": 176,
+      "ambiguous": 15
+    },
+    "complete": 166,
+    "exact_before_checks": 269,
+    "correct_part": 166,
+    "role_matches": 664,
+    "accepted": 176
+  },
+  {
+    "condition": "between",
+    "method": "roles_first_once",
+    "runs": 288,
+    "status": {
+      "incomplete": 97,
+      "accepted": 176,
+      "ambiguous": 15
+    },
+    "complete": 166,
+    "exact_before_checks": 264,
+    "correct_part": 166,
+    "role_matches": 664,
+    "accepted": 176
+  },
+  {
+    "condition": "both",
+    "method": "exhaustive",
+    "runs": 72,
+    "status": {
+      "ambiguous": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "both",
+    "method": "geometry",
+    "runs": 9,
+    "status": {
+      "ambiguous": 9
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "both",
+    "method": "no_position",
+    "runs": 72,
+    "status": {
+      "ambiguous": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "both",
+    "method": "one_round",
+    "runs": 72,
+    "status": {
+      "ambiguous": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "both",
+    "method": "resonator",
+    "runs": 72,
+    "status": {
+      "ambiguous": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "both",
+    "method": "roles_first",
+    "runs": 72,
+    "status": {
+      "ambiguous": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "both",
+    "method": "roles_first_once",
+    "runs": 72,
+    "status": {
+      "ambiguous": 63,
+      "conflict": 9
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "clean",
+    "method": "exhaustive",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "clean",
+    "method": "geometry",
+    "runs": 36,
+    "status": {
+      "accepted": 36
+    },
+    "complete": 36,
+    "exact_before_checks": 36,
+    "correct_part": 36,
+    "role_matches": 144,
+    "accepted": 36
+  },
+  {
+    "condition": "clean",
+    "method": "no_position",
+    "runs": 288,
+    "status": {
+      "ambiguous": 216,
+      "accepted": 63,
+      "incomplete": 9
+    },
+    "complete": 7,
+    "exact_before_checks": 7,
+    "correct_part": 63,
+    "role_matches": 252,
+    "accepted": 63
+  },
+  {
+    "condition": "clean",
+    "method": "one_round",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "clean",
+    "method": "resonator",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "clean",
+    "method": "roles_first",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "clean",
+    "method": "roles_first_once",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "displaced",
+    "method": "exhaustive",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "displaced",
+    "method": "geometry",
+    "runs": 9,
+    "status": {
+      "incomplete": 9
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "displaced",
+    "method": "no_position",
+    "runs": 72,
+    "status": {
+      "ambiguous": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "displaced",
+    "method": "one_round",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "displaced",
+    "method": "resonator",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "displaced",
+    "method": "roles_first",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "displaced",
+    "method": "roles_first_once",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "extra",
+    "method": "exhaustive",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "extra",
+    "method": "geometry",
+    "runs": 36,
+    "status": {
+      "accepted": 36
+    },
+    "complete": 36,
+    "exact_before_checks": 36,
+    "correct_part": 36,
+    "role_matches": 144,
+    "accepted": 36
+  },
+  {
+    "condition": "extra",
+    "method": "no_position",
+    "runs": 288,
+    "status": {
+      "incomplete": 60,
+      "ambiguous": 228
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "extra",
+    "method": "one_round",
+    "runs": 288,
+    "status": {
+      "accepted": 284,
+      "conflict": 4
+    },
+    "complete": 284,
+    "exact_before_checks": 284,
+    "correct_part": 284,
+    "role_matches": 1136,
+    "accepted": 284
+  },
+  {
+    "condition": "extra",
+    "method": "resonator",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "extra",
+    "method": "roles_first",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "extra",
+    "method": "roles_first_once",
+    "runs": 288,
+    "status": {
+      "accepted": 283,
+      "incomplete": 5
+    },
+    "complete": 283,
+    "exact_before_checks": 283,
+    "correct_part": 283,
+    "role_matches": 1132,
+    "accepted": 283
+  },
+  {
+    "condition": "intruder",
+    "method": "exhaustive",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "intruder",
+    "method": "geometry",
+    "runs": 9,
+    "status": {
+      "incomplete": 9
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "intruder",
+    "method": "no_position",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "intruder",
+    "method": "one_round",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "intruder",
+    "method": "resonator",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "intruder",
+    "method": "roles_first",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "intruder",
+    "method": "roles_first_once",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "missing",
+    "method": "exhaustive",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "missing",
+    "method": "geometry",
+    "runs": 9,
+    "status": {
+      "incomplete": 9
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "missing",
+    "method": "no_position",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "missing",
+    "method": "one_round",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "missing",
+    "method": "resonator",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "missing",
+    "method": "roles_first",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "missing",
+    "method": "roles_first_once",
+    "runs": 72,
+    "status": {
+      "incomplete": 72
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "perturbed",
+    "method": "exhaustive",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "perturbed",
+    "method": "geometry",
+    "runs": 36,
+    "status": {
+      "accepted": 36
+    },
+    "complete": 36,
+    "exact_before_checks": 36,
+    "correct_part": 36,
+    "role_matches": 144,
+    "accepted": 36
+  },
+  {
+    "condition": "perturbed",
+    "method": "no_position",
+    "runs": 288,
+    "status": {
+      "ambiguous": 216,
+      "incomplete": 35,
+      "accepted": 37
+    },
+    "complete": 6,
+    "exact_before_checks": 9,
+    "correct_part": 37,
+    "role_matches": 148,
+    "accepted": 37
+  },
+  {
+    "condition": "perturbed",
+    "method": "one_round",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "perturbed",
+    "method": "resonator",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "perturbed",
+    "method": "roles_first",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "perturbed",
+    "method": "roles_first_once",
+    "runs": 288,
+    "status": {
+      "accepted": 288
+    },
+    "complete": 288,
+    "exact_before_checks": 288,
+    "correct_part": 288,
+    "role_matches": 1152,
+    "accepted": 288
+  },
+  {
+    "condition": "rival",
+    "method": "exhaustive",
+    "runs": 288,
+    "status": {
+      "accepted": 268,
+      "ambiguous": 20
+    },
+    "complete": 268,
+    "exact_before_checks": 278,
+    "correct_part": 268,
+    "role_matches": 1072,
+    "accepted": 268
+  },
+  {
+    "condition": "rival",
+    "method": "geometry",
+    "runs": 36,
+    "status": {
+      "accepted": 34,
+      "ambiguous": 2
+    },
+    "complete": 34,
+    "exact_before_checks": 35,
+    "correct_part": 34,
+    "role_matches": 136,
+    "accepted": 34
+  },
+  {
+    "condition": "rival",
+    "method": "no_position",
+    "runs": 288,
+    "status": {
+      "ambiguous": 232,
+      "conflict": 56
+    },
+    "complete": 0,
+    "exact_before_checks": 0,
+    "correct_part": 0,
+    "role_matches": 0,
+    "accepted": 0
+  },
+  {
+    "condition": "rival",
+    "method": "one_round",
+    "runs": 288,
+    "status": {
+      "accepted": 245,
+      "conflict": 16,
+      "ambiguous": 20,
+      "incomplete": 7
+    },
+    "complete": 245,
+    "exact_before_checks": 257,
+    "correct_part": 245,
+    "role_matches": 980,
+    "accepted": 245
+  },
+  {
+    "condition": "rival",
+    "method": "resonator",
+    "runs": 288,
+    "status": {
+      "accepted": 251,
+      "conflict": 10,
+      "ambiguous": 20,
+      "incomplete": 7
+    },
+    "complete": 251,
+    "exact_before_checks": 263,
+    "correct_part": 251,
+    "role_matches": 1004,
+    "accepted": 251
+  },
+  {
+    "condition": "rival",
+    "method": "roles_first",
+    "runs": 288,
+    "status": {
+      "accepted": 225,
+      "conflict": 28,
+      "ambiguous": 20,
+      "incomplete": 15
+    },
+    "complete": 225,
+    "exact_before_checks": 233,
+    "correct_part": 225,
+    "role_matches": 900,
+    "accepted": 225
+  },
+  {
+    "condition": "rival",
+    "method": "roles_first_once",
+    "runs": 288,
+    "status": {
+      "incomplete": 60,
+      "accepted": 160,
+      "conflict": 60,
+      "ambiguous": 8
+    },
+    "complete": 160,
+    "exact_before_checks": 160,
+    "correct_part": 160,
+    "role_matches": 640,
+    "accepted": 160
+  }
+]

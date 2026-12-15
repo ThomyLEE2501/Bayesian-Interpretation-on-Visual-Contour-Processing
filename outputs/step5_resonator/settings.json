@@ -1,0 +1,36 @@
+{
+  "step": 5,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "dimensions": 512,
+  "candidates": [
+    "A/cubic",
+    "A/straight",
+    "A/bow_-0.1",
+    "A/bow_+0.1",
+    "A/bow_-0.2",
+    "A/bow_+0.2",
+    "B/cubic",
+    "B/straight",
+    "B/bow_-0.1",
+    "B/bow_+0.1",
+    "B/bow_-0.2",
+    "B/bow_+0.2"
+  ],
+  "initialization": "Equal support for every destination and every shape.",
+  "round": "Multiply the observation by the mean of the current shape vectors. Compare with each destination vector by dot product divided by the square root of the dimension. Repeat for shape using the newly selected destinations.",
+  "selection": "Keep every maximum within the absolute tie tolerance. Each retained vector gets equal weight. No restarts.",
+  "tie_tolerance": 1e-08,
+  "readout": "Return all combinations of the retained destinations and shapes at a stable state. Independent ties can include unsupported combinations.",
+  "stop": "Compare both sets of indices after each full round. An unchanged state is stable. A previously visited nonconsecutive state is a cycle. A cycle or round limit returns no choice and stays in the denominator.",
+  "max_rounds": 8,
+  "observation": "Use the saved seed-zero vectors and reconstruct seeds 1 through 7 with the existing overlap correction and 12 public scores."
+}

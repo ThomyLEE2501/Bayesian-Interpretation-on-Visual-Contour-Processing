@@ -1,0 +1,82 @@
+[
+  {
+    "scorer": "direct",
+    "condition": "geometry",
+    "runs": 25,
+    "correct_tip": 19,
+    "conditional_pass": 15,
+    "joint_pass": 12,
+    "gain": 0,
+    "loss": 0
+  },
+  {
+    "scorer": "direct",
+    "condition": "generic",
+    "runs": 25,
+    "correct_tip": 21,
+    "conditional_pass": 15,
+    "joint_pass": 14,
+    "gain": 2,
+    "loss": 0
+  },
+  {
+    "scorer": "direct",
+    "condition": "wrong",
+    "runs": 125,
+    "correct_tip": 97,
+    "conditional_pass": 73,
+    "joint_pass": 59,
+    "gain": 1,
+    "loss": 2
+  },
+  {
+    "scorer": "direct",
+    "condition": "matching",
+    "runs": 25,
+    "correct_tip": 21,
+    "conditional_pass": 15,
+    "joint_pass": 14,
+    "gain": 2,
+    "loss": 0
+  },
+  {
+    "scorer": "vfa",
+    "condition": "geometry",
+    "runs": 200,
+    "correct_tip": 153,
+    "conditional_pass": 116,
+    "joint_pass": 93,
+    "gain": 0,
+    "loss": 0
+  },
+  {
+    "scorer": "vfa",
+    "condition": "generic",
+    "runs": 200,
+    "correct_tip": 165,
+    "conditional_pass": 118,
+    "joint_pass": 108,
+    "gain": 15,
+    "loss": 0
+  },
+  {
+    "scorer": "vfa",
+    "condition": "wrong",
+    "runs": 1000,
+    "correct_tip": 779,
+    "conditional_pass": 580,
+    "joint_pass": 465,
+    "gain": 11,
+    "loss": 11
+  },
+  {
+    "scorer": "vfa",
+    "condition": "matching",
+    "runs": 200,
+    "correct_tip": 165,
+    "conditional_pass": 119,
+    "joint_pass": 108,
+    "gain": 15,
+    "loss": 0
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "integrated",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 19,
+    "conditional_pass": 15,
+    "joint_pass": 12,
+    "joint_any_pass": 12
+  },
+  {
+    "mode": "integrated",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 153,
+    "conditional_pass": 116,
+    "joint_pass": 93,
+    "joint_any_pass": 93
+  },
+  {
+    "mode": "integrated_with_quadratic",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 19,
+    "conditional_pass": 15,
+    "joint_pass": 12,
+    "joint_any_pass": 12
+  },
+  {
+    "mode": "integrated_with_quadratic",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 153,
+    "conditional_pass": 117,
+    "joint_pass": 92,
+    "joint_any_pass": 92
+  },
+  {
+    "mode": "integrated_with_start_only_quadratic",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 16,
+    "conditional_pass": 16,
+    "joint_pass": 10,
+    "joint_any_pass": 10
+  },
+  {
+    "mode": "integrated_with_start_only_quadratic",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 139,
+    "conditional_pass": 128,
+    "joint_pass": 90,
+    "joint_any_pass": 90
+  }
+]

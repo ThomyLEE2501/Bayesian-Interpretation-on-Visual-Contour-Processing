@@ -1,0 +1,14 @@
+{
+  "unmodified_two_tone_images": 25,
+  "real_chains": 75,
+  "verified_hidden_intervals": 25,
+  "control_only_plain_gaps": 27,
+  "original_step6_reproduced": [
+    "predictions.jsonl",
+    "models.json",
+    "summary.csv",
+    "graded_trials.csv",
+    "hints.csv",
+    "hint_examples.png"
+  ]
+}

@@ -1,0 +1,5 @@
+scope,view,trials,correct_target_passes,local_correct,local_ties,curve_vsa_correct,curve_vsa_ties,context_correct,context_ties,direct_correct,direct_ties,vsa_0_correct,vsa_0_ties,vsa_1_correct,vsa_1_ties,vsa_2_correct,vsa_2_ties,vsa_3_correct,vsa_3_ties,vsa_4_correct,vsa_4_ties,vsa_5_correct,vsa_5_ties,vsa_6_correct,vsa_6_ties,vsa_7_correct,vsa_7_ties
+all,dark,12,7,8,0,8,0,8,0,9,0,9,0,10,0,8,0,10,0,8,0,9,0,9,0,10,0
+all,bright,19,16,17,0,15,0,19,0,19,0,19,0,19,0,19,0,19,0,19,0,19,0,19,0,19,0
+paired sites,dark,1,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0
+paired sites,bright,1,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0

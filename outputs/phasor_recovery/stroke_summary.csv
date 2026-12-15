@@ -1,0 +1,10 @@
+condition,runs,before,after,gained,lost,incorrect_before,incorrect_after
+between,288,166,269,103,0,10,16
+both,72,0,0,0,0,0,0
+clean,288,288,288,0,0,0,0
+displaced,72,0,0,0,0,0,0
+extra,288,288,288,0,0,0,0
+intruder,72,0,0,0,0,0,0
+missing,72,0,0,0,0,0,0
+perturbed,288,288,288,0,0,0,0
+rival,288,251,255,8,4,0,1

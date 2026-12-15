@@ -1,0 +1,27 @@
+{
+  "scenes": 60,
+  "gaps": 150,
+  "status": {
+    "no_matched_distractor": 12,
+    "missing_flanks": 99,
+    "eligible": 25,
+    "repeated_interval": 4,
+    "outside_curve_limits": 10
+  },
+  "by_animal": {
+    "09_platypus": 3,
+    "07_snake": 12,
+    "05_capybara": 4,
+    "06_pelican": 2,
+    "03_cat": 3,
+    "08_rooster": 1
+  },
+  "by_cutoff": {
+    "80": 8,
+    "104": 4,
+    "152": 5,
+    "128": 7,
+    "176": 1
+  },
+  "masked": 0
+}

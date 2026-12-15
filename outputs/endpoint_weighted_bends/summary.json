@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "equal",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 19,
+    "conditional_pass": 15,
+    "joint_pass": 11,
+    "joint_any_pass": 11
+  },
+  {
+    "mode": "equal",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 147,
+    "conditional_pass": 122,
+    "joint_pass": 87,
+    "joint_any_pass": 87
+  },
+  {
+    "mode": "literal",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 17,
+    "conditional_pass": 15,
+    "joint_pass": 9,
+    "joint_any_pass": 9
+  },
+  {
+    "mode": "literal",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 133,
+    "conditional_pass": 122,
+    "joint_pass": 76,
+    "joint_any_pass": 76
+  },
+  {
+    "mode": "normalized",
+    "scorer": "direct",
+    "runs": 25,
+    "available": 23,
+    "correct_tip": 19,
+    "conditional_pass": 15,
+    "joint_pass": 11,
+    "joint_any_pass": 11
+  },
+  {
+    "mode": "normalized",
+    "scorer": "vsa",
+    "runs": 200,
+    "available": 184,
+    "correct_tip": 147,
+    "conditional_pass": 122,
+    "joint_pass": 87,
+    "joint_any_pass": 87
+  }
+]

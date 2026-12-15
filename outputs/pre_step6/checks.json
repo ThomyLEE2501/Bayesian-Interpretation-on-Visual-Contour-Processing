@@ -1,0 +1,31 @@
+{
+  "step5_matches": 1344,
+  "predictions": 61056,
+  "identical_erased_choices": true,
+  "different_tip_and_bend_mixtures": {
+    "hard": {
+      "trials": 240,
+      "exact": 0,
+      "unsupported": 8
+    },
+    "gradual": {
+      "trials": 240,
+      "exact": 0,
+      "unsupported": 0
+    },
+    "linked": {
+      "trials": 240,
+      "exact": 240,
+      "unsupported": 0
+    }
+  },
+  "gradual_scales": [
+    0.08,
+    0.04,
+    0.02,
+    0.01,
+    0.005,
+    0.0025
+  ],
+  "rounds_before_extra_cues": 2
+}
